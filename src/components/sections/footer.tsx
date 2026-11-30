@@ -6,6 +6,7 @@ import {
   FOOTER_GROUPS,
 } from '@/src/components/sections/nav-links'
 import { SocialIcon } from '@/src/components/primitives/social-icon'
+import { ContactDetails } from '@/src/components/patterns/contact-details'
 import { LogoLockup } from '@/src/components/primitives/logo-mark'
 import { FooterSubscribe } from '@/src/components/sections/footer-subscribe'
 import { FOUNDING_YEAR } from '@/src/lib/site'
@@ -113,10 +114,14 @@ export async function Footer() {
 
       {/* Fine print: copyright, legal and company profiles on one line */}
       <div className='border-t border-border'>
-        <div className='mx-auto flex w-full max-w-content flex-col gap-grid-half px-grid-1 py-grid-1 md:flex-row md:items-baseline md:justify-between lg:px-grid-2'>
-          <p className='type-fine'>
-            &copy; {FOUNDING_YEAR}&ndash;{year} Place To Stand Agency LLC
-          </p>
+        <div className='mx-auto flex w-full max-w-content flex-col gap-grid-half px-grid-1 py-grid-1 md:flex-row md:items-start md:justify-between lg:px-grid-2'>
+          {/* Copyright, then the phone and street address under it. */}
+          <div className='flex flex-col gap-1'>
+            <p className='type-fine'>
+              &copy; {FOUNDING_YEAR}&ndash;{year} Place To Stand Agency LLC
+            </p>
+            <ContactDetails />
+          </div>
           <ul className='flex flex-wrap items-center gap-x-grid-1 gap-y-grid-half'>
             {LEGAL.map(link => (
               <li key={link.label}>

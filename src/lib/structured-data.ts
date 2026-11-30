@@ -5,6 +5,8 @@ import {
   FOUNDING_YEAR,
   LEGAL_NAME,
   LOCATIONS,
+  PHONE,
+  STREET_ADDRESS,
   SAME_AS,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -70,16 +72,31 @@ export const organizationJsonLd = {
     'Systems integration',
   ],
   areaServed: { '@type': 'Country', name: 'United States' },
-  address: LOCATIONS.map(location => ({
-    '@type': 'PostalAddress',
-    addressLocality: location.locality,
-    addressRegion: location.region,
-    addressCountry: location.country,
-  })),
+  telephone: PHONE.intl,
+  // Austin is the street address on the Google Business Profile; Brooklyn
+  // stays city level.
+  address: LOCATIONS.map(location =>
+    location.locality === STREET_ADDRESS.locality
+      ? {
+          '@type': 'PostalAddress',
+          streetAddress: STREET_ADDRESS.street,
+          addressLocality: STREET_ADDRESS.locality,
+          addressRegion: STREET_ADDRESS.region,
+          postalCode: STREET_ADDRESS.postalCode,
+          addressCountry: STREET_ADDRESS.country,
+        }
+      : {
+          '@type': 'PostalAddress',
+          addressLocality: location.locality,
+          addressRegion: location.region,
+          addressCountry: location.country,
+        }
+  ),
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
     email: CONTACT_EMAIL,
+    telephone: PHONE.intl,
     url: absoluteUrl('/contact'),
     availableLanguage: 'English',
     areaServed: 'US',

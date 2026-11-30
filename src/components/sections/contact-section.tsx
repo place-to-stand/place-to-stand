@@ -14,6 +14,7 @@ import { Select } from '@/src/components/primitives/select'
 import { usePostHog } from 'posthog-js/react'
 
 import { SectionHeading, Section } from '@/src/components/patterns/section'
+import { ContactDetails } from '@/src/components/patterns/contact-details'
 import { Panel } from '@/src/components/boxes'
 import { FieldError } from '@/src/components/primitives/field-error'
 import { Button } from '@/src/components/primitives/button'
@@ -189,11 +190,15 @@ export function ContactSection() {
 
   return (
     <Section id='message' className='flex scroll-mt-24 flex-col gap-stack'>
-      <SectionHeading
-        label='Or Send Us a Message'
-        title='Prefer to write?'
-        intro='Send a note and we’ll get back to you within one business day.'
-      />
+      {/* The heading, then email, phone and address in fine print. */}
+      <div className='flex flex-col gap-grid-1'>
+        <SectionHeading
+          label='Or Send Us a Message'
+          title='Prefer to write?'
+          intro='Send a note and we’ll get back to you within one business day.'
+        />
+        <ContactDetails email />
+      </div>
       <Suspense fallback={null}>
         <SubjectPrefill onSubject={applySubjectFromQuery} />
       </Suspense>
