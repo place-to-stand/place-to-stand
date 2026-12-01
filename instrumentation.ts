@@ -38,16 +38,20 @@ export const onRequestError: Instrumentation.onRequestError = async (
 
     const visitor = readVisitor(key, request.headers.cookie)
 
-    client.captureException(error, visitor?.distinctId, {
-      digest: (error as { digest?: string } | null)?.digest,
-      path: request.path,
-      method: request.method,
-      routePath: context.routePath,
-      routeType: context.routeType,
-      renderSource: context.renderSource,
+    client.captureException(error, {
+      distinctId: visitor?.distinctId,
+      properties: {
+        digest: (error as { digest?: string } | null)?.digest,
+        path: request.path,
+        method: request.method,
+        routePath: context.routePath,
+        routeType: context.routeType,
+        renderSource: context.renderSource,
+      },
       // Mirror the browser's `person_profiles: 'identified_only'`: attribute
       // to an anonymous visitor without creating a person profile for them.
-      ...(visitor && !visitor.identified && { $process_person_profile: false }),
+      ...(visitor &&
+        !visitor.identified && { options: { process_person_profile: false } }),
     })
 
     // captureException returns void; shutdown awaits the pending send.
