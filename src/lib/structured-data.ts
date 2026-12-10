@@ -5,6 +5,8 @@ import {
   FOUNDING_YEAR,
   LEGAL_NAME,
   LOCATIONS,
+  PHONE,
+  STREET_ADDRESS,
   SAME_AS,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -21,7 +23,7 @@ import {
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
 
 function personId(member: TeamMember): string {
-  return `${SITE_URL}/team#${member.name.toLowerCase().replace(/\s+/g, '-')}`
+  return `${SITE_URL}/about#${member.name.toLowerCase().replace(/\s+/g, '-')}`
 }
 
 function personJsonLd(member: TeamMember) {
@@ -30,9 +32,18 @@ function personJsonLd(member: TeamMember) {
     '@id': personId(member),
     name: member.name,
     jobTitle: member.title,
+    workLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: member.city.name,
+        addressRegion: member.city.region,
+        addressCountry: 'US',
+      },
+    },
     description: member.bio,
     image: absoluteUrl(member.image),
-    url: absoluteUrl('/team'),
+    url: absoluteUrl('/about'),
     worksFor: { '@id': ORGANIZATION_ID },
     sameAs: Object.values(member.socials).filter(Boolean),
   }
@@ -61,16 +72,31 @@ export const organizationJsonLd = {
     'Systems integration',
   ],
   areaServed: { '@type': 'Country', name: 'United States' },
-  address: LOCATIONS.map(location => ({
-    '@type': 'PostalAddress',
-    addressLocality: location.locality,
-    addressRegion: location.region,
-    addressCountry: location.country,
-  })),
+  telephone: PHONE.intl,
+  // Austin is the street address on the Google Business Profile; Brooklyn
+  // stays city level.
+  address: LOCATIONS.map(location =>
+    location.locality === STREET_ADDRESS.locality
+      ? {
+          '@type': 'PostalAddress',
+          streetAddress: STREET_ADDRESS.street,
+          addressLocality: STREET_ADDRESS.locality,
+          addressRegion: STREET_ADDRESS.region,
+          postalCode: STREET_ADDRESS.postalCode,
+          addressCountry: STREET_ADDRESS.country,
+        }
+      : {
+          '@type': 'PostalAddress',
+          addressLocality: location.locality,
+          addressRegion: location.region,
+          addressCountry: location.country,
+        }
+  ),
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
     email: CONTACT_EMAIL,
+    telephone: PHONE.intl,
     url: absoluteUrl('/contact'),
     availableLanguage: 'English',
     areaServed: 'US',

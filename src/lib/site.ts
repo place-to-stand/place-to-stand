@@ -7,12 +7,30 @@ export const SITE_NAME = 'Place To Stand Agency'
 export const LEGAL_NAME = 'Place To Stand Agency'
 export const CONTACT_EMAIL = 'hello@placetostandagency.com'
 
+// Phone and street address, written exactly as on the Google Business
+// Profile so search engines see one consistent name, address and phone.
+export const PHONE = {
+  display: '(512) 710-9592',
+  href: 'tel:+15127109592',
+  /** For JSON-LD. */
+  intl: '+1-512-710-9592',
+}
+export const STREET_ADDRESS = {
+  street: '1800 W Koenig Ln',
+  locality: 'Austin',
+  region: 'TX',
+  postalCode: '78756',
+  country: 'US',
+  /** One line, for the page. */
+  line: '1800 W Koenig Ln, Austin, TX 78756',
+}
+
 // The year the agency started working with clients. The Texas LLC came later
 // (February 2026); this is the brand's start, not the legal entity's.
 export const FOUNDING_YEAR = 2023
 
 export const SITE_DESCRIPTION =
-  'Off-the-shelf software is made for everyone. We build custom software, automation, and AI around how your business actually works.'
+  'Custom software, automation and online stores, shaped to how your business runs. Built by the engineers you talk to, and yours to keep.'
 
 export const LOCATIONS = [
   { locality: 'Austin', region: 'TX', country: 'US' },
@@ -29,6 +47,7 @@ export const SAME_AS: string[] = [
   'https://www.linkedin.com/company/placetostandagency/',
   'https://www.google.com/search?kgmid=/g/11zd70_knp',
   'https://github.com/place-to-stand',
+  'https://www.npmjs.com/org/placetostand',
   'https://clutch.co/profile/place-stand-agency',
   'https://www.bing.com/maps?ss=id.ypid%3AYN338295112E3C2B49',
 ]
