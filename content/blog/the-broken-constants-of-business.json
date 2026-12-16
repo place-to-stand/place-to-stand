@@ -1,0 +1,49 @@
+{
+  "title": "The Broken Constants of Business",
+  "description": "The hard truth AI exposes.",
+  "date": "2026-12-16",
+  "author": "Kris Crawford",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "As my cofounder and I continue to build out our dev agency, we keep seeing similar patterns within the businesses we talk to. Every business is different but they all run on known processes. A key part of any process is how long each step takes. If we say it takes one day to process a task, that now becomes a formulaic constant. As a business owner this allows you to make obligations to clients within a reasonable timeline. At every step there is a human or group of humans that are responsible for that step. Computers help us accomplish these steps and that means computer literacy is needed. But how computer literate are we?"
+    },
+    {
+      "type": "paragraph",
+      "text": "A 2023 report [1] from the National Skills Coalition and the Atlanta Fed found that 92% of job postings require digital skills, yet about a third of workers lack the foundational ones. There have also been studies showing that younger generations, who are presumed to be digital native, are not as digitally literate as we thought, especially when it comes to desktop tasks because they grew up with phones [2][3]. This means a large portion of our current workforce is still underprepared for their computer tasks. Computer literacy is a major contributing factor into how we set our business constants. Over time, this limitation transitions from a weakness into a sense of job security."
+    },
+    {
+      "type": "paragraph",
+      "text": "The hard truth is that many processes were broken from the start and the remaining system got built around that. Meaning, known problems exist within the team that are not being meaningfully addressed in a systematic way. The reason processes stay broken is twofold. One, people directly benefit from the extra time because they are paid hourly and two is that you usually have a hero, a person willing to fix the mistakes and their extra effort hides the lack of effort from others. Hence the term broken constants."
+    },
+    {
+      "type": "paragraph",
+      "text": "No process is perfect but I think anyone who has had a job in the last 20 years can attest they’ve experienced this in some form or another. But, this was a pre-AI problem. AI both highlights this issue and gives us the ability to fix it. In order to make that point allow me to take a brief technical side quest."
+    },
+    {
+      "type": "paragraph",
+      "text": "The computer tasks we know of only exist because computers traditionally had no knowledge of the English language. Computer chips communicate with machine language. This is why “code” existed. To allow humans to use a readable language that could tell the computer what to do. Computer applications were on top of that code to allow non-engineers to store and change data using User Interfaces. Excel is a great example. At its core, Excel is a list of data values that save a specific structure that matters to you and your team. Excel itself has no idea what any of the numbers mean or what you are trying to accomplish. This is where computer literacy comes in and provides a very real friction for many employees."
+    },
+    {
+      "type": "paragraph",
+      "text": "However, times are changing and the computers have learned English. Now you can talk to your Excel sheet in plain language and it can translate your thoughts into code. This means anyone who is willing to learn can, and the barrier to entry has never been lower. This is great news for the hero we described earlier, but this is hard news for anyone whose role depends on the friction."
+    },
+    {
+      "type": "paragraph",
+      "text": "Before we rush to replace humans with AI, we should acknowledge that each individual person has the ability to change and learn these tools. It literally speaks English and it can teach you directly. As you continue to learn AI you’ll soon realize that critical thinking is still paramount in getting effective results. That skill is nothing new and will be more valuable as our tools get smarter. AI can do the work, but someone still has to decide what's right and put their name on it. Those willing to be held accountable will be just fine as we progress through this acceleration phase of AI."
+    },
+    {
+      "type": "heading",
+      "text": "Sources"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "[Closing the Digital Skill Divide](https://nationalskillscoalition.org/resource/publications/closing-the-digital-skill-divide/) (National Skills Coalition)",
+        "[ICILS 2023 U.S. Results](https://nces.ed.gov/surveys/icils/icils2023/international.asp) (National Center for Education Statistics)",
+        "[America is failing to prepare Gen Z to enter the workforce due to a 'glaring' gap in tech skills](https://fortune.com/2023/02/02/gen-z-tech-skills-gap-workplace/) (Fortune, on Dell Technologies' Gen Z survey)"
+      ]
+    }
+  ]
+}
