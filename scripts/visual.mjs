@@ -14,7 +14,7 @@
  *   npm run test:visual:update     # accept the current pages as the baseline
  *   npm run test:visual -- /about  # just some pages
  *
- * Photos and video are hidden (their frames stay), since their pixels vary a
+ * Photos, video and embeds are hidden (their frames stay), since their pixels vary a
  * little from run to run; logos stay. A page passes when no more than 0.05% of
  * its pixels differ (anti-aliasing noise). Failures write the new screenshot and a red diff image to
  * tests/visual/current and tests/visual/diff (both git-ignored).
@@ -156,9 +156,10 @@ for (const width of WIDTHS) {
       await document.fonts.ready
       // Photos and video vary by a few pixels from run to run; hide them so
       // the check compares layout, type, color and boxes (their frames stay).
+      // Embeds too: Contact's booking calendar shows live dates and slots.
       const style = document.createElement('style')
       style.textContent =
-        'img:not([src*="/logos/"]), video { visibility: hidden !important }'
+        'img:not([src*="/logos/"]), video, iframe { visibility: hidden !important }'
       document.head.append(style)
     })
     await new Promise(r => setTimeout(r, 400))
