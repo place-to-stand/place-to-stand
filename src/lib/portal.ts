@@ -106,7 +106,6 @@ export const PORTAL_MODULES: PortalModule[] = [
 export const PORTAL_SCREENS = {
   label: 'See It Whole',
   title: 'Every screen, as it is.',
-  body: 'A short carousel of full screens, so you can see how the pieces above fit together.',
   captions: [
     'Leads board',
     'Project tasks',

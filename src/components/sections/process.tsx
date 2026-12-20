@@ -58,7 +58,7 @@ function StepsTimeline({
       <Reveal index={0} className='grid gap-intro lg:grid-cols-2 lg:items-end'>
         <SectionHeading
           label='How It Works'
-          title='Start where it hurts most.'
+          title='From first call to first release.'
         />
         {intro && <p className='max-w-xl type-intro text-pretty'>{intro}</p>}
       </Reveal>

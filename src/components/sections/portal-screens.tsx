@@ -15,7 +15,6 @@ export function PortalScreensSection() {
         <SectionHeading
           label={PORTAL_SCREENS.label}
           title={PORTAL_SCREENS.title}
-          intro={PORTAL_SCREENS.body}
         />
       </Reveal>
       <Reveal index={1}>

@@ -70,8 +70,8 @@ export async function Footer() {
           <div className='flex flex-col gap-grid-1'>
             <LogoLockup className='w-fit' />
             <p className='max-w-sm type-lead text-pretty'>
-              Your engineering team, by the hour. Senior engineers who build
-              software you own.
+              A founder-led software agency in Austin and Brooklyn. Senior
+              engineers who build software you own.
             </p>
           </div>
           <FooterSubscribe />
@@ -115,7 +115,6 @@ export async function Footer() {
         <div className='mx-auto grid w-full max-w-content gap-grid-2 px-grid-1 py-grid-2 md:grid-cols-2 md:items-end md:gap-x-grid-1 lg:grid-cols-12 lg:px-grid-2'>
           <div className='flex flex-col gap-grid-half text-base lg:col-span-5'>
             <ContactDetails stacked />
-            <span>Austin, TX &middot; Brooklyn, NY</span>
           </div>
           <div className='flex flex-col gap-grid-1 lg:col-span-6 lg:col-start-7'>
             <ul className='-ml-1 flex items-center gap-grid-half'>
