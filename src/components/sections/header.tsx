@@ -103,9 +103,11 @@ export function Header() {
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Backdrop className='sheet-overlay fixed inset-0 z-(--z-overlay) bg-bg/70 backdrop-blur-sm lg:hidden' />
+              {/* Scrolls on its own: the page behind is locked, and the list
+                  is taller than a phone held sideways. */}
               <Dialog.Popup
                 id='mobile-nav'
-                className='sheet-panel fixed inset-y-0 right-0 z-(--z-overlay) flex w-[min(20rem,85vw)] flex-col border-l border-border bg-bg-card px-grid-1 pt-grid-half pb-grid-1 lg:hidden'
+                className='sheet-panel fixed inset-y-0 right-0 z-(--z-overlay) flex w-[min(20rem,85vw)] flex-col overflow-y-auto overscroll-contain border-l border-border bg-bg-card px-grid-1 pt-grid-half pb-grid-1 lg:hidden'
               >
                 <div className='flex items-center justify-between'>
                   <Dialog.Title className='bp-label font-mono'>
@@ -119,7 +121,7 @@ export function Header() {
                 <Dialog.Description className='sr-only'>
                   Site navigation
                 </Dialog.Description>
-                <nav className='mt-grid-2 flex flex-col'>
+                <nav className='mt-grid-2 flex flex-col [@media(max-height:30rem)]:mt-grid-half'>
                   {NAV_LINKS.map(item => (
                     // oxlint-disable-next-line design/link-role -- the phone menu lists pages in large type for touch
                     <Link
@@ -147,7 +149,7 @@ export function Header() {
                     Login
                   </TrackedLink>
                 </nav>
-                <div className='mt-auto flex flex-col gap-grid-half'>
+                <div className='mt-auto flex flex-col gap-grid-half pt-grid-1'>
                   <BookCallButton
                     location='header-mobile'
                     className='w-full'
