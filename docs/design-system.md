@@ -32,7 +32,7 @@ they work with any spacing utility: `pt-page-start`, `gap-section`, `p-card`, `p
 | ------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | `page-top`   | 36 / 48 / 72            | Under the fixed nav to a page's first content (and the home hero)                                                                      |
 | `page-start` | nav height + page-top   | `<main>` top padding on every page (the nav is fixed over the page)                                                                    |
-| `section`    | 96 / 144 / 192          | Between two sections, content to content; also a page's end (`pb-…`)                                                                   |
+| `section`    | 96 / 120 / 192          | Between two sections, content to content; also a page's end (`pb-…`)                                                                   |
 | `edge`       | 72 / 96 / 120           | Last content to the closing callout's dots; home hero line to sections                                                                 |
 | `header`     | 48 / 72 / 96            | A page header to the content in the same section                                                                                       |
 | `stack`      | 48 / 48 / 72            | A section's heading group to its cards, list or form                                                                                   |
@@ -42,7 +42,7 @@ they work with any spacing utility: `pt-page-start`, `gap-section`, `p-card`, `p
 | `grid-half`  | 12                      | Tight structural pairs                                                                                                                 |
 | `card`       | 24 / 24 / 36            | Inner padding of cards and panels                                                                                                      |
 | `callout`    | 24 / 48 / 72            | Inner padding of the dotted callout box                                                                                                |
-| `band-pad`   | 48 / 72 / 96            | A light or dark `Band`'s own top and bottom padding: half the section gap, so a tone change still puts one section gap between content |
+| `band-pad`   | 48 / 60 / 96            | A light or dark `Band`'s own top and bottom padding: half the section gap, so a tone change still puts one section gap between content |
 | `band`       | 72 / 96 / 96            | Depth of the callout's dots above and below its box                                                                                    |
 
 Cards in a grid sit `grid-1` (24px) apart. Raw grid tokens (`grid-half` … `grid-8`) stay available for anything
@@ -72,17 +72,15 @@ role; add only layout classes (margins, max-width, `text-balance`, `uppercase`).
 | `type-lead`          | 16 / 18, text color      | Normal | Reading text one step up: blog bodies, statements, quotes in copy |
 | `type-stat`          | 48 / 60                  | Bold   | Big numbers in stat tiles                                         |
 | `type-quote`         | 30 / 48                  | Semi   | Pull quotes                                                       |
-| `type-voice`         | 22 / 28, text color      | Light  | Proposed (Nov 15), not yet in use: spoken words, first “ hung     |
+| `type-voice`         | 22 (28 from 1280px)      | Light  | A client's words set large (Home's quotes)                        |
 | body (`text-base`)   | 16                       | Normal | Reading text                                                      |
 | `bp-label`           | mono 14, caps, accent    | Medium | The small label above a heading                                   |
 | `type-fine`          | mono 12, caps, muted     | Normal | Short fine print and tags only                                    |
 
 The home hero headline is the one exception: it is sized to the window.
 
-`type-voice` (proposed Nov 15, not yet used on any page; shown on /design): things people say, set apart from both body text and
-headings. Plex Sans Light, balanced lines, and a `-0.4em` first-line indent so the opening “ hangs in the margin
-and the words line up with the label above. Lead each block with “. Keep it one level below the section title and
-above everything else in its section; don't pair it with bold item titles or boxes.
+`type-voice`: people's own words set large, apart from both body text and headings (Plex Sans Light). Use it through
+`Quote size='voice'`, one level below a section title; don't pair it with bold item titles or boxes.
 
 Type floor (from `CLAUDE.md`): reading text is 16px, never below 14px; 12px only for short mono lines.
 
@@ -199,16 +197,16 @@ Cards that are links (client photos, stat tiles, blog rows) are not text links: 
 
 Every box on the site is one of the components in `src/components/boxes`, and each one owns its stroke. Box lines are 1px; 2px is only for selected and focus states. Pages never draw a border themselves: `design/no-raw-border` fails lint outside the boxes, site chrome (header, footer, hero rule, logo), form controls, the audit tool and /design.
 
-| Component              | Stroke                                                                    | Fill       | Use for                                                 |
-| ---------------------- | ------------------------------------------------------------------------- | ---------- | ------------------------------------------------------- |
-| `Card`                 | 1px `border`                                                              | `bg-card`  | Modules, steps, facets, after-launch, anything compared |
-| `LinkCard`             | 1px `border`; hover changes fill only                                     | `bg-card`  | A whole card that is one link (Contact options)         |
-| `StatTile`             | a `Card`                                                                  | `bg-card`  | A number and what it counts, everywhere                 |
-| `Callout`              | none; 20px corner marks, 2px solid `accent-line` (`band` adds dots)       | `bg-card`  | The page's one ask, a quote, the newsletter box         |
-| `Panel`                | none                                                                      | `bg-panel` | Holds a form or a tool (contact form, audit results)    |
-| `RuledRow`/`RuledList` | 1px top rule in `rule`; `accent` (ownership only): 2px in `accent-subtle` | none       | Lists of rows: steps, FAQ, posts, legal clauses         |
-| `SideNote`             | 2px left bar in `accent-line` (the emphasis stroke)                       | none       | A short aside: the billing promise, the proof line      |
-| `Chip`                 | 1px `border`                                                              | none       | Short tags: tools, clients, a rank                      |
+| Component              | Stroke                                                                              | Fill       | Use for                                                 |
+| ---------------------- | ----------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------- |
+| `Card`                 | 1px `border`                                                                        | `bg-card`  | Modules, steps, facets, after-launch, anything compared |
+| `LinkCard`             | 1px `border`; hover changes fill only                                               | `bg-card`  | A whole card that is one link (Contact options)         |
+| `StatTile`             | a `Card`                                                                            | `bg-card`  | A number and what it counts, everywhere                 |
+| `Callout`              | none; 20px corner marks, 2px solid `accent-line` (`band` adds dots)                 | `bg-card`  | The page's one ask, a quote, the newsletter box         |
+| `Panel`                | none                                                                                | `bg-panel` | Holds a form or a tool (contact form, audit results)    |
+| `RuledRow`/`RuledList` | 1px top rule in `rule`; `accent` (Portal's ownership lines): 2px in `accent-subtle` | none       | Lists of rows: steps, FAQ, posts, legal clauses         |
+| `SideNote`             | 2px left bar in `accent-line` (the emphasis stroke)                                 | none       | A short aside: the billing promise, the proof line      |
+| `Chip`                 | 1px `border`                                                                        | none       | Short tags: tools, clients, a rank                      |
 
 `rule` is one color per tone: `#2a2b30` on dark, `#cbcac4` on light.
 
@@ -239,17 +237,18 @@ Other patterns:
   marks of its own and no closing mark. Then a credit line: the name in `type-fine` in the text color (the strongest part of the line), optional `rating` (that many
   small solid stars, read out once as "N out of 5 stars") and an optional `source` (e.g. a muted `link-action` "Read on
   Google ↗", words in `link-label` so the bar runs under them only and the arrow nudges on hover). The mark and stars use `accent-line`: ink on light bands, lime on dark. No box, bar or rule; stack
-  quotes `gap-grid-1` apart. Used by Home's "Who you work with".
+  quotes `gap-grid-1` apart. `size='voice'` sets the words large and light with 24px between the parts (Home's "What Clients Say").
 - **`RuledLabel`** (`patterns/ruled-label.tsx`): a blueprint-style annotation that names a group inside a section,
   such as a group of quotes (shown on /design). A mono caps label (`type-fine` in the text color, an `h3` by
   default) and a 1px hairline in the `border` color running from the label's end to the group's right edge, centered
   on the text, `grid-half` apart. Not a section label (that's the lime `bp-label`).
-- **`TeamChat`** (`patterns/team-chat.tsx`): a short team chat in our own plain chat UI (no real product's look or
-  name): a header with where it happens, then messages with a small geometric portrait (`block-avatars.tsx`: circle head, rounded hair and shoulders, flat fills; initials as a fallback), name, role,
-  time, and optional reactions and replies; a "New" divider above one message and a typing line at the end are
-  optional. On first view the chat plays like Slack: each message arrives at the bottom (250ms, ease-enter, 650ms apart) and pushes the earlier ones up, its reactions landing a beat later; transform only, so the window never changes size. Reduced motion shows them at once. Used by Home's warning
-  signs, one chat per place, with the fix under each as a plain block inset to the chat's content edges and a lime
-  link.
+- **`MessageCard`** (`patterns/message-card.tsx`): one thing somebody at work says, standing on its own: a geometric
+  portrait (`block-avatars.tsx`), name and role, the words, and optional reactions on the card's bottom edge that a
+  visitor can add to. Set cards side by side (a sideways row on phones), one person each, with no window, times or
+  order, so they never read as a conversation. Used by Home's warning signs.
+- **`OwnershipArtifact`** (`patterns/ownership-artifact.tsx`): the strip across the top of an ownership card showing what
+  the client ends up holding: a repository, a database or a server marked "Owner: you", seats, included features, the
+  clone command. Sample names only, hidden from screen readers.
 - **`SplitSection`** (`patterns/split-section.tsx`, proposed Nov 15, not yet used on any page; shown on /design): the asymmetric
   split. The aside (usually a `SectionHeading`) takes columns 1-5 and sticks under the nav; the content takes columns
   7-12, with column 6 left as air (at 1440: 546px, a 138px gap, 636px). Below `lg` they stack and nothing sticks.
@@ -282,20 +281,21 @@ A typical inner page:
 Each section has named variants and a fixed tone (light or dark), so a page picks a section instead of composing
 raw pieces. The tone is exported on the component (`StepsSection.tone`).
 
-| Section                 | Variants                                                                                                   | Tone                                      |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `Hero`                  | `home` (the Home hero), `page` (an inner page title)                                                       | dark                                      |
-| `ClientLogosSection`    | one layout, under the Home hero                                                                            | dark                                      |
-| `ProofSection`          | one layout (Home, `#results`): the Heatonist and Hot Ones copy beside four lifted-out pieces               | dark                                      |
-| `SoundFamiliarSection`  | one layout (Home): three cards of clients' own words, each closed by what we build for it                  | light                                     |
-| `WhoYouWorkWithSection` | one layout (Home): the promise beside the two founders                                                     | dark                                      |
-| Offers (`offers.tsx`)   | detail only: `OfferDetail` (Run, Sell), `SeniorHelpSection`, `DataHomeSection`, each its own Platform band | the band it sits in (Platform alternates) |
-| `ResultsSection`        | one layout: the Heatonist case study, featured at the top of Clients                                       | dark                                      |
-| `StepsSection`          | `cards` (Home, with `showBilling`), `rows` (Process)                                                       | light                                     |
-| `AfterLaunchSection`    | one layout (Platform, `#after-launch`)                                                                     | light                                     |
-| `OwnershipSection`      | `full` (the six lines, Platform `#own`), `short` (Home)                                                    | dark                                      |
-| `ClientsSection`        | one layout (Clients): grouped ruled rows, the group title in the left third                                | light                                     |
-| `CtaBand`               | `call` (Book a call + note line, or a `secondary` button), `audit` (audit link only)                       | dark                                      |
+| Section                 | Variants                                                                                                            | Tone                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `Hero`                  | `home` (the Home hero), `page` (an inner page title)                                                                | dark                                      |
+| `ClientLogosSection`    | one layout, under the Home hero                                                                                     | dark                                      |
+| `ProofSection`          | one layout (Home, `#results`): the Heatonist and Hot Ones copy beside four lifted-out pieces                        | dark                                      |
+| `ClientQuotesSection`   | one layout (Home, after the proof): two clients' words set large                                                    | light                                     |
+| `SoundFamiliarSection`  | one layout (Home): per place, three separate message cards and what we build for it                                 | dark                                      |
+| `WhoYouWorkWithSection` | one layout (Home): the promise, then the two founders as a pair of cards                                            | light                                     |
+| Offers (`offers.tsx`)   | detail only: `OfferDetail` (Run, Sell), `SeniorHelpSection`, `DataHomeSection`, each its own Platform band          | the band it sits in (Platform alternates) |
+| `ResultsSection`        | one layout: the Heatonist case study, featured at the top of Clients                                                | dark                                      |
+| `StepsSection`          | `timeline` (Home, with `showBilling`): steps on one line, down the left or across the top from xl; `rows` (Process) | dark on Home, light on Process            |
+| `AfterLaunchSection`    | one layout (Platform, `#after-launch`)                                                                              | light                                     |
+| `OwnershipSection`      | `full` (six cards, each topped by an `OwnershipArtifact`; Home and Platform `#own`), `short` (unused)               | light on Home, dark on Platform           |
+| `ClientsSection`        | one layout (Clients): grouped ruled rows, the group title in the left third                                         | light                                     |
+| `CtaBand`               | `call` (Book a call + note line, or a `secondary` button), `audit` (audit link only)                                | dark                                      |
 
 Header, footer and the audit tool also live in `sections/`.
 
