@@ -376,7 +376,7 @@ How the site sounds (approved Nov 10):
 3. **Concrete or nothing.** Name tools, times and numbers. Only claim what we can prove; client numbers only with the client’s OK.
 4. **Sound like the engineers you’ll meet.** “We” and “you”, no hype, no stock phrases.
 5. **Our own words.** Never borrow phrasing from another site.
-6. **House style.** US spelling, sentence case for headings and buttons, no prices.
+6. **House style.** US spelling, sentence case for headings and buttons, no prices except the Managed services plans.
 
 `npm run lint` fails on the banned phrases and British spellings (`scripts/voice.mjs`).
 

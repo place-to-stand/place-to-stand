@@ -1,5 +1,7 @@
+import type { Route } from 'next'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
+import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { Card } from '@/src/components/boxes'
 import { AFTER_LAUNCH, AFTER_LAUNCH_INTRO } from '@/src/lib/offers'
 
@@ -23,6 +25,11 @@ export function AfterLaunchSection() {
             <Card as='li' key={item.name} className='flex flex-col gap-grid-1'>
               <h3 className='type-card-title'>{item.name}</h3>
               <p className='text-base text-text-muted'>{item.body}</p>
+              {item.link && (
+                <ArrowLink href={item.link.href as Route} className='mt-auto'>
+                  {item.link.label}
+                </ArrowLink>
+              )}
             </Card>
           ))}
         </ul>

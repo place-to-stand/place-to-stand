@@ -1446,7 +1446,7 @@ export default function DesignPage() {
                   <dt className='type-card-title'>6. House style.</dt>
                   <dd className='text-base text-text-muted'>
                     US spelling, sentence case for headings and buttons, no
-                    prices.
+                    prices except the Managed services plans.
                   </dd>
                 </RuledRow>
               </RuledList>

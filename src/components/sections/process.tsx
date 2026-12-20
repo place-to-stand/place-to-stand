@@ -1,3 +1,5 @@
+import type { Route } from 'next'
+import Link from 'next/link'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
@@ -72,9 +74,20 @@ function StepsCards({
                 </span>
               </div>
               <h3 className='type-card-title'>{step.name}</h3>
-              <p className='text-base text-balance text-text-muted'>
-                {step.summary}
-              </p>
+              <div className='flex flex-col items-start gap-grid-half'>
+                <p className='text-base text-balance text-text-muted'>
+                  {step.summary}
+                </p>
+                {/* An inline link, so it can wrap in the narrow cards. */}
+                {step.link && (
+                  <Link
+                    href={step.link.href as Route}
+                    className='link-inline text-base'
+                  >
+                    {step.link.label}
+                  </Link>
+                )}
+              </div>
             </Card>
           ))}
         </ol>

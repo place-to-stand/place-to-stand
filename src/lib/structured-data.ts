@@ -1,4 +1,9 @@
 import { services } from '@/src/lib/services'
+import {
+  MANAGED_HEADER,
+  MANAGED_PLANS,
+  MANAGED_SERVICES_PATH,
+} from '@/src/lib/managed-services'
 import { team, type TeamMember } from '@/src/lib/team'
 import {
   CONTACT_EMAIL,
@@ -136,6 +141,33 @@ export const servicesJsonLd = {
       description: service.description,
       provider: { '@id': ORGANIZATION_ID },
       areaServed: { '@type': 'Country', name: 'United States' },
+    },
+  })),
+}
+
+/** Managed services, with its two monthly plans as offers. */
+export const managedServicesJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${absoluteUrl(MANAGED_SERVICES_PATH)}#service`,
+  name: 'Managed services for web apps',
+  serviceType: 'Web application monitoring and maintenance',
+  description: MANAGED_HEADER.intro,
+  url: absoluteUrl(MANAGED_SERVICES_PATH),
+  provider: { '@id': ORGANIZATION_ID },
+  areaServed: { '@type': 'Country', name: 'United States' },
+  offers: MANAGED_PLANS.map(plan => ({
+    '@type': 'Offer',
+    name: plan.name,
+    url: absoluteUrl(`${MANAGED_SERVICES_PATH}#plans`),
+    price: plan.price,
+    priceCurrency: 'USD',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: plan.price,
+      priceCurrency: 'USD',
+      unitCode: 'MON',
+      unitText: 'month',
     },
   })),
 }

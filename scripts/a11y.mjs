@@ -36,6 +36,7 @@ const PAGES = [
   '/blog',
   '/blog/to-build-or-not-to-build',
   '/platform/portal',
+  '/platform/managed-services',
   '/privacy',
   '/terms',
   '/nope-404',

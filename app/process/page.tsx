@@ -1,4 +1,5 @@
-import type { Metadata } from 'next'
+import type { Metadata, Route } from 'next'
+import Link from 'next/link'
 import { pageMetadata } from '@/src/lib/page-metadata'
 import { RuledRow } from '@/src/components/boxes'
 import {
@@ -147,7 +148,20 @@ export default function ProcessPage() {
                   className='flex flex-col gap-grid-half py-grid-1'
                 >
                   <dt className='type-card-title'>{item.q}</dt>
-                  <dd className='text-base text-text-muted'>{item.a}</dd>
+                  <dd className='text-base text-text-muted'>
+                    {item.a}
+                    {item.link && (
+                      <>
+                        {' '}
+                        <Link
+                          href={item.link.href as Route}
+                          className='link-inline'
+                        >
+                          {item.link.label}
+                        </Link>
+                      </>
+                    )}
+                  </dd>
                 </RuledRow>
               ))}
             </dl>

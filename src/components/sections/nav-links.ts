@@ -13,11 +13,15 @@ export type NavLink = (typeof NAV_LINKS)[number]
 export const FOOTER_GROUPS = [
   {
     label: 'Explore',
-    // The nav's pages minus Contact, with the Portal page under Platform (it
-    // isn't in the header nav).
+    // The nav's pages minus Contact, with Platform's own pages under it (they
+    // aren't in the header nav).
     links: [
       { href: '/platform' as const, label: 'Platform' },
       { href: '/platform/portal' as const, label: 'Portal' },
+      {
+        href: '/platform/managed-services' as const,
+        label: 'Managed services',
+      },
       { href: '/process' as const, label: 'Process' },
       { href: '/clients' as const, label: 'Clients' },
       { href: '/about' as const, label: 'About' },

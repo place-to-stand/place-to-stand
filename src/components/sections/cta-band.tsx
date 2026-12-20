@@ -24,6 +24,7 @@ export function CtaBand({
   description,
   label = 'Next Step',
   action = 'call',
+  quiet = 'note',
   secondary,
 }: {
   /** Analytics location for the links, e.g. 'home-cta-block'. */
@@ -34,6 +35,9 @@ export function CtaBand({
   /** 'call': the Book a call button with "or send us a note" under it (every
    *  page). 'audit': the audit link alone. */
   action?: 'call' | 'audit'
+  /** The quiet line under Book a call: "or send us a note", or "or Take
+   *  the free audit" (Managed services). */
+  quiet?: 'note' | 'audit'
   /** A second button beside Book a call, in place of the note line (Portal:
    *  "See the code"). External links open in a new tab. */
   secondary?: { label: string; href: string }
@@ -64,7 +68,7 @@ export function CtaBand({
               <>
                 <BookCallGroup
                   location={location}
-                  secondary={secondary ? 'none' : 'note'}
+                  secondary={secondary ? 'none' : quiet}
                   className='w-full sm:w-auto'
                   buttonClassName='w-full sm:w-auto'
                 />

@@ -225,6 +225,8 @@ export type Step = {
   time: string
   summary: string
   detail: string
+  /** Under the summary on the step cards (Home). */
+  link?: { label: string; href: string }
 }
 
 /** The five steps (approved Nov 13): `summary` is Home's wording, `detail`
@@ -270,6 +272,10 @@ export const STEPS: Step[] = [
     name: 'Keep building',
     time: 'Ongoing',
     summary: 'Each release builds on the last, so the work speeds up.',
+    link: {
+      label: 'See managed services',
+      href: '/platform/managed-services',
+    },
     detail:
       'Each release builds on the last, and your data already sits in one place, so the work speeds up.',
   },
@@ -279,10 +285,18 @@ export const STEPS: Step[] = [
 export const AFTER_LAUNCH_INTRO =
   'Once the first build is live, you choose how much help you want.'
 
-export const AFTER_LAUNCH = [
+export const AFTER_LAUNCH: {
+  name: string
+  body: string
+  link?: { label: string; href: string }
+}[] = [
   {
     name: 'Managed services',
-    body: 'We keep it running: uptime and security checks, updates tested before they go live, and fixes for what we find. You get a monthly email and a 30-minute check-in. Plans include hours each month, and unused hours don’t carry over to the next month. Ask us for a price.',
+    body: 'We keep it running: uptime and security checks, updates tested before they go live, and fixes for what we find. You get a monthly email and a 30-minute check-in. Plans include hours each month, and unused hours don’t carry over to the next month.',
+    link: {
+      label: 'See managed services',
+      href: '/platform/managed-services',
+    },
   },
   {
     name: 'Training',
@@ -304,7 +318,11 @@ export const PAYMENT = {
   body: 'We bill only for the hours a person spends on your work. Development hours come in prepaid blocks, with a five-hour minimum to start, and they never expire. AI tools and agents cost nothing extra, and neither do features our portal already has: you pay only for the time to set them up and shape them. No contract. Walk away any time.',
 }
 
-export const FAQ = [
+export const FAQ: {
+  q: string
+  a: string
+  link?: { label: string; href: string }
+}[] = [
   {
     q: 'How soon will something work?',
     a: 'The first release is usually in daily use within 2 to 6 weeks.',
@@ -337,6 +355,14 @@ export const FAQ = [
   {
     q: 'What happens after launch?',
     a: 'You choose. If you want, we keep it running for an agreed price, with a monthly email and a 30-minute check-in. We can teach your team to use AI tools on their own work, and we keep building when you’re ready for more. Either way, we’re always an email or a message away.',
+  },
+  {
+    q: 'Can you look after an app we built ourselves?',
+    a: 'Yes, if it’s a web app in production. We monitor it, keep it updated and fix what breaks, for a flat monthly fee.',
+    link: {
+      label: 'See managed services',
+      href: '/platform/managed-services',
+    },
   },
   {
     q: 'Can I leave?',
