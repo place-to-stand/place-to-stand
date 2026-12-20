@@ -10,16 +10,20 @@ import { cn } from '@/src/lib/utils'
  */
 export function ContactDetails({
   email = false,
+  stacked = false,
   className,
 }: {
   /** Lead with the email (Contact), not in the footer. */
   email?: boolean
+  /** One per line at every width (the footer's brand column). */
+  stacked?: boolean
   className?: string
 }) {
   return (
     <address
       className={cn(
-        'flex flex-col items-start gap-1 type-fine not-italic lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-2',
+        'flex flex-col items-start gap-1 type-fine not-italic',
+        !stacked && 'lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-2',
         className
       )}
     >
@@ -36,9 +40,11 @@ export function ContactDetails({
       <a href={PHONE.href} className='link-nav'>
         {PHONE.display}
       </a>
-      <span aria-hidden className='hidden lg:inline'>
-        ·
-      </span>
+      {!stacked && (
+        <span aria-hidden className='hidden lg:inline'>
+          ·
+        </span>
+      )}
       <span>{STREET_ADDRESS.line}</span>
     </address>
   )

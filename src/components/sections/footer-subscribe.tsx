@@ -22,9 +22,9 @@ export function FooterSubscribe() {
           <label htmlFor='footer-subscribe-email' className='sr-only'>
             Email address
           </label>
-          {/* Button beside the input when the column is a full row (tablet
-              to 1279px); stacked on phones and in the narrow 1280px+ column. */}
-          <div className='flex max-w-xl flex-col gap-grid-half sm:flex-row xl:flex-col'>
+          {/* Button beside the input when the column is a full row (large
+              phones); stacked below that and in the columns from md up. */}
+          <div className='flex max-w-xl flex-col gap-grid-half sm:flex-row md:flex-col'>
             <Input
               id='footer-subscribe-email'
               name='email'
@@ -41,7 +41,7 @@ export function FooterSubscribe() {
               size='lg'
               loading={isPending}
               loadingLabel='Subscribing…'
-              className='w-full sm:w-auto sm:shrink-0 xl:w-full'
+              className='w-full sm:w-auto sm:shrink-0 md:w-full'
             >
               Subscribe
             </Button>
