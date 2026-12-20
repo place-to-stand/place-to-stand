@@ -7,6 +7,11 @@
  */
 export const DESIGN_SECTION_GROUPS = [
   {
+    title: 'Principles',
+    intro: 'What every page follows, and what guards each rule.',
+    sections: [{ id: 'principles', label: 'Site principles' }],
+  },
+  {
     title: 'Tokens',
     intro:
       'Colors, type, spacing and motion: the values every other piece is made of.',

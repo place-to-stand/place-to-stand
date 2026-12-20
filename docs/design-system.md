@@ -7,6 +7,39 @@ follows.
 Breakpoints: **phone** (below 768px), **tablet** (`md`, 768px up), **laptop** (`lg`, 1024px up). All structural
 values sit on the 24px grid (12px half steps for fine structure); see the grid rule in `CLAUDE.md`.
 
+## Site principles
+
+Eight rules every page follows, then the standing ones. Each ends with what guards it: a lint rule or script that
+fails on its own, or a person looking (`npm run review:shots`).
+
+1. **Don't repeat.** Each fact appears once per page, where it does the most work, and each sentence is written once
+   in the code. (guard: scripts/design/repeats.mjs, scripts/copy-check.mjs)
+2. **Lead with the answer.** A section opens with the number, the name or the result, then explains. (guard: review)
+3. **Hierarchy by type, not boxes.** Size and weight say what matters; a box only holds things being compared.
+   Nobody should meet a wall of text: intros aim for 45 words and card text for 25, and fail at 60 and 50.
+   (guard: scripts/design/word-walls.mjs, scripts/copy-check.mjs, review)
+4. **Color by job.** Lime is the main action plus one strong anchor per screen.
+   (guard: lint `design/lime-budget`, scripts/design/lime.mjs)
+5. **Empty is silent.** No dead space, no dead columns, no label or helper text that only fills a gap.
+   (guard: scripts/design/dead-space.mjs, review)
+6. **Nothing moves.** Hover, focus and reveal change color, opacity or transform, never layout or text.
+   (guard: lint `design/no-moving-states`, scripts/design/shift.mjs)
+7. **One way per job.** One label style per background, one card style, three link styles.
+   (guard: lint `design/link-role`, `design/no-raw-border`)
+8. **Keep what works.** The lime marker on light, the Book a call button, the hero's choreography and the Heatonist
+   panel stay as approved in November. (guard: test:visual, review)
+
+Standing rules:
+
+- On light sections lime appears only as the marker behind black label text and as the lime button. (guard: review)
+- Never a colored bar down the left of a block. (guard: lint `design/no-left-accent`)
+- No more than two dark sections in a row. (guard: scripts/design/dark-runs.mjs)
+- Everything that frames the page sits on the 24px grid. (guard: lint `design/no-raw-spacing`)
+- Nothing runs out of its box or makes the page scroll sideways. (guard: scripts/design/overflow.mjs)
+- Anything you tap is 24px or more each way. (guard: scripts/design/hit-areas.mjs)
+
+The scripts in `scripts/design/` run together as `npm run test:layout`, the first part of `npm run test:design`.
+
 ## Tiers
 
 The system is six tiers, each built only from the one below. `npm run lint` enforces the import direction for
@@ -16,7 +49,7 @@ The system is six tiers, each built only from the one below. `npm run lint` enfo
 | ------------- | ---------------------------- | ---------------------------------------------------------------------------------- |
 | 1. Tokens     | `app/globals.css`            | Color, type, spacing, stroke, radius, shadow, stacking, motion                     |
 | 2. Primitives | `src/components/primitives/` | Buttons, inputs, links and CTA, logo, social icons, reveal                         |
-| 3. Boxes      | `src/components/boxes/`      | Card, LinkCard, StatTile, Callout, Panel, RuledRow/List, SideNote, Chip            |
+| 3. Boxes      | `src/components/boxes/`      | Card, LinkCard, StatTile, Callout, Panel, RuledRow/List, Chip                      |
 | 4. Patterns   | `src/components/patterns/`   | Section scaffolding, headings, arrow link, tag row, drawings, logo wall, UI pieces |
 | 5. Sections   | `src/components/sections/`   | Page-level blocks with named variants and a fixed tone                             |
 | 6. Templates  | `src/components/templates/`  | Whole-page layouts that pages render                                               |
@@ -33,7 +66,7 @@ they work with any spacing utility: `pt-page-start`, `gap-section`, `p-card`, `p
 | `page-top`   | 36 / 48 / 72            | Under the fixed nav to a page's first content (and the home hero)                                                                      |
 | `page-start` | nav height + page-top   | `<main>` top padding on every page (the nav is fixed over the page)                                                                    |
 | `section`    | 96 / 120 / 192          | Between two sections, content to content; also a page's end (`pb-…`)                                                                   |
-| `edge`       | 72 / 96 / 120           | Last content to the closing callout's dots; home hero line to sections                                                                 |
+| `edge`       | 72 / 96 / 120           | Last content to the closing band; home hero line to sections                                                                           |
 | `header`     | 48 / 72 / 96            | A page header to the content in the same section                                                                                       |
 | `stack`      | 48 / 48 / 72            | A section's heading group to its cards, list or form                                                                                   |
 | `intro`      | 24 at every width       | A heading group to its intro paragraph                                                                                                 |
@@ -41,9 +74,9 @@ they work with any spacing utility: `pt-page-start`, `gap-section`, `p-card`, `p
 | `eyebrow`    | 24 / 24 / 24            | The small label above a title, to that title                                                                                           |
 | `grid-half`  | 12                      | Tight structural pairs                                                                                                                 |
 | `card`       | 24 / 24 / 36            | Inner padding of cards and panels                                                                                                      |
-| `callout`    | 24 / 48 / 72            | Inner padding of the dotted callout box                                                                                                |
+| `callout`    | 24 / 48 / 72            | Inner padding of a `Callout`                                                                                                           |
 | `band-pad`   | 48 / 60 / 96            | A light or dark `Band`'s own top and bottom padding: half the section gap, so a tone change still puts one section gap between content |
-| `band`       | 72 / 96 / 96            | Depth of the callout's dots above and below its box                                                                                    |
+| `band`       | 72 / 96 / 96            | Bottom padding of the audit page                                                                                                       |
 
 Cards in a grid sit `grid-1` (24px) apart. Raw grid tokens (`grid-half` … `grid-8`) stay available for anything
 that is not one of these roles.
@@ -51,7 +84,7 @@ that is not one of these roles.
 #### Who owns the space
 
 - **The page owns the gaps between sections.** A page stacks its sections in `flex flex-col gap-section` and ends
-  with `pb-edge` before a closing callout or `pb-section` before the footer. Sections themselves have no outer
+  with `pb-edge` before the closing band or `pb-section` before the footer. Sections themselves have no outer
   padding.
 - **Text is trimmed to its letters.** Headings, paragraphs and labels use `text-box: trim-both cap alphabetic`, so a
   48px gap is 48px from the baseline above to the cap height below. Firefox does not support this yet and keeps the
@@ -63,19 +96,21 @@ that is not one of these roles.
 Utilities defined with `@utility` in `app/globals.css`. Size, weight, leading, tracking and color come with the
 role; add only layout classes (margins, max-width, `text-balance`, `uppercase`).
 
-| Role                 | Size (phone / tablet up) | Weight | Use                                                               |
-| -------------------- | ------------------------ | ------ | ----------------------------------------------------------------- |
-| `type-page-title`    | 36 / 60                  | Bold   | The `h1` of an inner page                                         |
-| `type-section-title` | 36 / 48                  | Bold   | Section and callout headings                                      |
-| `type-card-title`    | 20                       | Semi   | Card, panel, step and list-item headings                          |
-| `type-intro`         | 16 / 18, muted           | Normal | The paragraph under a page/section title                          |
-| `type-lead`          | 16 / 18, text color      | Normal | Reading text one step up: blog bodies, statements, quotes in copy |
-| `type-stat`          | 48 / 60                  | Bold   | Big numbers in stat tiles                                         |
-| `type-quote`         | 30 / 48                  | Semi   | Pull quotes                                                       |
-| `type-voice`         | 22 (28 from 1280px)      | Light  | A client's words set large (Home's quotes)                        |
-| body (`text-base`)   | 16                       | Normal | Reading text                                                      |
-| `bp-label`           | mono 14, caps, accent    | Medium | The small label above a heading                                   |
-| `type-fine`          | mono 12, caps, muted     | Normal | Short fine print and tags only                                    |
+| Role                 | Size (phone / tablet up)                   | Weight | Use                                                               |
+| -------------------- | ------------------------------------------ | ------ | ----------------------------------------------------------------- |
+| `type-closing-title` | 9vw from 44; 7.5vw, 76 to 120, from laptop | Bold   | The closing band's one line, the largest type on the page         |
+| `type-time`          | 2.5vw, 28 to 36                            | Bold   | How long a step takes (Home's timeline)                           |
+| `type-page-title`    | 36 / 60                                    | Bold   | The `h1` of an inner page                                         |
+| `type-section-title` | 36 / 48                                    | Bold   | Section headings                                                  |
+| `type-card-title`    | 20                                         | Semi   | Card, panel, step and list-item headings                          |
+| `type-intro`         | 16 / 18, muted                             | Normal | The paragraph under a page/section title                          |
+| `type-lead`          | 16 / 18, text color                        | Normal | Reading text one step up: blog bodies, statements, quotes in copy |
+| `type-stat`          | 48 / 60                                    | Bold   | Big numbers in stat tiles                                         |
+| `type-quote`         | 30 / 48                                    | Semi   | Pull quotes                                                       |
+| `type-voice`         | 22 (28 from 1280px)                        | Light  | A client's words set large (Home's quotes)                        |
+| body (`text-base`)   | 16                                         | Normal | Reading text                                                      |
+| `bp-label`           | mono 14, caps, accent                      | Medium | The small label above a heading                                   |
+| `type-fine`          | mono 12, caps, muted                       | Normal | Short fine print and tags only                                    |
 
 The home hero headline is the one exception: it is sized to the window.
 
@@ -86,22 +121,22 @@ Type floor (from `CLAUDE.md`): reading text is 16px, never below 14px; 12px only
 
 ### Colors
 
-| Token              | Value                                                | Use                                                |
-| ------------------ | ---------------------------------------------------- | -------------------------------------------------- |
-| `bg`               | `#0e0f11`                                            | Page background                                    |
-| `bg-card`          | `#1a1b1f`                                            | Cards, the callout box, accordion rows             |
-| `bg-elevated`      | `#242529`                                            | Hover state of cards                               |
-| `bg-panel`         | `rgba(22, 24, 28, 0.88)`                             | Translucent panels over the dot grid (audit)       |
-| `text`             | `#e8e6e3`                                            | Headings and primary text                          |
-| `text-muted`       | `#a8a8ac`                                            | Secondary text, intros                             |
-| `accent`           | `#b5f542`                                            | Labels, links, primary buttons, strong lines       |
-| `accent-subtle`    | accent at 60% (#b5f54299; ink at 40% on light bands) | Subtle accent lines: borders, rings, underlines    |
-| `accent-line`      | lime, ink on light bands                             | Bullets, link bars and underlines, button outlines |
-| `accent-muted`     | accent at 15%                                        | Accent-tinted backgrounds                          |
-| `accent-secondary` | `#b4b4b4`                                            | Pillar card text                                   |
-| `border`           | `#2a2b30`                                            | Dividers and card borders                          |
-| `border-light`     | `#3a3b40`                                            | Lighter dividers                                   |
-| `line`             | `#6e7078`                                            | Schematic line-work in drawings                    |
+| Token              | Value                                                | Use                                                            |
+| ------------------ | ---------------------------------------------------- | -------------------------------------------------------------- |
+| `bg`               | `#0e0f11`                                            | Page background                                                |
+| `bg-card`          | `#1a1b1f`                                            | Cards, callouts, accordion rows, the footer                    |
+| `bg-elevated`      | `#242529`                                            | Hover state of cards                                           |
+| `bg-panel`         | `rgba(22, 24, 28, 0.88)`                             | Translucent panels over the dot grid (audit)                   |
+| `text`             | `#e8e6e3`                                            | Headings and primary text                                      |
+| `text-muted`       | `#a8a8ac`                                            | Secondary text, intros                                         |
+| `accent`           | `#b5f542`                                            | Section labels on dark, primary buttons, one highlight         |
+| `accent-subtle`    | accent at 60% (#b5f54299; ink at 40% on light bands) | Subtle accent lines: borders, rings, underlines                |
+| `accent-line`      | lime, ink on light bands                             | Link bars and underlines, hover strokes, quote marks and stars |
+| `accent-muted`     | accent at 15%                                        | Accent-tinted backgrounds                                      |
+| `accent-secondary` | `#b4b4b4`                                            | Pillar card text                                               |
+| `border`           | `#2a2b30`                                            | Dividers and card borders                                      |
+| `border-light`     | `#3a3b40`                                            | Lighter dividers                                               |
+| `line`             | `#6e7078`                                            | Schematic line-work in drawings                                |
 
 No gradients; solid colors only.
 
@@ -115,12 +150,20 @@ band pads itself by the `band-pad` role top and bottom.
 
 #### Accent on light bands
 
-Lime only appears on light bands as a fill behind dark text: the label marker and the primary button. Lines, bullets and underlines use `accent-line`, which is lime on dark bands and ink on light ones, so a component never needs a light variant.
+Lime only appears on light bands as a fill behind dark text: the label marker and the primary button. Link bars and underlines use `accent-line`, which is lime on dark bands and ink on light ones, so a component never needs a light variant.
+
+#### Accent on dark bands
+
+Lime is kept for the main action (the primary button) and one highlight per screen: the first step of a timeline, the result in a drawing. The small section labels stay lime too. Bullets, numerals, tags, step times, stat numbers and links at rest are `text` or `text-muted`.
+
+#### Mono caps
+
+Mono caps are for small labels and numbers only: section labels, group names, captions, dates, step times. Header and footer links, links in the page and reading text are in the body face.
 
 #### Accent lines
 
 Two strengths only: **`accent-subtle`** for borders, focus rings and link underlines, and **`accent`** (strong) for
-active states and highlighted panels. The corner marks (2px) are solid: `accent-line`, lime on dark bands and ink on light ones. Do not use other opacities (`border-accent/50` etc.).
+active states and highlighted panels. Corner marks (`BlueprintCorners`, 2px) sit around the Home hero headline and nowhere else. Never a colored bar down the left of a block. Do not use other opacities (`border-accent/50` etc.).
 
 ### Motion
 
@@ -144,15 +187,15 @@ every one has a `prefers-reduced-motion` end state.
 The hero intro is the site's motion reference (`sections/hero-section.tsx`, `.hero-*` in `globals.css`). New
 page-load motion should follow its shape: decoration first, content in short staged steps, the drawing after.
 
-| When             | What                                                                                                 |
-| ---------------- | ---------------------------------------------------------------------------------------------------- |
-| 0s               | Corner marks snap in (0.4s, ease-enter).                                                             |
-| 0s, 0.12s, 0.24s | Each headline line settles 10px while a curtain slides off it (0.5s); text is opaque from frame one. |
-| 0.85s            | The description rises 14px and fades in (0.6s).                                                      |
-| 1s               | The buttons rise and fade in (0.6s).                                                                 |
-| 0.8s on          | The drawing builds group by group (to 1.75s), bars grow from 1.9s, live detail at 3.2s.              |
-| up to 3s         | Sections already in view under the hero wait for the intro before revealing.                         |
-| reduced motion   | Every step shows its end state.                                                                      |
+| When           | What                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| 0s             | Corner marks snap in (0.4s, ease-enter).                                                       |
+| 0s             | The headline settles 10px while a curtain slides off it (0.5s); text is opaque from frame one. |
+| 0.85s          | The description rises 14px and fades in (0.6s).                                                |
+| 1s             | The buttons rise and fade in (0.6s).                                                           |
+| 0.8s on        | The drawing builds group by group (to 1.75s), bars grow from 1.9s, live detail at 3.2s.        |
+| up to 3s       | Sections already in view under the hero wait for the intro before revealing.                   |
+| reduced motion | Every step shows its end state.                                                                |
 
 Scroll reveals (`Reveal`, `AnimatedSection`) slide sections in once as they enter the window.
 
@@ -173,17 +216,17 @@ One shared definition in `src/components/primitives/cta.tsx`, so every place mat
   - **Reduced motion** shows the end state at once.
 - **`AuditLink`**: the "Take the free audit" action link, never a button.
 - **`NoteLink`**: the "send us a note" action link, to the Contact message form (`/contact#message`).
-- **`BookCallGroup`**: the button with one line centered under it (24px gap, 12px mono caps, "or" muted). `secondary` picks the line: `audit` ("or Take the free audit", the default), `note` ("or send us a note", the closing bands) or `none` (when a second button stands beside it).
+- **`BookCallGroup`**: the button with one line of body text under it, or after it with `beside` (24px gap, "or" muted). `secondary` picks the line: `audit` ("or Take the free audit", the default), `note` ("or send us a note", the closing bands) or `none` (when a second button stands beside it).
 
 ### Links
 
 Every text link is one of three roles, defined once in `app/globals.css`:
 
-| Role        | Class                                        | Looks like                                                                                                                                                                                                                                   | Use                                                                                                    |
-| ----------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Nav link    | `link-nav`                                   | Mono caps 12px, muted; on hover the text lightens and an accent bar slides in under it; the current page keeps the bar                                                                                                                       | Header, footer, fine print, phone menu Login                                                           |
-| Action link | `link-action` (or `ArrowLink` / `AuditLink`) | Mono caps 12px in the text color, no line at rest, the same sliding bar as nav links on hover with the arrow nudging 3px right (an outbound ↗ marked `link-out` nudges 2px up and right instead; no nudge under reduced motion), never wraps | Standalone links: "See the platform →", "Read the case study →", "Visit site ↗", "Take the free audit" |
-| Inline link | `link-inline`                                | Text-color words with a thin, quiet underline (text color at 35%), turning to the accent line on hover; wraps with the sentence                                                                                                              | Links inside paragraphs: body copy, blog posts, legal pages, fine print under forms                    |
+| Role        | Class                                        | Looks like                                                                                                                                                                                                                                            | Use                                                                                                    |
+| ----------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Nav link    | `link-nav`                                   | Body text, 16px, muted; on hover the text lightens and an accent bar slides in under it; the current page keeps the bar                                                                                                                               | Header, footer, phone menu Login                                                                       |
+| Action link | `link-action` (or `ArrowLink` / `AuditLink`) | Body text, 16px medium, in the text color, no line at rest, the same sliding bar as nav links on hover with the arrow nudging 3px right (an outbound ↗ marked `link-out` nudges 2px up and right instead; no nudge under reduced motion), never wraps | Standalone links: "See the platform →", "Read the case study →", "Visit site ↗", "Take the free audit" |
+| Inline link | `link-inline`                                | Text-color words with a thin, quiet underline (text color at 35%), turning to the accent line on hover; wraps with the sentence                                                                                                                       | Links inside paragraphs: body copy, blog posts, legal pages, fine print under forms                    |
 
 Profile icons (LinkedIn, GitHub, Clutch, X, Instagram) are the nav link role's icon variant: `SocialIcon` with the `link-icon` class, a 16px monochrome glyph in a 24px hit area, muted, turning to the accent line on hover. Used on the About founder rows and the footer bar.
 
@@ -197,16 +240,15 @@ Cards that are links (client photos, stat tiles, blog rows) are not text links: 
 
 Every box on the site is one of the components in `src/components/boxes`, and each one owns its stroke. Box lines are 1px; 2px is only for selected and focus states. Pages never draw a border themselves: `design/no-raw-border` fails lint outside the boxes, site chrome (header, footer, hero rule, logo), form controls, the audit tool and /design.
 
-| Component              | Stroke                                                                              | Fill       | Use for                                                 |
-| ---------------------- | ----------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------- |
-| `Card`                 | 1px `border`                                                                        | `bg-card`  | Modules, steps, facets, after-launch, anything compared |
-| `LinkCard`             | 1px `border`; hover changes fill only                                               | `bg-card`  | A whole card that is one link (Contact options)         |
-| `StatTile`             | a `Card`                                                                            | `bg-card`  | A number and what it counts, everywhere                 |
-| `Callout`              | none; 20px corner marks, 2px solid `accent-line` (`band` adds dots)                 | `bg-card`  | The page's one ask, a quote, the newsletter box         |
-| `Panel`                | none                                                                                | `bg-panel` | Holds a form or a tool (contact form, audit results)    |
-| `RuledRow`/`RuledList` | 1px top rule in `rule`; `accent` (Portal's ownership lines): 2px in `accent-subtle` | none       | Lists of rows: steps, FAQ, posts, legal clauses         |
-| `SideNote`             | 2px left bar in `accent-line` (the emphasis stroke)                                 | none       | A short aside: the billing promise, the proof line      |
-| `Chip`                 | 1px `border`                                                                        | none       | Short tags: tools, clients, a rank                      |
+| Component              | Stroke                                                                     | Fill       | Use for                                                   |
+| ---------------------- | -------------------------------------------------------------------------- | ---------- | --------------------------------------------------------- |
+| `Card`                 | 1px `border`                                                               | `bg-card`  | Modules, steps, facets, after-launch, anything compared   |
+| `LinkCard`             | 1px `border`; hover changes fill only                                      | `bg-card`  | A whole card that is one link (Contact options)           |
+| `StatTile`             | a `RuledRow` (1px top rule)                                                | none       | A number in the text color and what it counts, everywhere |
+| `Callout`              | none                                                                       | `bg-card`  | A quote or a form set apart from the text around it       |
+| `Panel`                | none                                                                       | `bg-panel` | Holds a form or a tool (contact form, audit results)      |
+| `RuledRow`/`RuledList` | 1px top rule in `rule`; `strong` (Portal's ownership lines): 2px in `line` | none       | Lists of rows: steps, FAQ, posts, legal clauses, founders |
+| `Chip`                 | 1px `border`                                                               | none       | Short tags: tools, clients, a rank                        |
 
 `rule` is one color per tone: `#2a2b30` on dark, `#cbcac4` on light.
 
@@ -219,8 +261,12 @@ The page scaffolding in `patterns/section.tsx`:
   Put it first in the page's first section, followed by `gap-header`.
 - **`Band`** and **`SectionHeading`** (`section.tsx`): a full-width light or dark band of sections, and a
   section's label + h2 + intro group.
-- **`CtaBand`** (`sections/cta-band.tsx`): the closing callout. Default title "Tell us where it hurts most." with Book a
-  call and "or send us a note" under it. Put it last in `<main>`, after a block ending in `pb-edge`. Takes `location`
+- **`ClosingBand`** (`sections/cta-band.tsx`): how every page ends. A full-width band of blueprint dots under a thin
+  rule, one line in `type-closing-title` (the largest type on the page) and the action, at the end of the line on a
+  laptop and under it below that. No box, no corner
+  marks. Referral and the audit pass it their own action.
+- **`CtaBand`** (`sections/cta-band.tsx`): the `ClosingBand` most pages use. Default title "Tell us where it hurts most."
+  with Book a call and "or send us a note" beside it. Put it last in `<main>`, after a block ending in `pb-edge`. Takes `location`
   (analytics) and optional `title`, `description`, and `secondary` (`{ label, href }`): a second outline button beside
   Book a call in place of the note line (Portal: "See the code").
 
@@ -247,9 +293,9 @@ Other patterns:
   visitor can add to. Set cards side by side (a sideways row on phones), one person each, with no window, times or
   order, so they never read as a conversation. Used by Home's warning signs.
 - **`OwnershipArtifact`** (`patterns/ownership-artifact.tsx`): the strip across the top of an ownership card showing what
-  the client ends up holding: a repository, a database or a server marked "Owner: you", seats, included features, the
-  clone command. Sample names only, hidden from screen readers.
-- **`SplitSection`** (`patterns/split-section.tsx`, proposed Nov 15, not yet used on any page; shown on /design): the asymmetric
+  the client ends up holding, a different thing on each: the repository and its owner, the database with AI training
+  off, the hosting bill, seats, an included feature, the export. Sample names only, hidden from screen readers.
+- **`SplitSection`** (`patterns/split-section.tsx`, shown on /design): the asymmetric
   split. The aside (usually a `SectionHeading`) takes columns 1-5 and sticks under the nav; the content takes columns
   7-12, with column 6 left as air (at 1440: 546px, a 138px gap, 636px). Below `lg` they stack and nothing sticks.
   Use it for one statement plus a long run of content, not for equal pieces (a grid of `Card`s).
@@ -284,11 +330,11 @@ raw pieces. The tone is exported on the component (`StepsSection.tone`).
 | Section                 | Variants                                                                                                            | Tone                                      |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
 | `Hero`                  | `home` (the Home hero), `page` (an inner page title)                                                                | dark                                      |
-| `ClientLogosSection`    | one layout, under the Home hero                                                                                     | dark                                      |
-| `ProofSection`          | one layout (Home, `#results`): the Heatonist and Hot Ones copy beside four lifted-out pieces                        | dark                                      |
+| `ClientLogosSection`    | the hero's foot on Home, on the hero's own background; a strip under the audit's hero                               | dark                                      |
+| `ProofSection`          | one layout (Home, `#results`): heading, the three Heatonist numbers, then the black panel of lifted-out pieces      | light                                     |
 | `ClientQuotesSection`   | one layout (Home, after the proof): two clients' words set large                                                    | light                                     |
 | `SoundFamiliarSection`  | one layout (Home): per place, three separate message cards and what we build for it                                 | dark                                      |
-| `WhoYouWorkWithSection` | one layout (Home): the promise, then the two founders as a pair of cards                                            | light                                     |
+| `WhoYouWorkWithSection` | one layout (Home): heading with its intro beside it, then the two founders side by side                             | light                                     |
 | Offers (`offers.tsx`)   | detail only: `OfferDetail` (Run, Sell), `SeniorHelpSection`, `DataHomeSection`, each its own Platform band          | the band it sits in (Platform alternates) |
 | `ResultsSection`        | one layout: the Heatonist case study, featured at the top of Clients                                                | dark                                      |
 | `StepsSection`          | `timeline` (Home, with `showBilling`): steps on one line, down the left or across the top from xl; `rows` (Process) | dark on Home, light on Process            |
@@ -299,11 +345,16 @@ raw pieces. The tone is exported on the component (`StepsSection.tone`).
 
 Header, footer and the audit tool also live in `sections/`.
 
+The footer has two parts with a hairline between them. Above: the logo, the one-line description and the newsletter
+on the left, three groups of links on the right, each under a `type-fine` name. Below: phone and address on the left,
+profile icons, copyright and the legal links on the right. Links are `link-nav`; the newsletter button is the quiet
+outline one, so the page's lime stays with Book a call.
+
 ## 6. Templates
 
 | Template                     | Page       | Layout                                                                                   |
 | ---------------------------- | ---------- | ---------------------------------------------------------------------------------------- |
-| `HomeTemplate`               | Home       | Hero, logos and proof, then light and dark bands of sections, closing band               |
+| `HomeTemplate`               | Home       | Hero with the client logos at its foot, then light and dark bands by turns, closing band |
 | `OfferPageTemplate`          | Platform   | Hero, Run, Sell, Senior help, data and ownership, after launch, closing band             |
 | `CaseStudyTemplate`          | Heatonist  | Hero with the numbers, spec rows, quote, the work beside lifted-out pieces, closing band |
 | `ArticleShell`/`ArticleBody` | Blog posts | A shell shared by every post, and the post that streams into it                          |
@@ -382,11 +433,13 @@ How the site sounds (approved Nov 10):
 
 ## Checks
 
-`npm run lint` runs the design rules in `lint/rules/design.mjs` (tests in `lint/tests/`): no raw spacing above 8px micro-spacing, no raw text sizes outside the type roles (12px mono labels allowed), no raw colors, no raw borders outside the boxes, every text link on a link role, pages build sections from `Section` / `PageHeader` / `Band` / `CtaBand`, and each component tier imports only from the tiers below. Deliberate exceptions carry an `eslint-disable-next-line` comment saying why.
+`npm run lint` runs the design rules in `lint/rules/design.mjs` (tests in `lint/tests/`): no raw spacing above 8px micro-spacing, no raw text sizes outside the type roles (12px mono labels allowed), no raw colors, no raw borders outside the boxes, every text link on a link role, pages build sections from `Section` / `PageHeader` / `Band` / `CtaBand`, and each component tier imports only from the tiers below. Deliberate exceptions carry an `oxlint-disable-next-line` comment saying why. It also runs the voice check (`scripts/voice.mjs`) and the copy check (`scripts/copy-check.mjs`: no sentence written twice, no field over its word limit).
 
-Four more checks run against a production build (`npm run build && npm start`), together as
+Five more checks run against a production build (`npm run build && npm start`), together as
 `npm run test:design`, using the Chrome on the machine:
 
+- `npm run test:layout`: every page at 390, 834, 1024 and 1440 against the Site principles, about half a minute. Each
+  failure prints the check, page, element, reason and widths. One check per file in `scripts/design/`.
 - `npm run test:contrast`: WCAG AA for text on every background, dark and light bands, plus the focus ring and
   control edges (3:1). Decorative lines are reported as advisory.
 - `npm run test:a11y`: axe-core on 15 pages at 390 and 1440, plus headings, repeated ids and the skip link
@@ -396,5 +449,9 @@ Four more checks run against a production build (`npm run build && npm start`), 
   hidden; their frames stay). `npm run test:visual:update` accepts the current pages.
 - `npm run test:budget`: Home's FCP, LCP, CLS and JS, CSS, font and image weight on desktop and a throttled phone,
   against the limits in `scripts/budget.json`.
+
+CI runs `test:layout`, `test:contrast` and `test:a11y` on every pull request. The pre-push hook (`.githooks/pre-push`)
+runs `test:layout` before a push that changes what visitors see. `npm run review:shots` is the part no script can do:
+every page at three widths in `review/<date>/`, with a checklist to fill in.
 
 See every token and component live at `/design`. It is public so it can be shared with clients, but it is `noindex` and left out of the sitemap and `llms.txt`. It is deliberately not disallowed in `robots.txt`: crawlers have to fetch the page to see the noindex.

@@ -19,7 +19,7 @@ env:
 # job's setup would cost more than it saves.
 jobs:
   check:
-    name: Format, lint, type-check, build
+    name: Format, lint, type-check, build, design
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -46,3 +46,13 @@ jobs:
       - run: npm run type-check
       # postbuild's IndexNow ping runs only on Vercel production builds.
       - run: npm run build
+      # The design checks, on the build above, in the runner's own Chrome.
+      # test:visual and test:budget stay local: their baselines and limits
+      # come from one Mac, and fonts and speed differ here.
+      - name: Design checks
+        run: |
+          npm start > server.log 2>&1 &
+          curl --silent --fail --output /dev/null --retry 40 --retry-delay 1 --retry-all-errors http://localhost:3000
+          npm run test:layout
+          npm run test:contrast
+          npm run test:a11y

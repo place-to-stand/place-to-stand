@@ -28,7 +28,16 @@ const config = [
       'design/no-raw-aspect': 'error',
       'design/no-raw-focus': 'error',
       'design/link-role': 'error',
+      'design/no-left-accent': 'error',
+      'design/no-moving-states': 'error',
     },
+  },
+  // One lime highlight per section component; the audit's screens use it for
+  // state (the picked answer, the step you're on).
+  {
+    files: ['src/components/sections/**/*.tsx'],
+    ignores: ['src/components/sections/audit/**'],
+    rules: { 'design/lime-budget': 'error' },
   },
   // Pages build their sections from Section / PageHeader / Band / CtaBand.
   // Components may use a semantic <section> inside themselves.

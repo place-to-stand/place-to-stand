@@ -133,3 +133,49 @@ run('no-raw-aspect', {
     { code: "<div className={cn('aspect-square', x)} />", errors: 1 },
   ],
 })
+
+run('no-left-accent', {
+  valid: [
+    "<div className='border border-accent' />",
+    "<div className='border-l border-border' />",
+    "<div className='border-l-0 border-accent' />",
+  ],
+  invalid: [
+    { code: "<div className='border-l-4 border-accent' />", errors: 1 },
+    {
+      code: "<div className='md:border-l-2 border-l-accent-subtle' />",
+      errors: 1,
+    },
+    {
+      code: "<div className={cn('border-s-2', on && 'border-accent-line')} />",
+      errors: 1,
+    },
+  ],
+})
+
+run('no-moving-states', {
+  valid: [
+    "<a className='font-semibold hover:bg-bg-elevated focus-visible:focus-ring' />",
+    "<button className='active:translate-y-px hover:border-accent-line' />",
+    "<a className='group-hover:text-text hover:opacity-80' />",
+  ],
+  invalid: [
+    { code: "<a className='hover:font-bold' />", errors: 1 },
+    { code: "<a className='group-hover:pl-2' />", errors: 1 },
+    { code: "<a className='focus:border-2' />", errors: 1 },
+    { code: "<a className={cn('md:hover:text-lg')} />", errors: 1 },
+  ],
+})
+
+run('lime-budget', {
+  valid: [
+    "const A = () => <p><b className='text-accent' /><i className='text-text' /></p>",
+    "const A = () => <p><b className='bg-accent' /><i className='hover:text-accent' /></p>",
+  ],
+  invalid: [
+    {
+      code: "const A = () => <p><b className='text-accent' /><i className='bg-accent' /></p>",
+      errors: [{ messageId: 'over' }],
+    },
+  ],
+})

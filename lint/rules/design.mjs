@@ -120,7 +120,7 @@ export const noRawColor = classRule({
 })
 
 // Borders: boxes own their strokes. Card, LinkCard, StatTile, Callout,
-// Panel, RuledRow, RuledList, SideNote and Chip (src/components/boxes) carry every border on the site, so a page never draws one.
+// Panel, RuledRow, RuledList and Chip (src/components/boxes) carry every border on the site, so a page never draws one.
 // Turned off in lint/config.mjs for boxes.tsx itself and for UI
 // primitives; anything else that truly needs a border says why in a
 // disable comment.
@@ -130,7 +130,7 @@ const NOT_A_STROKE =
   /^border-(?:collapse|separate|spacing(?:-.+)?)$|^border(?:-[trblxyse])?-0$/
 export const noRawBorder = classRule({
   description: 'Borders come from the shared box components',
-  message: `${DOC} → Boxes: "{{cls}}" draws a border. Use Card, LinkCard, StatTile, Callout, Panel, RuledRow, RuledList, SideNote or Chip from src/components/boxes.`,
+  message: `${DOC} → Boxes: "{{cls}}" draws a border. Use Card, LinkCard, StatTile, Callout, Panel, RuledRow, RuledList or Chip from src/components/boxes.`,
   test: cls => BORDER.test(cls) && !NOT_A_STROKE.test(cls),
 })
 
@@ -213,6 +213,82 @@ export const sectionComponent = {
   },
 }
 
+// No colored bar down a block's left side (Site principles, standing rules).
+// Reads the whole class string, since the width and the color are usually
+// two classes.
+export const noLeftAccent = {
+  meta: {
+    type: 'problem',
+    docs: { description: 'No accent-colored left border' },
+    schema: [],
+    messages: {
+      bar: `${DOC} → Site principles: a colored bar down the left of a block. Set the block apart with space or type.`,
+    },
+  },
+  create(context) {
+    return {
+      JSXOpeningElement(node) {
+        const all = attributeStrings(attribute(node, 'className'))
+          .flatMap(s => s.value.split(/\s+/))
+          .map(bare)
+        const left = all.some(
+          c => /^border-[ls](?:-|$)/.test(c) && !/-0$/.test(c)
+        )
+        const accent = all.some(c => /^border-(?:[ls]-)?accent/.test(c))
+        if (left && accent) context.report({ node, messageId: 'bar' })
+      },
+    }
+  },
+}
+
+// Nothing moves (Site principles, 6): a hover, focus or press changes color,
+// opacity or transform, never a size, space or weight, which would push the
+// text around it.
+const STATE =
+  /(?:^|:)(?:(?:group|peer)-)?(?:hover|focus|focus-visible|focus-within|active)(?:\/[\w-]+)?:/
+const MOVES =
+  /^-?(?:(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y|w|h|size|min-w|min-h|max-w|max-h|leading|tracking|basis)-.+|text-(?:xs|sm|base|lg|xl|\dxl)|font-(?:thin|extralight|light|normal|medium|semibold|bold|extrabold|black)|type-.+|border(?:-[trblxyse])?(?:-\d+)?)$/
+export const noMovingStates = classRule({
+  description: 'Hover, focus and press never change size, space or weight',
+  message: `${DOC} → Site principles: "{{cls}}" moves the layout on hover, focus or press. Change color, opacity or transform instead.`,
+  test: (base, cls) => STATE.test(cls) && MOVES.test(base),
+})
+
+// Lime budget (Site principles, 4): a section component sets lime itself at
+// most once; its button and label bring their own. Classes behind a state
+// (hover:, data-active:) and the small label don't count. test:layout counts
+// what is really on the page.
+const LIME = /^(?:bg|text)-accent$/
+export const limeBudget = {
+  meta: {
+    type: 'problem',
+    docs: { description: 'One lime highlight per section component' },
+    schema: [],
+    messages: {
+      over: `${DOC} → Site principles: {{count}} lime highlights in one section component, 1 at most. Keep the strongest; the rest are text or text-muted.`,
+    },
+  },
+  create(context) {
+    const hits = []
+    return {
+      JSXOpeningElement(node) {
+        const lime = attributeStrings(attribute(node, 'className')).some(s =>
+          s.value.split(/\s+/).some(c => LIME.test(c))
+        )
+        if (lime) hits.push(node)
+      },
+      'Program:exit'() {
+        if (hits.length > 1)
+          context.report({
+            node: hits[1],
+            messageId: 'over',
+            data: { count: String(hits.length) },
+          })
+      },
+    }
+  },
+}
+
 export const rules = {
   'no-raw-spacing': noRawSpacing,
   'no-raw-text-size': noRawTextSize,
@@ -222,4 +298,7 @@ export const rules = {
   'no-raw-focus': noRawFocus,
   'link-role': linkRole,
   'section-component': sectionComponent,
+  'no-left-accent': noLeftAccent,
+  'no-moving-states': noMovingStates,
+  'lime-budget': limeBudget,
 }

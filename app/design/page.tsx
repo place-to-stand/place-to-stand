@@ -52,7 +52,6 @@ import {
   Panel,
   RuledList,
   RuledRow,
-  SideNote,
   StatTile,
 } from '@/src/components/boxes'
 import {
@@ -73,6 +72,80 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
+/** docs/design-system.md > Site principles, in the same words. */
+const PRINCIPLES = [
+  {
+    name: '1. Don’t repeat.',
+    rule: 'Each fact appears once per page, where it does the most work, and each sentence is written once in the code.',
+    guard: 'scripts/design/repeats.mjs, scripts/copy-check.mjs',
+  },
+  {
+    name: '2. Lead with the answer.',
+    rule: 'A section opens with the number, the name or the result, then explains.',
+    guard: 'review',
+  },
+  {
+    name: '3. Hierarchy by type, not boxes.',
+    rule: 'Size and weight say what matters; a box only holds things being compared. Nobody should meet a wall of text: intros aim for 45 words and card text for 25, and fail at 60 and 50.',
+    guard: 'scripts/design/word-walls.mjs, scripts/copy-check.mjs, review',
+  },
+  {
+    name: '4. Color by job.',
+    rule: 'Lime is the main action plus one strong anchor per screen.',
+    guard: 'lint design/lime-budget, scripts/design/lime.mjs',
+  },
+  {
+    name: '5. Empty is silent.',
+    rule: 'No dead space, no dead columns, no label or helper text that only fills a gap.',
+    guard: 'scripts/design/dead-space.mjs, review',
+  },
+  {
+    name: '6. Nothing moves.',
+    rule: 'Hover, focus and reveal change color, opacity or transform, never layout or text.',
+    guard: 'lint design/no-moving-states, scripts/design/shift.mjs',
+  },
+  {
+    name: '7. One way per job.',
+    rule: 'One label style per background, one card style, three link styles.',
+    guard: 'lint design/link-role, design/no-raw-border',
+  },
+  {
+    name: '8. Keep what works.',
+    rule: 'The lime marker on light, the Book a call button, the hero’s choreography and the Heatonist panel stay as approved in November.',
+    guard: 'test:visual, review',
+  },
+  {
+    name: 'Standing rule',
+    rule: 'On light sections lime appears only as the marker behind black label text and as the lime button.',
+    guard: 'review',
+  },
+  {
+    name: 'Standing rule',
+    rule: 'Never a colored bar down the left of a block.',
+    guard: 'lint design/no-left-accent',
+  },
+  {
+    name: 'Standing rule',
+    rule: 'No more than two dark sections in a row.',
+    guard: 'scripts/design/dark-runs.mjs',
+  },
+  {
+    name: 'Standing rule',
+    rule: 'Everything that frames the page sits on the 24px grid.',
+    guard: 'lint design/no-raw-spacing',
+  },
+  {
+    name: 'Standing rule',
+    rule: 'Nothing runs out of its box or makes the page scroll sideways.',
+    guard: 'scripts/design/overflow.mjs',
+  },
+  {
+    name: 'Standing rule',
+    rule: 'Anything you tap is 24px or more each way.',
+    guard: 'scripts/design/hit-areas.mjs',
+  },
+]
+
 const COLORS = [
   '--color-bg',
   '--color-bg-card',
@@ -89,11 +162,13 @@ const COLORS = [
 ]
 
 const TYPE = [
+  { cls: 'type-closing-title', sample: 'Tell us.' },
   { cls: 'type-page-title', sample: 'Software you own.' },
   { cls: 'type-section-title', sample: 'You own all of it.' },
   { cls: 'type-item-title', sample: 'Run your business' },
   { cls: 'type-card-title', sample: 'Discovery session' },
   { cls: 'type-stat', sample: '1,400+' },
+  { cls: 'type-time', sample: '1 to 2 weeks' },
   { cls: 'type-quote', sample: '“A tech team without the hire.”' },
   {
     cls: 'type-voice',
@@ -138,6 +213,38 @@ export default function DesignPage() {
           <DesignIndex />
         </div>
         <div className='flex min-w-0 flex-col gap-band lg:col-span-9'>
+          <DesignGroup title='Principles' />
+          <DesignSection
+            id='principles'
+            label='Principles'
+            title='Site principles'
+            when='What every page follows, each with what guards it: a check that fails on its own, or a person looking.'
+          >
+            <Specimen
+              names={[
+                'npm run lint',
+                'npm run test:layout',
+                'npm run review:shots',
+              ]}
+            >
+              <RuledList as='dl' className='flex flex-col'>
+                {PRINCIPLES.map(({ name, rule, guard }) => (
+                  <RuledRow
+                    as='div'
+                    key={rule}
+                    className='grid gap-grid-half py-grid-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-grid-1'
+                  >
+                    <dt className='type-card-title'>{name}</dt>
+                    <dd className='flex flex-col gap-grid-half text-base text-text-muted'>
+                      {rule}
+                      <span className='font-mono text-sm'>{guard}</span>
+                    </dd>
+                  </RuledRow>
+                ))}
+              </RuledList>
+            </Specimen>
+          </DesignSection>
+
           {/* ── Tokens ── */}
           <DesignGroup title='Tokens' />
           <DesignSection
@@ -249,11 +356,10 @@ export default function DesignPage() {
                   as='div'
                   className='grid gap-grid-half py-grid-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-grid-1'
                 >
-                  <dt className='type-card-title'>0s, 0.12s, 0.24s</dt>
+                  <dt className='type-card-title'>0s</dt>
                   <dd className='text-base text-text-muted'>
-                    The three headline lines settle 10px and a curtain slides
-                    off each (0.5s). The text paints opaque from the first
-                    frame.
+                    The headline settles 10px while a curtain slides off it
+                    (0.5s). The text paints opaque from the first frame.
                   </dd>
                 </RuledRow>
                 <RuledRow
@@ -313,7 +419,7 @@ export default function DesignPage() {
             id='buttons'
             label='Primitives'
             title='Buttons and the call to action'
-            when='Primary is always the lime Book a call, which goes to the calendar on Contact (/contact#call); secondary is the outline that draws itself on hover. The CTA unit puts one quiet line under the button: or Take the free audit, or send us a note.'
+            when='Primary is always the lime Book a call, which goes to the calendar on Contact (/contact#call); secondary is the outline that draws itself on hover. The CTA unit puts one quiet line under the button, or beside it in the closing band: or take the free audit, or send us a note.'
           >
             <Specimen names={['Button', 'variant="outline"']} tones>
               <div className='flex flex-wrap items-center gap-grid-1'>
@@ -340,7 +446,7 @@ export default function DesignPage() {
             id='links'
             label='Primitives'
             title='Links'
-            when='Three roles only. Nav and action links get the sliding bar; inline links sit in sentences with a quiet underline.'
+            when='Three roles only, all in body text: mono caps are for labels and numbers, never links. Nav and action links get the sliding bar; inline links sit in sentences with a quiet underline.'
           >
             <Specimen names={['link-nav', 'link-icon', 'SocialIcon']} tones>
               <div className='flex flex-wrap items-center gap-grid-1'>
@@ -387,16 +493,16 @@ export default function DesignPage() {
             id='marks'
             label='Primitives'
             title='Labels, bullets and chips'
-            when='Lime on a light band is only ever a fill behind dark text (the label marker). Bullets and rules use the accent line.'
+            when='On dark, lime is for the main action and one highlight per screen. On light, it is only ever a fill behind dark text: the label marker and the button. Bullets are muted gray on both.'
           >
             <Specimen
-              names={['bp-label', 'bg-accent-line', 'TagRow', 'border-t']}
+              names={['bp-label', 'bg-text-muted', 'TagRow', 'border-t']}
               tones
             >
               <div className='flex flex-col items-start gap-grid-1'>
                 <span className='bp-label font-mono'>Section label</span>
                 <span className='flex items-center gap-2 text-base'>
-                  <span aria-hidden className='h-1.5 w-1.5 bg-accent-line' />A
+                  <span aria-hidden className='h-1.5 w-1.5 bg-text-muted' />A
                   bullet
                 </span>
                 <TagRow label='Instead of' tags={['HubSpot', 'Asana']} />
@@ -445,7 +551,7 @@ export default function DesignPage() {
           >
             <Specimen
               names={['Card', 'LinkCard', 'StatTile']}
-              note='always a 1px stroke; a link card changes fill on hover'
+              note='a card always has a 1px stroke; a link card changes fill on hover; a stat sits open on a hairline'
               tones
               stack
             >
@@ -468,13 +574,13 @@ export default function DesignPage() {
               </div>
             </Specimen>
             <Specimen
-              names={['Callout', 'Callout band']}
-              note='the page’s one ask, or a quote: no stroke, 20px corner marks at 2px, solid accent-line'
+              names={['Callout']}
+              note='set apart by its fill: no stroke, no corner marks (those frame the home headline only)'
             >
               <Callout className='flex flex-col gap-grid-half'>
                 <span className='type-card-title'>Callout</span>
                 <span className='text-base text-text-muted'>
-                  Closing bands, the Heatonist quote, the newsletter box.
+                  The Heatonist quote, the newsletter box on the blog.
                 </span>
               </Callout>
             </Specimen>
@@ -490,34 +596,22 @@ export default function DesignPage() {
               </Panel>
             </Specimen>
             <Specimen
-              names={['RuledList', 'RuledRow', 'RuledRow accent']}
-              note='a 1px top rule in the tone’s rule color; accent only on the ownership block'
+              names={['RuledList', 'RuledRow', 'RuledRow strong']}
+              note='a 1px top rule in the tone’s rule color; strong (2px) only on the ownership rows'
               tones
             >
               <RuledList className='flex flex-col'>
                 <RuledRow className='py-grid-1 text-base'>First row</RuledRow>
                 <RuledRow className='py-grid-1 text-base'>Second row</RuledRow>
-                <RuledRow accent className='py-grid-1 text-base'>
+                <RuledRow strong className='py-grid-1 text-base'>
                   Ownership rule
                 </RuledRow>
               </RuledList>
             </Specimen>
-            <Specimen
-              names={['SideNote', 'Chip']}
-              note='a 2px accent-line bar (ink on light, lime on dark); one tag style'
-              tones
-            >
-              <div className='flex flex-col gap-grid-1'>
-                <SideNote className='flex flex-col gap-grid-half'>
-                  <span className='type-card-title'>SideNote</span>
-                  <span className='text-base text-text-muted'>
-                    The billing promise, the proof line.
-                  </span>
-                </SideNote>
-                <div className='flex flex-wrap gap-grid-half'>
-                  <Chip>HubSpot</Chip>
-                  <Chip>#1</Chip>
-                </div>
+            <Specimen names={['Chip']} note='one tag style' tones>
+              <div className='flex flex-wrap gap-grid-half'>
+                <Chip>HubSpot</Chip>
+                <Chip>#1</Chip>
               </div>
             </Specimen>
           </DesignSection>
@@ -704,8 +798,7 @@ export default function DesignPage() {
             id='split'
             label='Patterns'
             title='Split section'
-            proposed
-            when='One statement held still on the left, a long run of content on the right: columns 1-5 and 7-12, with column 6 as air. Below lg the two stack and nothing sticks. Not used on any page yet.'
+            when='One statement held still on the left, a long run of content on the right: columns 1-5 and 7-12, with column 6 as air. Below lg the two stack and nothing sticks.'
           >
             <Specimen
               names={['SplitSection', 'type-voice']}
@@ -764,9 +857,12 @@ export default function DesignPage() {
             id='cta-band'
             label='Sections'
             title='Closing band'
-            when='Last in every page’s main, in its band of dots. Default title “Tell us where it hurts most.” with Book a call and “or send us a note”; pass secondary for a second button in place of the note line. The footer below this page is the real footer.'
+            when='Last in every page’s main: one line in the largest type on the page, full width over the dots, with its button at the end of the line (under it below a laptop). No box, no corner marks. Default title “Tell us where it hurts most.” with Book a call and “or send us a note”; pass secondary for a second button in place of the note line. The footer below this page is the real footer.'
           >
-            <Specimen names={['CtaBand']} className='[&_section]:px-0'>
+            <Specimen
+              names={['CtaBand', 'ClosingBand']}
+              className='[&_section]:px-0'
+            >
               <CtaBand location='design' />
             </Specimen>
           </DesignSection>
@@ -809,8 +905,8 @@ export default function DesignPage() {
                 >
                   <dt className='type-card-title'>Proof</dt>
                   <dd className='text-base text-text-muted'>
-                    one layout (Home, #results): the Heatonist and Hot Ones copy
-                    beside four lifted-out pieces. Dark.
+                    one layout (Home, #results): heading, the three Heatonist
+                    numbers, then the black panel of lifted-out pieces. Light.
                   </dd>
                 </RuledRow>
                 <RuledRow
@@ -819,8 +915,8 @@ export default function DesignPage() {
                 >
                   <dt className='type-card-title'>Sound familiar</dt>
                   <dd className='text-base text-text-muted'>
-                    one layout (Home): three cards of clients&rsquo; own words,
-                    each closed by what we build for it. Light.
+                    one layout (Home): per place, three separate message cards
+                    and what we build for it. Dark.
                   </dd>
                 </RuledRow>
                 <RuledRow
@@ -850,7 +946,7 @@ export default function DesignPage() {
                 >
                   <dt className='type-card-title'>Steps</dt>
                   <dd className='text-base text-text-muted'>
-                    cards (Home, with billing), rows (Process). Light.
+                    timeline (Home, with billing, dark), rows (Process, light).
                   </dd>
                 </RuledRow>
                 <RuledRow
@@ -868,7 +964,7 @@ export default function DesignPage() {
                 >
                   <dt className='type-card-title'>Ownership</dt>
                   <dd className='text-base text-text-muted'>
-                    full (the six lines, Platform) and short (Home). Dark.
+                    full (six cards): light on Home, dark on Platform.
                   </dd>
                 </RuledRow>
                 <RuledRow
@@ -877,8 +973,8 @@ export default function DesignPage() {
                 >
                   <dt className='type-card-title'>Who you work with</dt>
                   <dd className='text-base text-text-muted'>
-                    one layout (Home): the promise beside the two founders.
-                    Dark.
+                    one layout (Home): the heading with its intro beside it,
+                    then the two founders side by side. Light.
                   </dd>
                 </RuledRow>
                 <RuledRow
@@ -887,7 +983,7 @@ export default function DesignPage() {
                 >
                   <dt className='type-card-title'>Logo wall</dt>
                   <dd className='text-base text-text-muted'>
-                    one layout under the Home hero. Dark.
+                    the Home hero’s foot, on the hero’s own background. Dark.
                   </dd>
                 </RuledRow>
                 <RuledRow

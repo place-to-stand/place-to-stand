@@ -38,6 +38,12 @@ spacing roles (`pt-page-start`, `gap-section`, `pb-edge`, `gap-header`, `gap-sta
 `type-fine`, `bp-label`), and the `Section`, `PageHeader` and `CtaBand` components instead of raw sizes. Pages own
 the gaps between sections; sections have no outer padding. Accent lines use `accent-subtle` or `accent` only.
 
+## Design changes
+
+Before a push that changes layout: `npm run test:design` passes, and you have looked at every picture from
+`npm run review:shots`. The pull request comment or report lists what was checked. The rules are in
+`docs/design-system.md` (Site principles); the steps are the skill in `.claude/skills/site-design-review/SKILL.md`.
+
 ## Type size floor
 
 Reading text is 16px (`text-base`) and never below 14px (`text-sm`). 12px (`text-xs`) is only for short mono
@@ -55,7 +61,7 @@ labels, dates and badges, used sparingly. Nothing under 12px.
 ## Checks and CI
 
 - **CI** (`.github/workflows/ci.yml`) runs `npm run format`, `npm run lint`, `npm run type-check` and
-  `npm run build` on every pull request and push to `main`, on the Node version in `.nvmrc`, with
+  `npm run build`, then the design checks (`test:layout`, `test:contrast`, `test:a11y`) on every pull request and push to `main`, on the Node version in `.nvmrc`, with
   `node_modules` and Next's `.next/cache` restored from the cache.
 - **Formatting is oxfmt** (`.oxfmtrc.json`, migrated from the old Prettier config). It sorts Tailwind classes
   against `app/globals.css` (`sortTailwindcss.stylesheet`), as prettier-plugin-tailwindcss did, and checks the
@@ -69,3 +75,5 @@ labels, dates and badges, used sparingly. Nothing under 12px.
   `// eslint-disable …` and `// oxlint-disable …` line comments as directives.
 - **Type-check is TypeScript 7** (`typescript-7`). TypeScript 6 stays installed as `typescript` for Next.js,
   so run `npm run type-check`, not `npx tsc`.
+- **Pre-push hook** (`.githooks/pre-push`, set up by `npm install`): a push that changes what visitors see builds the
+  site and runs `test:layout` first, about a minute.
