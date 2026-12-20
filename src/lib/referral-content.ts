@@ -97,7 +97,7 @@ export const referralContent = {
     points: [
       {
         title: 'Five-hour minimum to start.',
-        body: 'Hours belong to the client, never expire, and can be spent on any project.',
+        body: 'Prepaid development hours belong to the client, never expire, and can be spent on any project.',
       },
       {
         title: 'No surprise bills.',

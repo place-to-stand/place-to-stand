@@ -282,7 +282,7 @@ export const AFTER_LAUNCH_INTRO =
 export const AFTER_LAUNCH = [
   {
     name: 'Managed services',
-    body: 'We keep it running: uptime and security checks, updates tested before they go live, and fixes for what we find. You get a monthly email and a 30-minute check-in. Ask us for a price.',
+    body: 'We keep it running: uptime and security checks, updates tested before they go live, and fixes for what we find. You get a monthly email and a 30-minute check-in. Plans include hours each month, and unused hours don’t carry over to the next month. Ask us for a price.',
   },
   {
     name: 'Training',
@@ -296,12 +296,12 @@ export const AFTER_LAUNCH = [
 
 /** The billing promise under the steps on Home (approved Nov 13). */
 export const BILLING =
-  'You pay for people’s time, nothing else. Hours come in prepaid blocks, with a five-hour minimum to start, and they never expire. AI costs nothing extra, and neither do features our portal already has. Walk away any time.'
+  'You pay for people’s time, nothing else. Development hours come in prepaid blocks, with a five-hour minimum to start, and they never expire. AI costs nothing extra, and neither do features our portal already has. Walk away any time.'
 
 /** "How you pay" on Process (approved Nov 13). */
 export const PAYMENT = {
   title: 'You pay for people’s time. Nothing else.',
-  body: 'We bill only for the hours a person spends on your work. Hours come in prepaid blocks, with a five-hour minimum to start, and they never expire. AI tools and agents cost nothing extra, and neither do features our portal already has: you pay only for the time to set them up and shape them. No contract. Walk away any time.',
+  body: 'We bill only for the hours a person spends on your work. Development hours come in prepaid blocks, with a five-hour minimum to start, and they never expire. AI tools and agents cost nothing extra, and neither do features our portal already has: you pay only for the time to set them up and shape them. No contract. Walk away any time.',
 }
 
 export const FAQ = [
@@ -332,7 +332,7 @@ export const FAQ = [
   { q: 'Does my data train AI?', a: 'No. Never.' },
   {
     q: 'How do you charge?',
-    a: 'Only for the hours a person works on your project. You buy hours in prepaid blocks. They aren’t refunded, but they never expire.',
+    a: 'Only for the hours a person works on your project. You buy development hours in prepaid blocks. They aren’t refunded, but they never expire. Managed services is separate: a monthly plan with its own hours, and unused hours don’t carry over to the next month.',
   },
   {
     q: 'What happens after launch?',
@@ -340,6 +340,6 @@ export const FAQ = [
   },
   {
     q: 'Can I leave?',
-    a: 'Any time. There’s no contract to get out of. Hours you haven’t used never expire, so they’re there if you come back, and you keep everything we built.',
+    a: 'Any time. There’s no contract to get out of. Prepaid development hours you haven’t used never expire, so they’re there if you come back, and you keep everything we built.',
   },
 ]

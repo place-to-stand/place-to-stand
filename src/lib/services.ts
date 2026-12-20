@@ -66,7 +66,7 @@ export const services: Service[] = [
     title: 'Managed services',
     tagline: 'We keep it running after launch',
     description:
-      'Uptime and security checks, updates tested before they go live, and fixes for what we find, with a monthly email and a 30-minute check-in.',
+      'Uptime and security checks, updates tested before they go live, and fixes for what we find, with a monthly email and a 30-minute check-in. Plans include hours each month, and unused hours don’t carry over to the next month.',
     icon: 'ServerCog',
     features: [
       'Uptime, sign-in and security checks',
