@@ -45,16 +45,20 @@ export function Swatch({ name }: { name: string }) {
   )
 }
 
-/** A bar as long as a spacing role, at the current breakpoint. */
+/** A bar as long as a spacing role, at the current breakpoint. On phones the
+ *  bar takes its own line, so the long ones fit. */
 export function SpaceBar({ name }: { name: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const value = useCssVar(name, ref)
   return (
-    <div ref={ref} className='flex items-center gap-grid-1'>
+    <div
+      ref={ref}
+      className='flex flex-wrap items-center gap-x-grid-1 gap-y-2 sm:flex-nowrap'
+    >
       <span className='w-40 shrink-0 font-mono text-xs text-text'>{name}</span>
       <span
         aria-hidden
-        className='h-grid-half shrink-0 bg-accent-line'
+        className='h-grid-half shrink-0 bg-accent-line max-sm:order-last'
         style={{ width: `var(${name})` }}
       />
       <span className='font-mono text-xs text-text-muted'>{value}</span>

@@ -58,7 +58,7 @@ export default function BlogPage() {
                   className='group grid gap-grid-half py-grid-1 no-underline lg:grid-cols-12 lg:gap-x-grid-1 lg:py-grid-2'
                 >
                   <div className='flex flex-col gap-grid-half lg:col-span-8'>
-                    <h2 className='type-item-title text-balance transition-colors group-hover:text-text-muted'>
+                    <h2 className='pb-grid-half type-item-title text-balance transition-colors group-hover:text-text-muted'>
                       {post.title}
                     </h2>
                     <p className='type-intro'>{postSummary(post)}</p>

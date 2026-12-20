@@ -127,7 +127,7 @@ export default function DesignPage() {
     <main id='main' className='flex-1 pt-page-start'>
       <Hero
         variant='page'
-        sectionClassName='pb-header'
+        sectionClassName='pb-grid-3 lg:pb-header'
         label='Design System'
         title='Place To Stand, piece by piece.'
         intro='The colors, type, spacing and building blocks behind placetostandagency.com, shown live.'
