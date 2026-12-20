@@ -69,7 +69,7 @@ export async function Footer() {
         <div className='grid gap-grid-2 md:max-lg:grid-cols-2 md:max-lg:gap-x-grid-1 lg:col-span-5 lg:content-between'>
           <div className='flex flex-col gap-grid-1'>
             <LogoLockup className='w-fit' />
-            <p className='max-w-sm type-lead text-pretty'>
+            <p className='max-w-sm type-lead text-balance'>
               A founder-led software agency in Austin and Brooklyn. Senior
               engineers who build software you own.
             </p>
