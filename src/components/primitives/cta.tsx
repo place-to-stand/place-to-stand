@@ -124,7 +124,7 @@ export function BookCallGroup({
     <div
       className={cn(
         'flex flex-col items-center gap-grid-1',
-        beside && 'sm:max-lg:flex-row',
+        beside && 'sm:flex-row',
         className
       )}
     >

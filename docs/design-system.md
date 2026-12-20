@@ -98,7 +98,7 @@ role; add only layout classes (margins, max-width, `text-balance`, `uppercase`).
 
 | Role                 | Size (phone / tablet up)                   | Weight | Use                                                               |
 | -------------------- | ------------------------------------------ | ------ | ----------------------------------------------------------------- |
-| `type-closing-title` | 9vw from 44; 7.5vw, 76 to 120, from laptop | Bold   | The closing band's one line, the largest type on the page         |
+| `type-closing-title` | 9vw from 44; 7.3vw, 72 to 108, from laptop | Bold   | The closing band's one line, the largest type on the page         |
 | `type-time`          | 2.5vw, 28 to 36                            | Bold   | How long a step takes (Home's timeline)                           |
 | `type-page-title`    | 36 / 60                                    | Bold   | The `h1` of an inner page                                         |
 | `type-section-title` | 36 / 48                                    | Bold   | Section headings                                                  |
@@ -262,8 +262,7 @@ The page scaffolding in `patterns/section.tsx`:
 - **`Band`** and **`SectionHeading`** (`section.tsx`): a full-width light or dark band of sections, and a
   section's label + h2 + intro group.
 - **`ClosingBand`** (`sections/cta-band.tsx`): how every page ends. A full-width band of blueprint dots under a thin
-  rule, one line in `type-closing-title` (the largest type on the page) and the action, at the end of the line on a
-  laptop and under it below that. No box, no corner
+  rule, one line in `type-closing-title` (the largest type on the page) and the action right under it. No box, no corner
   marks. Referral and the audit pass it their own action.
 - **`CtaBand`** (`sections/cta-band.tsx`): the `ClosingBand` most pages use. Default title "Tell us where it hurts most."
   with Book a call and "or send us a note" beside it. Put it last in `<main>`, after a block ending in `pb-edge`. Takes `location`

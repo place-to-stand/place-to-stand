@@ -15,7 +15,7 @@ export const CTA_BAND_TITLE = 'Tell us where it hurts most.'
 
 /**
  * The last thing on a page: one line in the largest type on it, across the
- * full width of the window, with its action right with the words. No box
+ * full width of the window, with its action right under the words. No box
  * and no corner marks; a hairline and the blueprint dots set it apart. Put
  * it last in <main id='main'>. Most pages use CtaBand below; Referral and
  * the audit pass their own action.
@@ -36,12 +36,10 @@ export function ClosingBand({
 }) {
   return (
     <div className={cn('dots-band', className)}>
-      {/* From lg the action stands at the end of the line, level with its
-          last words, so the band stays short and runs into the footer. */}
-      <AnimatedSection className='grid gap-grid-2 pt-grid-3 pb-grid-2 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:py-grid-4'>
+      <AnimatedSection className='grid gap-grid-2 pt-grid-3 pb-grid-2 lg:pt-grid-4 lg:pb-grid-3'>
         <Reveal index={0} className='flex flex-col gap-grid-1'>
           {label && <span className='bp-label font-mono'>{label}</span>}
-          <h2 className='max-w-[12em] type-closing-title text-balance'>
+          <h2 className='max-w-[12em] type-closing-title text-balance lg:max-w-none'>
             {title}
           </h2>
           {/* Clear of the tails on the big line's g, p and y. */}
@@ -88,7 +86,7 @@ export function CtaBand({
       {action === 'audit' ? (
         <AuditLink location={location} />
       ) : (
-        <div className='flex flex-col gap-grid-1 sm:flex-row sm:gap-grid-half lg:flex-col'>
+        <div className='flex flex-col gap-grid-1 sm:flex-row sm:gap-grid-half'>
           <BookCallGroup
             location={location}
             beside

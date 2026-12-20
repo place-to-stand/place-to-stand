@@ -28,7 +28,7 @@ export function WhoYouWorkWithSection() {
           {team.map(member => (
             <li
               key={member.name}
-              className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-grid-1 gap-y-grid-1 lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)]'
+              className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-grid-1 gap-y-grid-1 lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)]'
             >
               <MediaFrame
                 shape='portrait'
@@ -38,7 +38,7 @@ export function WhoYouWorkWithSection() {
                   src={member.image}
                   alt={`${member.name}, ${member.title}`}
                   fill
-                  sizes='(min-width: 1280px) 288px, (min-width: 1024px) 192px, (min-width: 768px) 144px, 96px'
+                  sizes='(min-width: 1280px) 240px, (min-width: 1024px) 192px, (min-width: 768px) 144px, 96px'
                   className='object-cover'
                 />
               </MediaFrame>

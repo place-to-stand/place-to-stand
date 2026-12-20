@@ -187,13 +187,14 @@
 }
 /* The closing band's one line: the largest type on every page, one step
    above the home hero's headline at each width (the hero is 8.6% of the
-   window on tablets, 7% from 1024px, and stops at 104px). From 1024px the
-   action stands beside it, so it steps down to leave room. */
+   window on tablets, 7% from 1024px, and stops at 104px). From 1024px
+   "Tell us where it hurts most." runs the width of the content on one row,
+   with the action under it; longer lines take two. */
 @utility type-closing-title {
   font-family: var(--font-space-grotesk);
   font-size: clamp(2.75rem, 9vw, 7.5rem); /* 44 to 92 */
   @media (width >= 64rem) {
-    font-size: clamp(4.75rem, 7.5vw, 7.5rem); /* 76 to 120 */
+    font-size: clamp(4.5rem, 7.3vw, 6.75rem); /* 72 to 108 */
   }
   font-weight: 700;
   line-height: 0.92;
