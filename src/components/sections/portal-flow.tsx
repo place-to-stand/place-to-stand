@@ -229,7 +229,9 @@ export function PortalFlow() {
   const [inView, setInView] = useState(false)
   const [hovered, setHovered] = useState(false)
   // Keyboard focus anywhere in the flow (its step buttons) pauses it too, so
-  // the caption holds still while someone reads it (WCAG 2.2.2).
+  // the caption holds still while someone reads it (WCAG 2.2.2). A click or
+  // tap also focuses the button, but doesn't count: play resumes once the
+  // pointer leaves.
   const [focused, setFocused] = useState(false)
 
   // Only play while the flow is on screen.
@@ -311,7 +313,7 @@ export function PortalFlow() {
           ref={rootRef}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          onFocus={() => setFocused(true)}
+          onFocus={e => setFocused(e.target.matches(':focus-visible'))}
           onBlur={e => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null))
               setFocused(false)
