@@ -36,7 +36,7 @@ const SCENES: Scene[] = [
   {
     key: 'board',
     label: 'Board',
-    status: 'Comms → Task',
+    status: 'Comms → task',
     description:
       'A conversation, an email, or a meeting becomes a card on the board, ready to hand off.',
   },

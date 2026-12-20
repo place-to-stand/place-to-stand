@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <LegalPage
-      title='Privacy Policy'
+      title='Privacy policy'
       updated={UPDATED}
       summary='This policy explains what we collect when you use placetostandagency.com, why we collect it, who we share it with, and the choices you have.'
     >

@@ -17,7 +17,7 @@ export const SERVICES: Record<ServiceId, ServiceDefinition> = {
   },
   'internal-tools': {
     id: 'internal-tools',
-    name: 'Team workspace and Reports',
+    name: 'Team workspace and reports',
     tagline: 'Replace the spreadsheet running your business',
     description: 'Internal apps built around how your team actually works.',
     icon: 'LayoutDashboard',
@@ -55,7 +55,7 @@ export const SERVICES: Record<ServiceId, ServiceDefinition> = {
   },
   'mobile-app': {
     id: 'mobile-app',
-    name: 'Mobile Apps',
+    name: 'Mobile apps',
     tagline: 'For when work happens on the go',
     description: 'Apps for customers or field teams, not a desk.',
     icon: 'Smartphone',
@@ -70,7 +70,7 @@ export const SERVICES: Record<ServiceId, ServiceDefinition> = {
   },
   'analytics-bi': {
     id: 'analytics-bi',
-    name: 'Team workspace and Reports',
+    name: 'Team workspace and reports',
     tagline: 'Turn your data into decisions',
     description: 'One trustworthy view of what’s happening and why.',
     icon: 'BarChart3',

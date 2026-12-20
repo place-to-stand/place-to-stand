@@ -14,17 +14,17 @@ import type { AuditQuestion, AuditSection } from './types'
 export const SECTIONS: AuditSection[] = [
   {
     id: 'business',
-    title: 'Your Business',
+    title: 'Your business',
     subtitle: 'A few basics so we understand your context.',
   },
   {
     id: 'operations',
-    title: 'How You Operate',
+    title: 'How you operate',
     subtitle: 'How work actually gets done today.',
   },
   {
     id: 'challenges',
-    title: 'Challenges & Goals',
+    title: 'Challenges & goals',
     subtitle: 'Where it hurts, and where you’re headed.',
   },
   {
@@ -81,18 +81,18 @@ export const QUESTIONS: AuditQuestion[] = [
     options: [
       {
         id: 'professional-services',
-        label: 'Professional Services',
+        label: 'Professional services',
         description: 'Agencies, consultancies, legal, accounting',
         serviceWeights: { 'custom-crm': 1, 'internal-tools': 1 },
       },
       {
         id: 'retail-ecommerce',
-        label: 'Retail & E-commerce',
+        label: 'Retail & e-commerce',
         serviceWeights: { ecommerce: 2, 'analytics-bi': 1 },
       },
       {
         id: 'healthcare',
-        label: 'Healthcare & Wellness',
+        label: 'Healthcare & wellness',
         serviceWeights: {
           'customer-portal': 1,
           'data-integration': 1,
@@ -101,7 +101,7 @@ export const QUESTIONS: AuditQuestion[] = [
       },
       {
         id: 'manufacturing',
-        label: 'Manufacturing & Logistics',
+        label: 'Manufacturing & logistics',
         serviceWeights: {
           'data-integration': 1,
           'internal-tools': 1,
@@ -110,7 +110,7 @@ export const QUESTIONS: AuditQuestion[] = [
       },
       {
         id: 'hospitality-food',
-        label: 'Hospitality & Food',
+        label: 'Hospitality & food',
         serviceWeights: {
           ecommerce: 1,
           'mobile-app': 1,
@@ -119,7 +119,7 @@ export const QUESTIONS: AuditQuestion[] = [
       },
       {
         id: 'construction-trades',
-        label: 'Construction & Trades',
+        label: 'Construction & trades',
         serviceWeights: {
           'mobile-app': 1,
           'internal-tools': 1,

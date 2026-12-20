@@ -200,15 +200,15 @@ export const WHO_YOU_WORK_WITH = {
   title: 'You work with the people who build it.',
   facets: [
     {
-      title: 'Senior Builders',
+      title: 'Senior builders',
       body: 'The people on the call build it. Nobody passes your notes along.',
     },
     {
-      title: 'AI-Native',
+      title: 'AI-native',
       body: 'We tuned our AI setup, our stack and our own delivery system for one job: shipping fast. We build up to 5x faster than a traditional team.',
     },
     {
-      title: 'Direct Access',
+      title: 'Direct access',
       body: 'Talk to us in a shared channel in your own Slack, Teams, Google Chat or Discord, and get answers from the people writing the code.',
     },
   ],

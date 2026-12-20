@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 export default function TermsPage() {
   return (
     <LegalPage
-      title='Terms of Service'
+      title='Terms of service'
       updated={UPDATED}
       summary='These terms govern your use of placetostandagency.com and the tools on it. Client engagements are governed by a separate signed agreement, which takes precedence over anything here.'
     >

@@ -130,7 +130,7 @@ export const SOUND_FAMILIAR = {
  *  (read Nov 15, 2026), trimmed with an ellipsis where marked. Their own
  *  section, after Client Results (Dec 20). */
 export const CLIENT_QUOTES = {
-  label: 'What Clients Say',
+  label: 'What clients say',
   picks: [
     {
       text: 'They ask the right questions, understand not just what needs to be built, but why… It genuinely feels like they’re part of our team rather than an outside company.',

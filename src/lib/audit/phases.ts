@@ -24,7 +24,7 @@ export const PHASES: Record<PhaseId, PhaseDefinition> = {
   },
   launch: {
     id: 'launch',
-    name: 'Launch & Early Traction',
+    name: 'Launch & early traction',
     tagline: 'Real customers, manual processes',
     description:
       'It works, but it runs on spreadsheets and hustle, and it won’t scale.',
@@ -41,7 +41,7 @@ export const PHASES: Record<PhaseId, PhaseDefinition> = {
   },
   growth: {
     id: 'growth',
-    name: 'Growth & Scaling',
+    name: 'Growth & scaling',
     tagline: 'Volume is breaking your setup',
     description:
       'Disconnected tools and manual work are now capping how fast you can grow.',
@@ -58,7 +58,7 @@ export const PHASES: Record<PhaseId, PhaseDefinition> = {
   },
   optimization: {
     id: 'optimization',
-    name: 'Optimization & Efficiency',
+    name: 'Optimization & efficiency',
     tagline: 'Ready to sharpen the engine',
     description:
       'Systems are in place. Now it’s about efficiency, data, and experience.',
@@ -75,7 +75,7 @@ export const PHASES: Record<PhaseId, PhaseDefinition> = {
   },
   transformation: {
     id: 'transformation',
-    name: 'Transformation & Innovation',
+    name: 'Transformation & innovation',
     tagline: 'Time to modernize',
     description:
       'Legacy systems or a new bet call for a serious modernization push.',
