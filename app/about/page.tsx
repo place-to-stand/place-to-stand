@@ -41,11 +41,12 @@ export default function AboutPage() {
         {/* One full-width row per founder, the same alternating pattern as
             the Clients page: a big photo on one side, the person on the
             other, switching sides each row from tablets up. */}
-        {team.map((member, index) => {
-          const flipped = index % 2 === 1
-          return (
-            <Section key={member.name}>
+        <Section className='flex flex-col gap-grid-4'>
+          {team.map((member, index) => {
+            const flipped = index % 2 === 1
+            return (
               <article
+                key={member.name}
                 id={member.name.toLowerCase().replace(/\s+/g, '-')}
                 className={cn(
                   'scroll-mt-24 gap-y-grid-2 md:items-center',
@@ -76,34 +77,28 @@ export default function AboutPage() {
                   )}
                 >
                   <div className='flex flex-col gap-intro'>
-                    <div className='flex flex-col gap-eyebrow'>
-                      <div className='flex flex-wrap items-baseline gap-x-grid-half gap-y-grid-half md:gap-x-grid-1'>
-                        <span className='bp-label font-mono'>
-                          {member.title}
-                        </span>
-                        <span className='type-fine'>
-                          {member.city.name}, {member.city.region}
-                        </span>
-                      </div>
+                    <div className='flex flex-col gap-grid-1'>
                       <h2 className='type-section-title'>{member.name}</h2>
+                      <p className='text-base'>
+                        {member.title} · {member.city.name},{' '}
+                        {member.city.region}
+                      </p>
                     </div>
                     <p className='type-intro'>{member.bio}</p>
                   </div>
                   <SocialLinks member={member} />
                 </div>
               </article>
-            </Section>
-          )
-        })}
-      </Band>
-
-      <Band tone='dark'>
+            )
+          })}
+        </Section>
         <Section className='flex flex-col gap-stack'>
           <Reveal index={0}>
             <SectionHeading
+              beside
               label='How We Work'
               title='No middlemen. Just engineers.'
-              intro='You talk to our engineers from the first call to launch and after. We decide what to build with you, AI agents write much of the code, and nothing ships until one of us has checked it.'
+              intro='We decide what to build with you, AI agents write much of the code, and nothing ships until one of us has checked it.'
             />
           </Reveal>
           <Reveal

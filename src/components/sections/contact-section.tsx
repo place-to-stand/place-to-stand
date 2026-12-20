@@ -189,20 +189,22 @@ export function ContactSection() {
   })
 
   return (
-    <Section id='message' className='flex scroll-mt-24 flex-col gap-stack'>
+    <Section
+      id='message'
+      className='grid scroll-mt-24 gap-stack lg:grid-cols-12 lg:gap-x-grid-2'
+    >
       {/* The heading, then email, phone and address in fine print. */}
-      <div className='flex flex-col gap-grid-1'>
+      <div className='flex flex-col gap-grid-1 lg:col-span-4'>
         <SectionHeading
-          label='Or Send Us a Message'
           title='Prefer to write?'
           intro='Send a note and we’ll get back to you within one business day.'
         />
-        <ContactDetails email />
+        <ContactDetails email stacked />
       </div>
       <Suspense fallback={null}>
         <SubjectPrefill onSubject={applySubjectFromQuery} />
       </Suspense>
-      <Panel className='w-full gap-grid-2 md:p-grid-2'>
+      <Panel className='w-full gap-grid-2 md:p-grid-2 lg:col-span-8'>
         <form
           noValidate
           onSubmit={onSubmit}

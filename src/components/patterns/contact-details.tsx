@@ -32,9 +32,11 @@ export function ContactDetails({
           <a href={`mailto:${CONTACT_EMAIL}`} className='link-nav'>
             {CONTACT_EMAIL}
           </a>
-          <span aria-hidden className='hidden lg:inline'>
-            ·
-          </span>
+          {!stacked && (
+            <span aria-hidden className='hidden lg:inline'>
+              ·
+            </span>
+          )}
         </>
       )}
       <a href={PHONE.href} className='link-nav'>

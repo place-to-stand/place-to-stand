@@ -26,8 +26,6 @@ export const heatonistCaseStudy = {
     'In 2023 Heatonist’s long-time developer was moving on, and no one was there to take over. The business needed steady engineering every week: promotions, search, tracking, checkout changes, and new pages for each season of the show. Hiring a full-time engineer would mean salary, benefits, months of searching, and someone to manage them.',
   howWeWork:
     'Heatonist pays for the hours we work, never a salary. We log every hour and keep them posted as we go, so they can speed up for a big launch or slow down in a quiet month. Because Heatonist pays for work done, not time at a desk, every hour goes into something that ships.',
-  whatWeDidIntro:
-    'We took over in April 2023 and have shipped work every month since.',
   whatWeDid: [
     {
       title: 'Search and filters',

@@ -78,7 +78,7 @@ export function ProductCardPiece({ className, compact }: PieceProps) {
           <span className='type-fine'>Hot Ones</span>
           <span className='type-card-title'>The Last Dab: Apollo</span>
           <span className='flex items-center justify-between gap-grid-half'>
-            <span className='type-fine'>Heat 10 / 10</span>
+            <span className='type-fine whitespace-nowrap'>Heat 10 / 10</span>
             <Heat level={10} />
           </span>
           <span className='mt-grid-half bg-accent py-grid-half text-center font-mono text-xs tracking-[0.1em] text-text uppercase'>

@@ -1,24 +1,27 @@
-import { Band, Section } from '@/src/components/patterns/section'
-import { Callout, Card, RuledRow, StatTile } from '@/src/components/boxes'
 import {
-  ChangeLogPiece,
+  Band,
+  Section,
+  SectionHeading,
+} from '@/src/components/patterns/section'
+import { RuledList, RuledRow, StatTile } from '@/src/components/boxes'
+import {
   LineupPiece,
   ProductCardPiece,
 } from '@/src/components/patterns/pieces/heatonist'
+import { ItemGrid } from '@/src/components/patterns/item-grid'
+import { Quote } from '@/src/components/patterns/quote'
 import { CtaBand } from '@/src/components/sections/cta-band'
 import { JsonLd } from '@/src/components/seo/json-ld'
 import { heatonistCaseStudy as cs } from '@/src/lib/case-study-heatonist'
 import { caseStudyJsonLd } from '@/src/lib/structured-data'
 import { Hero } from '@/src/components/sections/hero'
 
-/** A section opener on a blueprint rule: eyebrow and heading on the left
+/** A section opener on a blueprint rule: the heading on the left
  * third, the body copy across the rest. Stacks below lg. */
 function SpecRow({
-  label,
   title,
   children,
 }: {
-  label?: string
   title: string
   children?: React.ReactNode
 }) {
@@ -27,10 +30,7 @@ function SpecRow({
       as='div'
       className='grid gap-grid-1 pt-grid-1 lg:grid-cols-12 lg:gap-x-grid-1'
     >
-      <div className='flex flex-col items-start gap-eyebrow lg:col-span-4'>
-        {label && <span className='bp-label font-mono'>{label}</span>}
-        <h2 className='type-section-title text-balance'>{title}</h2>
-      </div>
+      <h2 className='type-section-title text-balance lg:col-span-4'>{title}</h2>
       {children && (
         <div className='flex flex-col gap-grid-1 type-intro lg:col-span-7 lg:col-start-6'>
           {children}
@@ -40,36 +40,8 @@ function SpecRow({
   )
 }
 
-/** A list of items, one per ruled line: the title over its detail. Each
- * title leads with a short accent dash so every row has a clear start. */
-function SpecList({
-  items,
-}: {
-  items: ReadonlyArray<{ title: string; body: string }>
-}) {
-  return (
-    <ul className='flex flex-col'>
-      {items.map(item => (
-        <RuledRow
-          key={item.title}
-          className='flex flex-col gap-grid-half py-grid-1'
-        >
-          <h3 className='flex items-baseline gap-grid-half type-card-title'>
-            <span
-              aria-hidden
-              className='h-0.5 w-3 shrink-0 -translate-y-[0.35em] bg-text-muted'
-            />
-            {item.title}
-          </h3>
-          <p className='type-intro'>{item.body}</p>
-        </RuledRow>
-      ))}
-    </ul>
-  )
-}
-
-/** A case study (Heatonist): the header and numbers, spec rows, the quote,
- * then the work, each part beside the piece of the store it changed (the
+/** A case study (Heatonist): the header and numbers, the story with its
+ * result and quote, then the work, each part beside the piece of the store it changed (the
  * lifted-out UI pieces, not screenshots), and its own closing band. */
 export function CaseStudyTemplate() {
   const [introBefore, introAfter] = cs.intro.split(cs.introLink.text)
@@ -100,92 +72,81 @@ export function CaseStudyTemplate() {
           </>
         }
       >
-        <div className='flex flex-col items-start gap-label'>
-          <span className='bp-label font-mono'>At a glance</span>
-          <ul className='grid w-full gap-x-grid-1 gap-y-grid-2 md:grid-cols-3'>
-            {cs.stats.map(stat => (
-              <StatTile
-                key={stat.value}
-                value={stat.value}
-                label={stat.label}
-              />
-            ))}
-          </ul>
-        </div>
+        <ul className='grid w-full gap-x-grid-1 gap-y-grid-2 md:grid-cols-3'>
+          {cs.stats.map(stat => (
+            <StatTile key={stat.value} value={stat.value} label={stat.label} />
+          ))}
+        </ul>
       </Hero>
 
-      {/* Tones alternate from here: the story, the work, the custom builds
-          and the launch. */}
+      {/* The story and its result first, then the evidence: the work, the
+          custom builds and the launch. */}
       <Band tone='light'>
-        {/* The problem, how we work together, and Ty's quote */}
         <Section className='flex flex-col gap-stack'>
-          <SpecRow label='Before' title='The problem'>
+          <SpecRow title='The problem'>
             <p>{cs.problem}</p>
           </SpecRow>
-          <SpecRow label='The model' title='How we work together'>
+          <SpecRow title='How we work together'>
             <p>{cs.howWeWork}</p>
           </SpecRow>
-          <Callout as='figure' className='flex flex-col gap-grid-1'>
-            <blockquote className='type-quote text-balance'>
-              &ldquo;{cs.quote.text}&rdquo;
-            </blockquote>
-            <figcaption className='type-fine'>
-              {cs.quote.name}, {cs.quote.company}
-            </figcaption>
-          </Callout>
+          <SpecRow title='The result'>
+            <p>{cs.result}</p>
+            <div className='pt-grid-1'>
+              <Quote
+                size='voice'
+                text={cs.quote.text}
+                name={`${cs.quote.name}, ${cs.quote.company}`}
+              />
+            </div>
+          </SpecRow>
         </Section>
       </Band>
       <Band tone='dark'>
-        {/* What we did, beside a product card (search and filters) and a
-            strip of the change log */}
+        {/* What we did, beside a product card (search and filters) */}
         <Section className='flex flex-col gap-stack'>
-          <div className='flex flex-col gap-intro'>
-            <SpecRow title='What we did' />
-            <p className='type-intro'>{cs.whatWeDidIntro}</p>
-          </div>
-          <div className='grid gap-stack lg:grid-cols-12 lg:gap-x-grid-1'>
-            <div className='lg:col-span-7'>
-              <SpecList items={cs.whatWeDid} />
-            </div>
-            <div className='flex flex-col gap-grid-1 lg:col-span-5'>
-              <ProductCardPiece />
-              <ChangeLogPiece />
-            </div>
+          <h2 className='type-section-title'>What we did</h2>
+          <div className='grid gap-stack lg:grid-cols-12 lg:gap-x-grid-2'>
+            <RuledList className='lg:col-span-7'>
+              {cs.whatWeDid.map(item => (
+                <RuledRow
+                  key={item.title}
+                  className='flex flex-col gap-grid-1 py-grid-1'
+                >
+                  <h3 className='type-card-title'>{item.title}</h3>
+                  <p className='text-base text-pretty text-text-muted'>
+                    {item.body}
+                  </p>
+                </RuledRow>
+              ))}
+            </RuledList>
+            <ProductCardPiece className='lg:col-span-5' />
           </div>
         </Section>
       </Band>
       <Band tone='light'>
         {/* Beyond Shopify: the four custom builds */}
         <Section className='flex flex-col gap-stack'>
-          <div className='flex flex-col gap-intro'>
-            <SpecRow label='Custom builds' title='Beyond what Shopify offers' />
-            <p className='type-intro'>{cs.beyondShopifyIntro}</p>
-          </div>
-          <div>
-            <ul className='grid gap-grid-1 md:grid-cols-2 xl:grid-cols-4'>
-              {cs.beyondShopify.map(item => (
-                <Card
-                  as='li'
-                  key={item.title}
-                  className='flex flex-col gap-grid-1'
-                >
-                  <h3 className='type-card-title text-balance'>{item.title}</h3>
-                  <p className='text-base text-text-muted'>{item.body}</p>
-                </Card>
-              ))}
-            </ul>
-          </div>
+          <SectionHeading
+            beside
+            title='Beyond what Shopify offers'
+            intro={cs.beyondShopifyIntro}
+          />
+          <ItemGrid
+            columns={4}
+            items={cs.beyondShopify.map(b => ({ name: b.title, body: b.body }))}
+          />
         </Section>
 
-        {/* hotones.com, beside its lineup, then the result */}
-        <Section className='flex flex-col gap-stack'>
-          <SpecRow label='Launched May 15, 2025' title='hotones.com'>
-            <p>{cs.hotOnes}</p>
-            <LineupPiece />
-          </SpecRow>
-          <SpecRow label='Today' title='The result'>
-            <p>{cs.result}</p>
-          </SpecRow>
+        {/* hotones.com, beside its lineup */}
+        <Section className='grid items-center gap-stack lg:grid-cols-12 lg:gap-x-grid-2'>
+          <div className='lg:col-span-5'>
+            <SectionHeading
+              label='Launched May 15, 2025'
+              title='hotones.com'
+              intro={cs.hotOnes}
+            />
+          </div>
+          <LineupPiece className='lg:col-span-7' />
         </Section>
       </Band>
 

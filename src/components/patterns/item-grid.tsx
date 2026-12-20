@@ -30,6 +30,8 @@ export function ItemGrid({
         'grid gap-x-grid-2 gap-y-grid-1 sm:grid-cols-2 sm:gap-y-grid-2 lg:grid-cols-3',
         // Four across only from 1280. Four items stay two by two until then.
         columns === 4 && 'xl:grid-cols-4',
+        // Three go one to three across: two would leave a hole.
+        items.length === 3 && 'sm:max-md:grid-cols-1 md:max-lg:grid-cols-3',
         items.length === 4 && 'lg:max-xl:grid-cols-2'
       )}
     >

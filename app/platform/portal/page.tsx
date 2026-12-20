@@ -64,8 +64,6 @@ export default function PortalPage() {
       </Band>
       <Band tone='light'>
         <PortalBuildSection />
-      </Band>
-      <Band tone='dark'>
         <PortalOwnershipSection />
       </Band>
       <CtaBand

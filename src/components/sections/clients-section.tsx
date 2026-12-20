@@ -10,8 +10,8 @@ import {
 
 /** The client rows on /clients, in three titled groups (Sell online, Run
  * your business, Websites and products). On large screens each group's
- * title sits in the left third and its rows run down the rest; below that
- * the title sits on top. Each row is one ruled line: the name, who they
+ * title sits in the left third and stays in view while its rows run down the
+ * rest; below that the title sits on top. Each row is one ruled line: the name, who they
  * are, what we built, and their site. `limit` shows only the first groups
  * (/design). Tone: light. */
 export function ClientsSection({ limit }: { limit?: number } = {}) {
@@ -26,7 +26,7 @@ export function ClientsSection({ limit }: { limit?: number } = {}) {
           <Reveal index={0} className='lg:col-span-4'>
             <h2
               id={groupId(group.title)}
-              className='type-section-title text-balance'
+              className='type-section-title text-balance lg:sticky lg:top-grid-4'
             >
               {group.title}
             </h2>

@@ -360,9 +360,9 @@ links in two columns.
 | ---------------------------- | ---------- | ---------------------------------------------------------------------------------------- |
 | `HomeTemplate`               | Home       | Hero with the client logos at its foot, then light and dark bands by turns, closing band |
 | `OfferPageTemplate`          | Platform   | Hero, Run, Sell, Senior help, data and ownership, after launch, closing band             |
-| `CaseStudyTemplate`          | Heatonist  | Hero with the numbers, spec rows, quote, the work beside lifted-out pieces, closing band |
+| `CaseStudyTemplate`          | Heatonist  | Hero with the numbers, the story with its result and quote, the work, closing band       |
 | `ArticleShell`/`ArticleBody` | Blog posts | A shell shared by every post, and the post that streams into it                          |
-| `ContactTemplate`            | Contact    | Hero with three ways in, the call, the audit, the message form                           |
+| `ContactTemplate`            | Contact    | Hero with three ways in, the calendar, what the call is, the audit, the message form     |
 
 Not templated yet: Process, About, Clients, Portal (`/platform/portal`), Referral, the blog list, Privacy, Terms, the audit and 404. They compose sections directly.
 

@@ -22,7 +22,7 @@ export function ContactTemplate() {
         title='Book a call.'
         intro={
           <>
-            A free 30-minute call with the engineers who would build it. Or{' '}
+            A free 30-minute call, no commitment. Or{' '}
             <a href='#message' className='link-inline'>
               send us a note
             </a>
@@ -41,6 +41,7 @@ export function ContactTemplate() {
         <Section id='audit' className='flex scroll-mt-24 flex-col gap-stack'>
           <Reveal index={0}>
             <SectionHeading
+              beside
               label='Free Audit · 2 Min'
               title='Not ready to talk?'
               intro='Answer a few questions and see where software would help most. You get a preview on screen and the full results by email.'

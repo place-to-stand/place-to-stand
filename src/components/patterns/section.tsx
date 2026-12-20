@@ -112,7 +112,8 @@ export function SectionHeading({
   beside = false,
   className,
 }: {
-  label: ReactNode
+  /** Leave out when it would only say the title again. */
+  label?: ReactNode
   title: ReactNode
   intro?: ReactNode
   /** From laptops the intro sits beside the title, its last line level with
@@ -129,7 +130,7 @@ export function SectionHeading({
       )}
     >
       <div className='flex flex-col items-start gap-eyebrow'>
-        <span className='bp-label font-mono'>{label}</span>
+        {label && <span className='bp-label font-mono'>{label}</span>}
         <h2 className='max-w-3xl type-section-title text-balance'>{title}</h2>
       </div>
       {intro && (

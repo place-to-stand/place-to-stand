@@ -6,7 +6,7 @@ import { PORTAL_OWNERSHIP } from '@/src/lib/portal'
 /**
  * Portal, "Yours, not a subscription": what owning your copy means, in three
  * columns on the 2px ownership rules. The hero already says it starts as a
- * copy of ours and that the code is public. Tone: dark.
+ * copy of ours and that the code is public. Tone: light.
  */
 export function PortalOwnershipSection() {
   return (
@@ -36,4 +36,4 @@ export function PortalOwnershipSection() {
     </Section>
   )
 }
-PortalOwnershipSection.tone = 'dark' as const
+PortalOwnershipSection.tone = 'light' as const
