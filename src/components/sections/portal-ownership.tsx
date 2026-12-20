@@ -4,13 +4,13 @@ import { RuledRow } from '@/src/components/boxes'
 import { PORTAL_OWNERSHIP } from '@/src/lib/portal'
 
 /**
- * Portal, "Yours, not a subscription": the five lines about owning your copy,
- * on the 2px ownership rules. Heading left, lines right on
- * laptops. Tone: dark.
+ * Portal, "Yours, not a subscription": what owning your copy means, in three
+ * columns on the 2px ownership rules. The hero already says it starts as a
+ * copy of ours and that the code is public. Tone: dark.
  */
 export function PortalOwnershipSection() {
   return (
-    <Section className='grid gap-stack lg:grid-cols-2 lg:gap-grid-4'>
+    <Section className='flex flex-col gap-stack'>
       <Reveal index={0}>
         <SectionHeading
           label={PORTAL_OWNERSHIP.label}
@@ -18,18 +18,17 @@ export function PortalOwnershipSection() {
         />
       </Reveal>
       <Reveal index={1}>
-        <ul className='flex flex-col'>
-          {PORTAL_OWNERSHIP.lines.map(line => (
+        <ul className='grid gap-x-grid-2 gap-y-grid-2 md:grid-cols-3'>
+          {PORTAL_OWNERSHIP.items.map(item => (
             <RuledRow
-              key={line}
+              key={item.title}
               strong
-              className='flex gap-grid-half py-grid-1 text-base text-text last:pb-0'
+              className='flex flex-col gap-grid-1 pt-grid-1'
             >
-              <span
-                aria-hidden
-                className='mt-2 h-1.5 w-1.5 shrink-0 bg-text-muted'
-              />
-              {line}
+              <h3 className='type-item-title'>{item.title}</h3>
+              <p className='text-base text-pretty text-text-muted'>
+                {item.body}
+              </p>
             </RuledRow>
           ))}
         </ul>

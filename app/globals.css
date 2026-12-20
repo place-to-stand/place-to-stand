@@ -153,6 +153,7 @@
     --space-edge: 120px;
     --space-header: 96px;
     --space-stack: 72px;
+    --space-intro: 36px; /* clear of the tails on a 60px title's g and y */
     --space-label: 48px;
     --space-card: 36px;
     --space-callout: 72px;
@@ -422,8 +423,7 @@ html {
   right: -2400px;
   top: calc(-1 * var(--dots-top, var(--spacing-page-start)));
   background-position: center;
-  /* 48px under the intro; Hero shortens it on phones and tablets when a
-     button or stats follow, so the rule never lands on them. */
+  /* 48px under the intro; 0 when the whole hero carries the dots. */
   bottom: calc(-1 * var(--dots-bottom, var(--spacing-grid-2)));
   border-bottom: 1px solid var(--dots-rule);
 }

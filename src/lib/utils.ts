@@ -38,3 +38,10 @@ const twMerge = extendTailwindMerge({
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
+
+/** A list in a sentence: "A, B or C". */
+export function listed(items: string[], word: 'and' | 'or') {
+  return [items.slice(0, -1).join(', '), items.at(-1)]
+    .filter(Boolean)
+    .join(` ${word} `)
+}

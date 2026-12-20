@@ -46,6 +46,7 @@ export default function ManagedServicesPage() {
         />
       </Hero>
       <Band tone='light'>
+        <ManagedFitSection />
         <ManagedGetSection />
       </Band>
       <Band tone='dark'>
@@ -59,7 +60,6 @@ export default function ManagedServicesPage() {
       </Band>
       <Band tone='light'>
         <ManagedStartSection />
-        <ManagedFitSection />
       </Band>
       <CtaBand
         location='managed-cta-block'

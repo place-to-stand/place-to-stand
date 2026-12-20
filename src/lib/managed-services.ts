@@ -22,19 +22,19 @@ export const MANAGED_GET = {
   title: 'What you get',
   items: [
     {
-      title: 'Scans',
+      name: 'Scans',
       body: 'We check uptime, sign-in, email delivery and logs across your hosting, database and email. We watch your packages for security advisories, and code scans look closer at code changed since the last scan.',
     },
     {
-      title: 'Triage',
+      name: 'Triage',
       body: 'Every finding gets a decision: fixed, accepted risk or false positive. Nothing sits unread, and you can see what we decided and why.',
     },
     {
-      title: 'Fixes and updates',
+      name: 'Fixes and updates',
       body: 'We fix what the scans find and keep packages and security patches current. We test updates on staging and through your test suite before release.',
     },
     {
-      title: 'Reporting',
+      name: 'Reporting',
       body: 'A monthly email of what we found, fixed and accepted, and the hours used, plus a 30-minute check-in. After any outage, a short note on what happened and how we’ll prevent it.',
     },
   ],
@@ -118,19 +118,19 @@ export const MANAGED_START = {
   title: 'How it starts',
   steps: [
     {
-      title: 'Free code review',
+      name: 'Free code review',
       body: 'Before you sign up, we read your code and tell you plainly if anything worries us.',
     },
     {
-      title: 'Setup',
+      name: 'Setup',
       body: 'Access, scans, monitoring, secret scanning and a tested backup restore.',
     },
     {
-      title: 'Runbook',
+      name: 'Runbook',
       body: 'What to do when the site goes down, who to call and how to roll back.',
     },
     {
-      title: 'Scans begin',
+      name: 'Scans begin',
       body: 'Your schedule starts, and the first monthly report follows.',
     },
   ],
@@ -147,5 +147,6 @@ export const MANAGED_FIT = {
 
 export const MANAGED_CTA = {
   title: 'Want a second set of eyes on your app?',
-  description: `Book 30 minutes. We’ll talk through your stack and what you need, and tell you which plan fits. ${FREE_REVIEW}`,
+  description:
+    'Book 30 minutes. We’ll talk through your stack and what you need, and tell you which plan fits.',
 }

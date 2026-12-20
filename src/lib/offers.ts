@@ -100,7 +100,7 @@ export const OFFERS: Offer[] = [
       {
         name: 'Workflows',
         job: 'The steps your team repeats, done the same way every time.',
-        insteadOf: ['Spreadsheets', 'Checklists'],
+        insteadOf: ['spreadsheets', 'checklists'],
       },
       {
         name: 'Automations',
@@ -110,12 +110,12 @@ export const OFFERS: Offer[] = [
       {
         name: 'Client portal',
         job: 'Where your customers check progress, see their hours and pay.',
-        insteadOf: ['Emailed PDFs', 'Status calls'],
+        insteadOf: ['emailed PDFs', 'status calls'],
       },
       {
         name: 'Reports',
         job: 'Live numbers from your own data.',
-        insteadOf: ['Exported spreadsheets'],
+        insteadOf: ['exported spreadsheets'],
       },
       {
         name: 'Website',
@@ -317,18 +317,19 @@ export const BILLING =
 /** "How you pay" on Process (approved Nov 13). */
 export const PAYMENT = {
   title: 'You pay for people’s time. Nothing else.',
-  body: 'We bill only for the hours a person spends on your work. Development hours come in prepaid blocks, with a five-hour minimum to start, and they never expire. AI tools and agents cost nothing extra, and neither do features our portal already has: you pay only for the time to set them up and shape them.',
+  lines: [
+    'We bill only for the hours a person spends on your work.',
+    'Development hours come in prepaid blocks, with a five-hour minimum to start. They never expire, and they aren’t refunded.',
+    'AI tools and agents cost nothing extra, and neither do features our portal already has: you pay only for the time to set them up and shape them.',
+  ],
 }
 
+/** Questions the page above doesn't already answer. */
 export const FAQ: {
   q: string
   a: string
   link?: { label: string; href: string }
 }[] = [
-  {
-    q: 'How soon will something work?',
-    a: 'The first release is usually in daily use within 2 to 6 weeks.',
-  },
   {
     q: 'Do I have to replace my software?',
     a: 'No. We start with what hurts and connect to the tools that work.',
@@ -350,10 +351,6 @@ export const FAQ: {
     a: 'You do, along with your data and your accounts.',
   },
   { q: 'Does my data train AI?', a: 'No. Never.' },
-  {
-    q: 'How do you charge?',
-    a: 'Only for the hours a person works on your project. You buy development hours in prepaid blocks. They aren’t refunded. Managed services is separate: a monthly plan with its own hours, and unused hours don’t carry over to the next month.',
-  },
   {
     q: 'Can you look after an app we built ourselves?',
     a: 'Yes, if it’s a web app in production. We monitor it, keep it updated and fix what breaks, for a flat monthly fee.',

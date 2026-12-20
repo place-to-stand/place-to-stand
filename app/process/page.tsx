@@ -7,6 +7,7 @@ import {
   Section,
   SectionHeading,
 } from '@/src/components/patterns/section'
+import { BulletRows } from '@/src/components/patterns/item-grid'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { CtaBand } from '@/src/components/sections/cta-band'
 import { PortalSection } from '@/src/components/sections/portal-section'
@@ -65,28 +66,12 @@ export default function ProcessPage() {
               />
             </Reveal>
             <Reveal index={1}>
-              <ul className='flex flex-col'>
-                {ONCE_IT_WORKS.map(line => (
-                  <RuledRow
-                    key={line}
-                    className='flex gap-grid-half py-grid-1 text-base text-text'
-                  >
-                    <span
-                      aria-hidden
-                      className='mt-2 h-1.5 w-1.5 shrink-0 bg-text-muted'
-                    />
-                    {line}
-                  </RuledRow>
-                ))}
-              </ul>
+              <BulletRows items={ONCE_IT_WORKS} />
             </Reveal>
           </div>
           <Reveal index={2} className='flex flex-col gap-stack'>
-            <SectionHeading
-              label='How You Pay'
-              title={PAYMENT.title}
-              intro={PAYMENT.body}
-            />
+            <SectionHeading label='How You Pay' title={PAYMENT.title} />
+            <BulletRows items={PAYMENT.lines} />
           </Reveal>
         </Section>
       </Band>
@@ -101,13 +86,13 @@ export default function ProcessPage() {
             />
           </Reveal>
           <Reveal index={1} className='flex flex-col gap-stack'>
-            <ul className='grid grid-cols-3 gap-x-grid-half gap-y-grid-1 sm:grid-cols-5 md:flex md:flex-wrap md:items-start md:gap-x-grid-1 md:gap-y-grid-1'>
+            <ul className='grid grid-cols-3 gap-x-grid-half gap-y-grid-1 sm:grid-cols-5 lg:grid-cols-9'>
               {vendors.map(vendor => {
                 const Icon = vendorIcons[vendor.name]
                 return (
                   <li
                     key={vendor.name}
-                    className='flex flex-col items-center gap-grid-half md:w-24'
+                    className='flex flex-col items-center gap-grid-half'
                   >
                     {Icon && (
                       <Icon
@@ -115,7 +100,7 @@ export default function ProcessPage() {
                         aria-hidden
                       />
                     )}
-                    <span className='type-fine whitespace-nowrap'>
+                    <span className='text-sm whitespace-nowrap text-text-muted'>
                       {vendor.name}
                     </span>
                   </li>

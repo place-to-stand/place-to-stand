@@ -69,7 +69,7 @@ they work with any spacing utility: `pt-page-start`, `gap-section`, `p-card`, `p
 | `edge`       | 72 / 96 / 120           | Last content to the closing band; home hero line to sections                                                                           |
 | `header`     | 48 / 72 / 96            | A page header to the content in the same section                                                                                       |
 | `stack`      | 48 / 48 / 72            | A section's heading group to its cards, list or form                                                                                   |
-| `intro`      | 24 at every width       | A heading group to its intro paragraph                                                                                                 |
+| `intro`      | 24 / 24 / 36            | A heading group to its intro paragraph                                                                                                 |
 | `label`      | 36 / 36 / 48            | A lone label (no heading) to its content, e.g. "Trusted by" → logos                                                                    |
 | `eyebrow`    | 24 / 24 / 24            | The small label above a title, to that title                                                                                           |
 | `grid-half`  | 12                      | Tight structural pairs                                                                                                                 |
@@ -242,13 +242,13 @@ Every box on the site is one of the components in `src/components/boxes`, and ea
 
 | Component              | Stroke                                                                     | Fill       | Use for                                                   |
 | ---------------------- | -------------------------------------------------------------------------- | ---------- | --------------------------------------------------------- |
-| `Card`                 | 1px `border`                                                               | `bg-card`  | Modules, steps, facets, after-launch, anything compared   |
+| `Card`                 | 1px `border`                                                               | `bg-card`  | What you own, facets, anything compared                   |
 | `LinkCard`             | 1px `border`; hover changes fill only                                      | `bg-card`  | A whole card that is one link (Contact options)           |
 | `StatTile`             | a `RuledRow` (1px top rule)                                                | none       | A number in the text color and what it counts, everywhere |
 | `Callout`              | none                                                                       | `bg-card`  | A quote or a form set apart from the text around it       |
 | `Panel`                | none                                                                       | `bg-panel` | Holds a form or a tool (contact form, audit results)      |
 | `RuledRow`/`RuledList` | 1px top rule in `rule`; `strong` (Portal's ownership lines): 2px in `line` | none       | Lists of rows: steps, FAQ, posts, legal clauses, founders |
-| `Chip`                 | 1px `border`                                                               | none       | Short tags: tools, clients, a rank                        |
+| `Chip`                 | 1px `border`                                                               | none       | Short tags: a rank                                        |
 
 `rule` is one color per tone: `#2a2b30` on dark, `#cbcac4` on light.
 
@@ -257,10 +257,11 @@ Every box on the site is one of the components in `src/components/boxes`, and ea
 The page scaffolding in `patterns/section.tsx`:
 
 - **`Section`** (`section.tsx`): a page section with no outer padding. Takes everything `AnimatedSection` does.
-- **`PageHeader`** (`section.tsx`): label, title, optional intro and `meta` line, with the blueprint dots behind it.
+- **`PageHeader`** (`section.tsx`): label, title, optional intro and `meta` line, with the blueprint dots behind it
+  (a `Hero` with a button or anything else under the intro draws the dots to its own end instead).
   Put it first in the page's first section, followed by `gap-header`.
 - **`Band`** and **`SectionHeading`** (`section.tsx`): a full-width light or dark band of sections, and a
-  section's label + h2 + intro group.
+  section's label + h2 + intro group. `beside` puts a long intro next to the title from laptops, so no half sits empty.
 - **`ClosingBand`** (`sections/cta-band.tsx`): how every page ends. A full-width band of blueprint dots under a thin
   rule, one line in `type-closing-title` (the largest type on the page) and the action right under it. No box, no corner
   marks. Referral and the audit pass it their own action.
@@ -275,7 +276,11 @@ Other patterns:
   blueprint (Guidelines > Imagery). Takes `alt`, `caption`, `width` (`sm`, `md`, `lg`, `full`) and `compact`; the
   children are the piece's HTML. The pieces themselves live in `patterns/pieces/`, one file per source
   (`heatonist.tsx`, `platform.tsx`, `portal.tsx`): plain HTML made of site tokens, sample data only, no links,
-  buttons or headings inside.
+  buttons or headings inside. Lime only on the app's own button; what to look at is solid ink.
+- **`ItemGrid`**, **`NamedRows`**, **`BulletRows`** (`patterns/item-grid.tsx`): lists with no boxes. `ItemGrid` sets
+  short, even items side by side, each open on a rule, with at most one quiet note ("Instead of HubSpot or Pipedrive")
+  and, with `numbered`, its step number (Platform's modules, Portal's smaller modules, How it starts). `NamedRows` puts
+  the name beside its text, for items whose lengths differ (What you get, After launch). `BulletRows` is one line per row.
 - **`MediaFrame`** (`patterns/media-frame.tsx`): the one frame for photos (Guidelines > Imagery).
 - **`Quote`** (`patterns/quote.tsx`): a client in their own words. A large opening quote mark (Space Grotesk, the
   item-title size) sits about 12px above the quote's first line, which is regular body text (`text-base`, 400) with no quote

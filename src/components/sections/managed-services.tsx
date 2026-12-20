@@ -1,7 +1,12 @@
 import type { ReactNode } from 'react'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section } from '@/src/components/patterns/section'
-import { Card, RuledList, RuledRow } from '@/src/components/boxes'
+import { RuledRow } from '@/src/components/boxes'
+import {
+  BulletRows,
+  ItemGrid,
+  NamedRows,
+} from '@/src/components/patterns/item-grid'
 import {
   MANAGED_COVERS,
   MANAGED_FIT,
@@ -22,26 +27,6 @@ function Title({ children }: { children: ReactNode }) {
   return <h2 className='type-section-title text-balance'>{children}</h2>
 }
 
-/** One ruled line per item, with the small square bullet Process uses. */
-function BulletRows({ items }: { items: string[] }) {
-  return (
-    <RuledList>
-      {items.map(item => (
-        <RuledRow
-          key={item}
-          className='flex gap-grid-half py-grid-half text-base text-text'
-        >
-          <span
-            aria-hidden
-            className='mt-2 h-1.5 w-1.5 shrink-0 bg-text-muted'
-          />
-          {item}
-        </RuledRow>
-      ))}
-    </RuledList>
-  )
-}
-
 /** What you get: four ruled rows, the name beside its line from tablets up. */
 export function ManagedGetSection() {
   return (
@@ -50,19 +35,7 @@ export function ManagedGetSection() {
         <Title>{MANAGED_GET.title}</Title>
       </Reveal>
       <Reveal index={1}>
-        <RuledList>
-          {MANAGED_GET.items.map(item => (
-            <RuledRow
-              key={item.title}
-              className='grid gap-grid-1 py-grid-1 md:grid-cols-12 md:gap-x-grid-1'
-            >
-              <h3 className='type-card-title md:col-span-4'>{item.title}</h3>
-              <p className='max-w-2xl text-base text-text-muted md:col-span-8'>
-                {item.body}
-              </p>
-            </RuledRow>
-          ))}
-        </RuledList>
+        <NamedRows items={MANAGED_GET.items} />
       </Reveal>
     </Section>
   )
@@ -197,7 +170,7 @@ export function ManagedKnowSection() {
   )
 }
 
-/** How it starts: the step cards of Home's How it works, without times. */
+/** How it starts: four numbered steps. */
 export function ManagedStartSection() {
   return (
     <Section className='flex flex-col gap-stack'>
@@ -205,19 +178,7 @@ export function ManagedStartSection() {
         <Title>{MANAGED_START.title}</Title>
       </Reveal>
       <Reveal index={1}>
-        <ol className='grid gap-grid-1 sm:grid-cols-2 xl:grid-cols-4'>
-          {MANAGED_START.steps.map((step, i) => (
-            <Card as='li' key={step.title} className='flex flex-col gap-grid-1'>
-              <span className='font-mono text-sm text-text-muted'>
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className='type-card-title'>{step.title}</h3>
-              <p className='text-base text-balance text-text-muted'>
-                {step.body}
-              </p>
-            </Card>
-          ))}
-        </ol>
+        <ItemGrid items={MANAGED_START.steps} columns={4} numbered />
       </Reveal>
     </Section>
   )

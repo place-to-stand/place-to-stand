@@ -14,7 +14,8 @@ import { HOW_IT_WORKS_HOME_INTRO } from '@/src/lib/home'
  *  bands from the proof on (Nov 14), and the closing band. */
 export function HomeTemplate() {
   return (
-    <main id='main' className='flex-1'>
+    // Home keeps its approved 24px from title to intro at every width.
+    <main id='main' className='flex-1 [--spacing-intro:var(--spacing-grid-1)]'>
       {/* The hero and the logos are one dark block; from the proof on the
           bands alternate (Jason, Nov 14 and Dec 20: no long run of dark).
           Bands pad themselves by the section role, so content-to-content

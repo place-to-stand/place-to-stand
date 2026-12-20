@@ -12,13 +12,14 @@ import { cn } from '@/src/lib/utils'
 
 /* Shared parts ------------------------------------------------------------ */
 
-/** A short tag in the app: a stage, a status, a source. `on` is the lime one. */
+/** A short tag in the app: a stage, a status, a source. `on` is the one to
+ *  look at, in solid ink: lime is kept for the app's buttons. */
 function Tag({ children, on = false }: { children: ReactNode; on?: boolean }) {
   return (
     <span
       className={cn(
         'inline-block shrink-0 border px-1.5 font-mono text-xs whitespace-nowrap uppercase',
-        on ? 'border-text bg-accent text-text' : 'border-border text-text-muted'
+        on ? 'border-text bg-text text-bg' : 'border-border text-text-muted'
       )}
     >
       {children}
@@ -40,19 +41,11 @@ function Initials({ name }: { name: string }) {
 }
 
 /** A thin meter: `left` of `of` still to use. */
-function Meter({
-  left,
-  of,
-  on = false,
-}: {
-  left: number
-  of: number
-  on?: boolean
-}) {
+function Meter({ left, of }: { left: number; of: number }) {
   return (
     <span className='block h-2 w-full border border-text'>
       <span
-        className={cn('block h-full', on ? 'bg-accent' : 'bg-text')}
+        className='block h-full bg-text'
         style={{ width: `${(left / of) * 100}%` }}
       />
     </span>
@@ -426,7 +419,7 @@ function HoursLeft({ left, of }: { left: number; of: number }) {
           {left} of {of} left
         </Meta>
       </span>
-      <Meter left={left} of={of} on />
+      <Meter left={left} of={of} />
     </div>
   )
 }
@@ -561,7 +554,7 @@ function ClientPart() {
       <div className='flex flex-col gap-1 p-grid-half'>
         <Meta>Hours left</Meta>
         <span className='flex items-baseline gap-2'>
-          <span className='bg-accent px-1 text-base font-semibold'>14.5</span>
+          <span className='text-base font-semibold'>14.5</span>
           <span className='text-sm text-text-muted'>of 40 prepaid</span>
         </span>
       </div>
@@ -680,10 +673,7 @@ function RolesPart() {
                 className='flex justify-center border-t border-border py-1.5'
               >
                 <span
-                  className={cn(
-                    'size-3 border border-text',
-                    can && (index === 0 ? 'bg-accent' : 'bg-text')
-                  )}
+                  className={cn('size-3 border border-text', can && 'bg-text')}
                 />
               </span>
             ))}
@@ -718,7 +708,7 @@ function ActivityPart() {
             <span
               className={cn(
                 'mt-1.5 size-2 shrink-0',
-                index === 0 ? 'border border-text bg-accent' : 'bg-line'
+                index === 0 ? 'bg-text' : 'bg-line'
               )}
             />
             <span className='flex min-w-0 flex-1 flex-col'>
@@ -772,7 +762,7 @@ function SearchPart() {
             key={result.label}
             className={cn(
               'flex items-center gap-2 border-b border-border px-grid-half py-2',
-              index === 0 && 'bg-accent-muted'
+              index === 0 && 'bg-bg-card font-semibold'
             )}
           >
             <Meta className='w-14 shrink-0 uppercase'>{result.kind}</Meta>

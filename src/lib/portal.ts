@@ -32,7 +32,7 @@ export type PortalModule = {
   id: PortalModuleId
   title: string
   body: string
-  insteadOf?: string
+  insteadOf?: string[]
 }
 
 export const PORTAL_MODULES: PortalModule[] = [
@@ -40,31 +40,31 @@ export const PORTAL_MODULES: PortalModule[] = [
     id: 'crm',
     title: 'CRM',
     body: 'Every lead, company and contact, with tags, stages and the email thread beside each lead.',
-    insteadOf: 'HubSpot, Pipedrive',
+    insteadOf: ['HubSpot', 'Pipedrive'],
   },
   {
     id: 'tasks',
     title: 'Projects and tasks',
     body: 'Boards for every project, with owners, due dates and the full history of each task.',
-    insteadOf: 'Asana, Monday',
+    insteadOf: ['Asana', 'Monday'],
   },
   {
     id: 'time',
     title: 'Time and hours',
     body: 'Log time against tasks and watch each client’s prepaid hours count down.',
-    insteadOf: 'Harvest, spreadsheets',
+    insteadOf: ['Harvest', 'spreadsheets'],
   },
   {
     id: 'invoices',
     title: 'Invoices',
     body: 'Built from logged hours and sent as a link the client can open and pay.',
-    insteadOf: 'QuickBooks invoices, emailed PDFs',
+    insteadOf: ['QuickBooks invoices', 'emailed PDFs'],
   },
   {
     id: 'reports',
     title: 'Reports',
     body: 'The month’s numbers closed in one place, from your own data.',
-    insteadOf: 'exported spreadsheets',
+    insteadOf: ['exported spreadsheets'],
   },
   {
     id: 'client',
@@ -124,12 +124,16 @@ export const PORTAL_BUILD = {
 export const PORTAL_OWNERSHIP = {
   label: 'Yours, Not a Subscription',
   title: 'You own your copy.',
-  lines: [
-    'It starts as a copy of ours, with the parts you don’t need taken out before your team signs in.',
-    'It runs on your own infrastructure, in accounts in your name.',
-    'Features that already exist cost nothing. You pay only for the hours to install and change it.',
-    'No seat fees. Add people without paying more.',
-    'The code is public, so you can see what you’re getting before you start.',
+  items: [
+    {
+      title: 'Your infrastructure.',
+      body: 'It runs in accounts in your name.',
+    },
+    {
+      title: 'No paying twice.',
+      body: 'Features that already exist cost nothing. You pay only for the hours to install and change it.',
+    },
+    { title: 'No seat fees.', body: 'Add people without paying more.' },
   ],
 }
 

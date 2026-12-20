@@ -3,20 +3,20 @@ import type { ReactNode } from 'react'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
-import { TagRow } from '@/src/components/patterns/tag-row'
+import { ItemGrid, type Item } from '@/src/components/patterns/item-grid'
 import {
   CodeReviewPiece,
   CrmPiece,
   OrderIntakePiece,
 } from '@/src/components/patterns/pieces/platform'
-import { Card, RuledList, RuledRow } from '@/src/components/boxes'
+import { RuledList, RuledRow } from '@/src/components/boxes'
 import {
   DATA_HOME,
   SENIOR_HELP,
   type Module,
   type Offer,
 } from '@/src/lib/offers'
-import { cn } from '@/src/lib/utils'
+import { listed } from '@/src/lib/utils'
 
 /**
  * What we build, on Platform: three kinds of work, each its own section
@@ -52,25 +52,15 @@ function SoundFamiliar({ quotes }: { quotes: string[] }) {
   )
 }
 
-/** One module or service as a card, with its "Instead of" or "Built for" tags. */
-function ModuleCard({ module }: { module: Module }) {
-  const tags = module.insteadOf ?? module.builtFor
-  return (
-    <Card as='li' className='flex flex-col gap-grid-1'>
-      <div className='flex flex-col gap-grid-1'>
-        <h3 className='type-card-title'>{module.name}</h3>
-        <p className='text-base text-text-muted'>{module.job}</p>
-      </div>
-      {tags && (
-        <RuledRow as='div' className='mt-auto pt-grid-1'>
-          <TagRow
-            label={module.insteadOf ? 'Instead of' : 'Built for'}
-            tags={tags}
-          />
-        </RuledRow>
-      )}
-    </Card>
-  )
+/** "Instead of HubSpot or Pipedrive", "Built for Heatonist and Hot Ones". */
+function moduleItem({ name, job, insteadOf, builtFor }: Module): Item {
+  return {
+    name,
+    body: job,
+    note: insteadOf
+      ? `Instead of ${listed(insteadOf, 'or')}`
+      : builtFor && `Built for ${listed(builtFor, 'and')}`,
+  }
 }
 
 /** The shared layout of the three kinds of work: heading and quotes beside
@@ -106,24 +96,11 @@ function KindSection({
         </Reveal>
       </div>
       <Reveal index={2}>
-        <ul
-          className={cn(
-            'grid gap-grid-1 md:grid-cols-2',
-            // Four across only from 1280: at 1024 the cards are too narrow
-            // for their tags. Four modules stay two by two until then.
-            columns === 4 && 'xl:grid-cols-4',
-            modules.length > 4 && 'lg:grid-cols-3'
-          )}
-        >
-          {modules.map(module => (
-            <ModuleCard key={module.name} module={module} />
-          ))}
-          {after && (
-            <li className='flex items-center pt-grid-half md:p-card'>
-              {after}
-            </li>
-          )}
-        </ul>
+        <ItemGrid
+          items={modules.map(moduleItem)}
+          columns={columns}
+          after={after}
+        />
       </Reveal>
     </Section>
   )
@@ -176,6 +153,7 @@ export function DataHomeSection() {
           label={DATA_HOME.label}
           title={DATA_HOME.title}
           intro={DATA_HOME.body}
+          beside
         />
       </Reveal>
     </Section>

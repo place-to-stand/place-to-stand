@@ -20,7 +20,11 @@ import { FieldError } from '@/src/components/primitives/field-error'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { MediaFrame } from '@/src/components/patterns/media-frame'
 import { ArrowRight, Check, Icon, Menu } from '@/src/components/primitives/icon'
-import { TagRow } from '@/src/components/patterns/tag-row'
+import {
+  BulletRows,
+  ItemGrid,
+  NamedRows,
+} from '@/src/components/patterns/item-grid'
 import { OwnershipSection } from '@/src/components/sections/ownership'
 import { StepsSection } from '@/src/components/sections/process'
 import { ResultsSection } from '@/src/components/sections/results'
@@ -495,17 +499,13 @@ export default function DesignPage() {
             title='Labels, bullets and chips'
             when='On dark, lime is for the main action and one highlight per screen. On light, it is only ever a fill behind dark text: the label marker and the button. Bullets are muted gray on both.'
           >
-            <Specimen
-              names={['bp-label', 'bg-text-muted', 'TagRow', 'border-t']}
-              tones
-            >
+            <Specimen names={['bp-label', 'bg-text-muted', 'border-t']} tones>
               <div className='flex flex-col items-start gap-grid-1'>
                 <span className='bp-label font-mono'>Section label</span>
                 <span className='flex items-center gap-2 text-base'>
                   <span aria-hidden className='h-1.5 w-1.5 bg-text-muted' />A
                   bullet
                 </span>
-                <TagRow label='Instead of' tags={['HubSpot', 'Asana']} />
                 <span className='w-full border-t border-border-light' />
               </div>
             </Specimen>
@@ -610,7 +610,6 @@ export default function DesignPage() {
             </Specimen>
             <Specimen names={['Chip']} note='one tag style' tones>
               <div className='flex flex-wrap gap-grid-half'>
-                <Chip>HubSpot</Chip>
                 <Chip>#1</Chip>
               </div>
             </Specimen>
@@ -647,8 +646,37 @@ export default function DesignPage() {
             id='rows'
             label='Patterns'
             title='Ruled rows'
-            when='Short items on a rule, in columns: What you own, the footer, the Contact points.'
+            when='ItemGrid for short, even items side by side; NamedRows when lengths differ; BulletRows for single lines. No boxes: the name is the hierarchy.'
           >
+            <Specimen names={['ItemGrid']} tones stack>
+              <ItemGrid
+                columns={3}
+                items={[
+                  {
+                    name: 'First item',
+                    body: 'A line or two about it.',
+                    note: 'One quiet note, if it needs one.',
+                  },
+                  { name: 'Second item', body: 'About as long as the first.' },
+                  { name: 'Third item', body: 'Open, on the same rule.' },
+                ]}
+              />
+            </Specimen>
+            <Specimen names={['NamedRows', 'BulletRows']} stack>
+              <NamedRows
+                items={[
+                  {
+                    name: 'A long one',
+                    body: 'The name sits beside its text.',
+                  },
+                  {
+                    name: 'A short one',
+                    body: 'So uneven text leaves no gap.',
+                  },
+                ]}
+              />
+              <BulletRows items={['A single line', 'Another line']} />
+            </Specimen>
             <Specimen names={['OwnershipSection']} className='[&_section]:px-0'>
               <OwnershipSection />
             </Specimen>

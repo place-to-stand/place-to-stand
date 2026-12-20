@@ -25,6 +25,7 @@ export function PageHeader({
   intro,
   meta,
   align = 'left',
+  dots = true,
   className,
   titleClassName,
 }: {
@@ -34,6 +35,9 @@ export function PageHeader({
   /** A small line under the intro, e.g. "Last updated: …". */
   meta?: ReactNode
   align?: 'left' | 'center'
+  /** The blueprint dots behind the block. Off when the hero around it draws
+   *  them. */
+  dots?: boolean
   className?: string
   titleClassName?: string
 }) {
@@ -41,7 +45,9 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        'dots-hero flex flex-col gap-intro',
+        // Tablets: half a cell more, clear of the big title's tails.
+        'flex flex-col gap-intro md:max-lg:gap-label',
+        dots && 'dots-hero',
         centered && 'items-center text-center',
         className
       )}
@@ -103,20 +109,39 @@ export function SectionHeading({
   label,
   title,
   intro,
+  beside = false,
   className,
 }: {
   label: ReactNode
   title: ReactNode
   intro?: ReactNode
+  /** From laptops the intro sits beside the title, its last line level with
+   *  the title's, so a long one leaves no empty half. */
+  beside?: boolean
   className?: string
 }) {
   return (
-    <div className={cn('flex flex-col gap-intro', className)}>
+    <div
+      className={cn(
+        'flex flex-col gap-intro',
+        beside && 'lg:grid lg:grid-cols-2 lg:items-end',
+        className
+      )}
+    >
       <div className='flex flex-col items-start gap-eyebrow'>
         <span className='bp-label font-mono'>{label}</span>
         <h2 className='max-w-3xl type-section-title text-balance'>{title}</h2>
       </div>
-      {intro && <p className='max-w-2xl type-intro text-balance'>{intro}</p>}
+      {intro && (
+        <p
+          className={cn(
+            'max-w-2xl type-intro',
+            beside ? 'text-pretty' : 'text-balance'
+          )}
+        >
+          {intro}
+        </p>
+      )}
     </div>
   )
 }

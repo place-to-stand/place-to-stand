@@ -111,9 +111,6 @@ function StepsTimeline({
   )
 }
 
-/** How long a step takes, in the rows: small mono caps. */
-const STEP_TIME = 'font-mono text-sm tracking-wider text-text-muted uppercase'
-
 /** A step's square on the line, and the line on to the next one: down the
  *  left edge, or along the top from xl. Only the first square is lime, where
  *  the work starts. The last step's line is dashed, because the work keeps
@@ -151,18 +148,16 @@ function StepsRows() {
           {STEPS.map(step => (
             <RuledRow
               key={step.number}
-              className='grid gap-grid-1 py-grid-2 last:pb-0 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-grid-3'
+              className='grid gap-grid-1 py-grid-1 last:pb-0 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-x-grid-2 md:py-grid-2 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]'
             >
-              <div className='flex flex-col gap-grid-1'>
-                <div className='flex items-center gap-grid-1'>
-                  <span className='font-mono text-sm text-text-muted'>
-                    {step.number}
-                  </span>
-                  <span className={STEP_TIME}>{step.time}</span>
-                </div>
-                <h3 className='type-item-title'>{step.name}</h3>
+              {/* The time leads, as on Home. */}
+              <span className='type-time'>{step.time}</span>
+              <div className='grid gap-grid-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,5fr)] lg:gap-x-grid-2'>
+                <h3 className='type-card-title'>{step.name}</h3>
+                <p className='text-base text-pretty text-text-muted'>
+                  {step.detail}
+                </p>
               </div>
-              <p className='max-w-2xl type-intro'>{step.detail}</p>
             </RuledRow>
           ))}
         </ol>

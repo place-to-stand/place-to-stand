@@ -29,14 +29,16 @@ export function Hero(
   // oxlint-disable-next-line ts-js/no-unused-vars -- variant is consumed above
   const { variant, sectionClassName, children, ...header } = props
   return (
-    <Section priority className={sectionClassName}>
-      <PageHeader
-        {...header}
-        className={cn(
-          header.className,
-          children && 'max-lg:[--dots-bottom:var(--spacing-grid-1)]'
-        )}
-      />
+    // With children the dots run behind them too, down to the hero's end, so
+    // no rule cuts between the intro and its button.
+    <Section
+      priority
+      className={cn(
+        sectionClassName,
+        children && 'dots-hero [--dots-bottom:0px]'
+      )}
+    >
+      <PageHeader {...header} dots={!children} />
       {children}
     </Section>
   )
