@@ -7,14 +7,13 @@ import { FieldError } from '@/src/components/primitives/field-error'
 import { Button } from '@/src/components/primitives/button'
 import { Input } from '@/src/components/primitives/input'
 
-/** Email signup for new posts, at the foot of the blog and of every post. */
+/** Email signup for new posts, at the foot of every post. */
 export function SubscribeForm() {
   const { state, onSubmit, isPending } = useSubscribe('blog')
 
   return (
     <Callout className='grid gap-grid-2 lg:grid-cols-12 lg:gap-x-grid-1'>
       <div className='flex flex-col items-start gap-eyebrow lg:col-span-5'>
-        <span className='bp-label font-mono'>Subscribe</span>
         <h2 className='type-section-title text-balance'>
           New posts in your inbox
         </h2>

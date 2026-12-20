@@ -3,22 +3,12 @@
 import Image from 'next/image'
 import { useId, useState } from 'react'
 import { usePostHog } from 'posthog-js/react'
-import {
-  Icon,
-  ArrowRight,
-  BarChart3,
-  ChevronDown,
-  Code2,
-  Compass,
-  GitBranch,
-  type LucideIcon,
-  ServerCog,
-  Users,
-} from '@/src/components/primitives/icon'
+import { Icon, ArrowRight, ChevronDown } from '@/src/components/primitives/icon'
 import { Reveal } from '@/src/components/primitives/animated-section'
-import { Card, Panel, RuledRow } from '@/src/components/boxes'
+import { RuledList, RuledRow } from '@/src/components/boxes'
 import { ClosingBand } from '@/src/components/sections/cta-band'
 import { TrackedLink } from '@/src/components/primitives/tracked-link'
+import { ItemGrid } from '@/src/components/patterns/item-grid'
 import { Band } from '@/src/components/patterns/section'
 import { Button } from '@/src/components/primitives/button'
 import { cn } from '@/src/lib/utils'
@@ -32,103 +22,69 @@ interface AuditLandingProps {
   onStart: (location: string) => void
 }
 
-const FACETS = WHO_YOU_WORK_WITH.facets
+const FACETS = WHO_YOU_WORK_WITH.facets.map(f => ({
+  name: f.title,
+  body: f.body,
+}))
 
 const AUDIT_COVERS = [
   {
-    title: 'Your business phase',
-    description: 'Where you are on the journey from idea to scaled operation.',
+    name: 'Your business phase',
+    body: 'Where you are on the journey from idea to scaled operation.',
   },
   {
-    title: 'Top software opportunities',
-    description: 'The highest-leverage places custom software could help.',
+    name: 'Top software opportunities',
+    body: 'The highest-leverage places custom software could help.',
   },
   {
-    title: 'Where to start first',
-    description: 'A prioritized shortlist so you know what to build next.',
+    name: 'Where to start first',
+    body: 'A prioritized shortlist so you know what to build next.',
   },
   {
-    title: 'Tailored recommendations',
-    description:
-      'Specific services matched to your answers, not a generic pitch.',
+    name: 'Tailored recommendations',
+    body: 'Specific services matched to your answers, not a generic pitch.',
   },
 ]
 
-/** Maps general service icon names to lucide components. */
-const SERVICE_ICONS: Record<string, LucideIcon> = {
-  Code2,
-  GitBranch,
-  BarChart3,
-  Compass,
-  ServerCog,
-  Users,
-}
-
 type ServiceRowProps = {
   service: Service
-  index: number
   isOpen: boolean
   onToggle: () => void
 }
 
-/** One capability: a schematic table row that expands to its detail panel. */
-function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
+/** One capability on a rule: its name and one line, opening to the detail.
+ *  The line steps aside while open, since the detail starts with it. */
+function ServiceRow({ service, isOpen, onToggle }: ServiceRowProps) {
   const id = useId()
   const panelId = `${id}-panel`
-  const glyph = SERVICE_ICONS[service.icon] ?? Code2
 
   return (
-    <RuledRow className='first:border-t-0'>
+    <RuledRow>
       <button
         type='button'
         id={id}
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className={cn(
-          'group grid w-full cursor-pointer grid-cols-[3rem_1fr_3rem] items-stretch text-left transition-colors hover:bg-bg-elevated md:grid-cols-[3rem_18rem_1fr_3rem]',
-          isOpen && 'bg-bg-elevated'
-        )}
+        className='group grid w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-x-grid-1 py-grid-1 text-left md:grid-cols-12'
       >
-        {/* Row-number gutter */}
+        <span className='type-card-title transition-colors group-hover:text-text-muted md:col-span-4'>
+          {service.title}
+        </span>
         <span
           className={cn(
-            'flex items-center justify-center font-mono text-sm tabular-nums transition-colors',
-            isOpen ? 'text-accent' : 'text-text-muted group-hover:text-accent'
+            'hidden text-base text-text-muted transition-opacity md:col-span-7 md:block',
+            isOpen && 'opacity-0'
           )}
         >
-          {String(index + 1).padStart(2, '0')}
-        </span>
-
-        {/* Icon + title */}
-        <span className='flex items-center gap-grid-half px-grid-1 py-grid-1'>
-          <span
-            className={cn(
-              'flex h-8 w-8 shrink-0 items-center justify-center border bg-bg text-text transition-colors',
-              isOpen
-                ? 'border-accent'
-                : 'border-border group-hover:border-accent'
-            )}
-          >
-            <Icon icon={glyph} />
-          </span>
-          <span className='font-headline text-base font-semibold tracking-tight text-text'>
-            {service.title}
-          </span>
-        </span>
-
-        {/* Tagline */}
-        <span className='hidden items-center px-grid-1 text-base text-text-muted md:flex'>
           {service.tagline}
         </span>
-
-        {/* Expand indicator */}
-        <span className='flex items-center justify-center'>
+        <span className='flex justify-end'>
           <Icon
             icon={ChevronDown}
             className={cn(
               'transition-transform duration-300 ease-out',
-              isOpen ? 'rotate-180 text-accent' : 'text-text-muted'
+              isOpen && 'rotate-180'
             )}
           />
         </span>
@@ -146,9 +102,11 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
         )}
       >
         <div className='overflow-hidden'>
-          <div className='grid gap-grid-2 bg-bg px-grid-1 pt-grid-1 pb-grid-1 md:grid-cols-2 md:pl-grid-3'>
-            <p className='text-base text-text-muted'>{service.description}</p>
-            <ul className='flex flex-col gap-1.5'>
+          <div className='grid gap-grid-1 pb-grid-2 md:grid-cols-12'>
+            <p className='text-base text-pretty text-text-muted md:col-span-4'>
+              {service.description}
+            </p>
+            <ul className='flex flex-col gap-grid-half md:col-span-7'>
               {service.features.map(feature => (
                 <li
                   key={feature}
@@ -156,7 +114,7 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
                 >
                   <span
                     aria-hidden
-                    className='mt-1.5 h-px w-3 shrink-0 bg-text-muted'
+                    className='mt-2 h-1.5 w-1.5 shrink-0 bg-text-muted'
                   />
                   {feature}
                 </li>
@@ -171,7 +129,7 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
 
 export function AuditLandingContent({ onStart }: AuditLandingProps) {
   const posthog = usePostHog()
-  const [openService, setOpenService] = useState<number | null>(0)
+  const [openService, setOpenService] = useState<number | null>(null)
 
   const handleStart = (location: string) => {
     posthog?.capture('audit_landing_cta_click', { location })
@@ -180,11 +138,11 @@ export function AuditLandingContent({ onStart }: AuditLandingProps) {
 
   return (
     <div>
-      <div className='pb-edge'>
+      <div>
         <div className='flex flex-col gap-header pb-band-pad'>
           {/* Hero Block */}
           <Reveal index={0}>
-            <div className='dots-hero flex flex-col items-center gap-intro text-center'>
+            <div className='dots-hero flex flex-col items-center gap-intro text-center max-lg:[--dots-bottom:var(--spacing-grid-1)]'>
               <div className='flex flex-col items-center gap-eyebrow'>
                 <span className='bp-label font-mono'>Opportunity Audit</span>
                 <h1 className='max-w-3xl type-page-title text-balance'>
@@ -219,126 +177,67 @@ export function AuditLandingContent({ onStart }: AuditLandingProps) {
             </div>
           </Reveal>
         </div>
-        {/* Who We Are Block: a light band, full width out of the page's
-            column */}
+        {/* What you get first, then who is behind it and what we build: one
+            light band, full width out of the page's column */}
         <Band tone='light' className='ml-[calc(50%-50vw)] w-screen'>
           <div className='mx-auto flex w-full max-w-content flex-col gap-section px-grid-1 lg:px-grid-2'>
-            <Reveal index={2}>
-              <div className='flex flex-col gap-stack'>
-                <div className='flex flex-col gap-intro'>
-                  <div className='flex flex-col gap-eyebrow'>
-                    <span className='bp-label font-mono'>
-                      Who You Work With
-                    </span>
-                    <h2 className='type-section-title'>
-                      {WHO_YOU_WORK_WITH.title}
-                    </h2>
-                  </div>
-                </div>
+            <Reveal index={2} className='flex flex-col gap-stack'>
+              <h2 className='type-section-title'>What the audit covers</h2>
+              <ItemGrid items={AUDIT_COVERS} columns={4} />
+            </Reveal>
 
-                {/* Facets */}
-                <div className='relative'>
-                  <div className='grid gap-grid-1 md:grid-cols-3'>
-                    {FACETS.map(facet => (
-                      <Card
-                        key={facet.title}
-                        className='flex flex-col gap-grid-1'
-                      >
-                        <h3 className='type-card-title'>{facet.title}</h3>
-                        <p className='text-base text-text-muted'>
-                          {facet.body}
-                        </p>
-                      </Card>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Team strip */}
-                <div className='flex flex-wrap items-center gap-grid-1'>
-                  {team.map(member => (
-                    <div
-                      key={member.name}
-                      className='flex items-center gap-grid-half'
+            <Reveal index={2} className='flex flex-col gap-stack'>
+              <h2 className='type-section-title'>{WHO_YOU_WORK_WITH.title}</h2>
+              <ItemGrid items={FACETS} columns={3} />
+              {/* Team strip */}
+              <div className='flex flex-wrap items-center gap-grid-1'>
+                {team.map(member => (
+                  <div
+                    key={member.name}
+                    className='flex items-center gap-grid-half'
+                  >
+                    <MediaFrame
+                      shape='person'
+                      className='h-12 w-12 rounded-dot border border-border'
                     >
-                      <MediaFrame
-                        shape='person'
-                        className='h-12 w-12 rounded-dot border border-border'
-                      >
-                        <Image
-                          src={member.image}
-                          alt={member.name}
-                          fill
-                          // The avatar is a fixed 48px at every breakpoint, so this is
-                          // exact rather than a viewport estimate.
-                          sizes='48px'
-                          className='object-cover'
-                        />
-                      </MediaFrame>
-                      <div className='flex flex-col gap-2'>
-                        <p className='text-base font-semibold text-text'>
-                          {member.name}
-                        </p>
-                        <p className='text-sm text-text-muted'>
-                          {member.title}
-                        </p>
-                      </div>
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        // The avatar is a fixed 48px at every breakpoint, so this is
+                        // exact rather than a viewport estimate.
+                        sizes='48px'
+                        className='object-cover'
+                      />
+                    </MediaFrame>
+                    <div className='flex flex-col gap-2'>
+                      <p className='text-base font-semibold text-text'>
+                        {member.name}
+                      </p>
+                      <p className='text-sm text-text-muted'>{member.title}</p>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
             </Reveal>
 
-            {/* What The Audit Covers */}
-            <Reveal index={2}>
-              <div className='flex flex-col gap-stack'>
-                <div className='flex flex-col gap-eyebrow'>
-                  <span className='bp-label font-mono'>What You’ll Learn</span>
-                  <h2 className='type-section-title'>What the audit covers</h2>
-                </div>
-                {/* Four open columns under a shared rule: no boxed cards */}
-                <RuledRow
-                  as='ol'
-                  className='grid gap-x-grid-1 gap-y-grid-2 pt-grid-1 sm:grid-cols-2 lg:grid-cols-4'
-                >
-                  {AUDIT_COVERS.map(({ title, description }, index) => (
-                    <li key={title} className='flex flex-col gap-grid-half'>
-                      <span className='font-mono text-xs text-text-muted tabular-nums'>
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <h3 className='pb-grid-half type-card-title'>{title}</h3>
-                      <p className='text-base text-text-muted'>{description}</p>
-                    </li>
-                  ))}
-                </RuledRow>
-              </div>
-            </Reveal>
-          </div>
-        </Band>
-
-        {/* Services Overview */}
-        <Reveal index={3} className='pt-band-pad'>
-          <div className='flex flex-col gap-stack'>
-            <div className='flex flex-col gap-eyebrow'>
-              <span className='bp-label font-mono'>Capabilities</span>
+            <Reveal index={3} className='flex flex-col gap-stack'>
               <h2 className='type-section-title'>What we can build for you</h2>
-            </div>
-            <Panel className='p-0'>
-              <ul className='flex flex-col'>
+              <RuledList>
                 {services.map((service, index) => (
                   <ServiceRow
                     key={service.slug}
                     service={service}
-                    index={index}
                     isOpen={openService === index}
                     onToggle={() =>
                       setOpenService(prev => (prev === index ? null : index))
                     }
                   />
                 ))}
-              </ul>
-            </Panel>
+              </RuledList>
+            </Reveal>
           </div>
-        </Reveal>
+        </Band>
       </div>
 
       {/* The closing band, full width out of the page's column and down over

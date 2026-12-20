@@ -93,7 +93,7 @@ export const referralContent = {
   },
 
   howWeWork: {
-    label: 'How we work',
+    label: 'How it works for your client',
     points: [
       {
         title: 'Five-hour minimum to start.',

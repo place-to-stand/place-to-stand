@@ -1,24 +1,5 @@
 import { RuledRow } from '@/src/components/boxes'
 import type { ReactNode } from 'react'
-import { PageHeader } from '@/src/components/patterns/section'
-
-type LegalHeaderProps = {
-  title: string
-  updated: string
-  summary: string
-}
-
-/** Title block shared by the privacy and terms pages. */
-export function LegalHeader({ title, updated, summary }: LegalHeaderProps) {
-  return (
-    <PageHeader
-      label='Legal'
-      title={title}
-      intro={summary}
-      meta={`Last updated: ${updated}`}
-    />
-  )
-}
 
 type LegalSectionProps = {
   index: number
@@ -26,34 +7,34 @@ type LegalSectionProps = {
   children: ReactNode
 }
 
-/** One numbered clause, using the same row-number gutter as the audit list.
- *  The rule runs full width; the words keep a readable measure. */
+/** One numbered clause on a full-width rule: the title in the left third,
+ *  the words beside it at a readable measure. Stacks below lg. */
 export function LegalSection({ index, title, children }: LegalSectionProps) {
   return (
     <RuledRow
       as='section'
-      className='grid gap-grid-half pt-grid-1 md:grid-cols-[3rem_1fr] md:gap-0'
+      className='grid gap-grid-1 pt-grid-1 lg:grid-cols-12 lg:gap-x-grid-1'
     >
-      <span className='font-mono text-sm text-text-muted tabular-nums'>
-        {String(index).padStart(2, '0')}
-      </span>
-      <div className='flex flex-col gap-grid-half'>
-        <h2 className='type-card-title'>{title}</h2>
-        <div className='flex max-w-3xl flex-col gap-grid-half text-base text-text-muted'>
-          {children}
-        </div>
+      <h2 className='type-card-title text-balance lg:col-span-4'>
+        {index}. {title}
+      </h2>
+      <div className='flex max-w-3xl flex-col gap-grid-1 text-base text-text lg:col-span-8'>
+        {children}
       </div>
     </RuledRow>
   )
 }
 
-/** Bulleted list styled with the accent tick used elsewhere on the site. */
+/** Bulleted list, with the site's small square bullet. */
 export function LegalList({ items }: { items: ReactNode[] }) {
   return (
-    <ul className='flex flex-col gap-2'>
+    <ul className='flex flex-col gap-grid-half'>
       {items.map((item, index) => (
         <li key={index} className='flex items-start gap-2'>
-          <span aria-hidden className='mt-2 h-px w-3 shrink-0 bg-text-muted' />
+          <span
+            aria-hidden
+            className='mt-2 h-1.5 w-1.5 shrink-0 bg-text-muted'
+          />
           <span>{item}</span>
         </li>
       ))}

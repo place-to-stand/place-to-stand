@@ -4,7 +4,6 @@ import { pageMetadata } from '@/src/lib/page-metadata'
 import { Band, Section } from '@/src/components/patterns/section'
 import { CtaBand } from '@/src/components/sections/cta-band'
 import { RuledList, RuledRow } from '@/src/components/boxes'
-import { SubscribeForm } from '@/src/components/sections/subscribe-form'
 import {
   formatPostDate,
   getAllPosts,
@@ -45,17 +44,15 @@ export default function BlogPage() {
         </div>
       </Section>
       <Band tone='light'>
-        <Section className='flex flex-col gap-stack'>
+        <Section>
           {/* One ruled row per post: title on the left, date and reading time
-            on the right, where "Read" appears on hover */}
+            on the right. The footer right below takes new-post signups */}
           <RuledList className='flex flex-col'>
             {posts.map(post => (
-              // The hero's rule closes the top of the list, so the first row
-              // drops its own border rather than doubling it.
-              <RuledRow key={post.slug} className='first:border-t-0'>
+              <RuledRow key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className='group grid gap-grid-half py-grid-1 no-underline lg:grid-cols-12 lg:gap-x-grid-1 lg:py-grid-2'
+                  className='group grid gap-grid-half py-grid-1 no-underline lg:grid-cols-12 lg:gap-x-grid-1'
                 >
                   <div className='flex flex-col gap-grid-half lg:col-span-8'>
                     <h2 className='pb-grid-half type-item-title text-balance transition-colors group-hover:text-text-muted'>
@@ -71,18 +68,11 @@ export default function BlogPage() {
                       ·
                     </span>
                     <span>{readingMinutes(post)} min read</span>
-                    <span
-                      aria-hidden
-                      className='mt-grid-half hidden text-sm text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 lg:block'
-                    >
-                      Read →
-                    </span>
                   </div>
                 </Link>
               </RuledRow>
             ))}
           </RuledList>
-          <SubscribeForm />
         </Section>
       </Band>
       <CtaBand location='blog-cta-block' />

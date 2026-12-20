@@ -1,7 +1,13 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/src/lib/page-metadata'
-import { Band, Section } from '@/src/components/patterns/section'
-import { Card, RuledRow } from '@/src/components/boxes'
+import {
+  Band,
+  Section,
+  SectionHeading,
+} from '@/src/components/patterns/section'
+import { ItemGrid, NamedRows } from '@/src/components/patterns/item-grid'
+import { Hero } from '@/src/components/sections/hero'
+import { RuledRow } from '@/src/components/boxes'
 import { ClosingBand } from '@/src/components/sections/cta-band'
 import { Button } from '@/src/components/primitives/button'
 import { TrackedLink } from '@/src/components/primitives/tracked-link'
@@ -13,170 +19,66 @@ export const metadata: Metadata = pageMetadata({
   path: '/referral',
 })
 
+const toItem = ({ title, body }: { title: string; body: string }) => ({
+  name: title,
+  body,
+})
+
 export default function ReferralPage() {
   return (
     <main id='main' className='flex-1 pt-page-start'>
-      {/* Hero */}
-      <Section priority className='pb-grid-2'>
-        <div className='dots-hero flex flex-col gap-grid-1'>
-          <div className='flex flex-col gap-intro'>
-            <div className='flex flex-col gap-eyebrow'>
-              <span className='bp-label font-mono'>{c.hero.label}</span>
-              <h1 className='max-w-4xl type-page-title text-balance'>
-                {c.hero.headline}
-                <a
-                  href='#referral-terms'
-                  aria-label='See referral program terms'
-                  className='link-inline ml-1 align-super font-mono text-[0.45em] font-normal'
-                >
-                  *
-                </a>
-              </h1>
-            </div>
-            <p className='max-w-2xl type-intro'>{c.hero.body}</p>
-          </div>
-          <div className='flex flex-col gap-grid-half sm:flex-row sm:items-center sm:gap-grid-1'>
-            <Button asChild size='lg' className='w-full sm:w-auto'>
-              <TrackedLink href={c.join.href} location='referral-hero'>
-                {c.hero.joinLabel}
-              </TrackedLink>
-            </Button>
-            {/*
+      <Hero
+        variant='page'
+        sectionClassName='flex flex-col gap-stack pb-grid-2'
+        label={c.hero.label}
+        title={
+          <>
+            {c.hero.headline}
+            <a
+              href='#referral-terms'
+              aria-label='See referral program terms'
+              className='link-inline ml-1 align-super font-mono text-[0.45em] font-normal'
+            >
+              *
+            </a>
+          </>
+        }
+        intro={c.hero.body}
+      >
+        <div className='flex flex-col gap-grid-half sm:flex-row sm:items-center sm:gap-grid-1'>
+          <Button asChild size='lg' className='w-full sm:w-auto'>
+            <TrackedLink href={c.join.href} location='referral-hero'>
+              {c.hero.joinLabel}
+            </TrackedLink>
+          </Button>
+          {/*
             A plain anchor rather than next/link: the target is a route handler
             that streams a file, so client-side navigation (and prefetching)
             would generate the PDF once for the router and again for the
             browser's fallback hard navigation.
           */}
-            <Button
-              asChild
-              size='lg'
-              variant='outline'
-              className='w-full sm:w-auto'
-            >
-              <a href='/referral/pdf' download>
-                {c.hero.downloadLabel}
-              </a>
-            </Button>
-          </div>
+          <Button
+            asChild
+            size='lg'
+            variant='outline'
+            className='w-full sm:w-auto'
+          >
+            <a href='/referral/pdf' download>
+              {c.hero.downloadLabel}
+            </a>
+          </Button>
         </div>
-      </Section>
+      </Hero>
 
       <Band tone='light'>
-        {/* Who we are */}
-        <Section className='flex flex-col gap-stack'>
-          <div className='flex flex-col gap-eyebrow'>
-            <span className='bp-label font-mono'>{c.whoWeAre.label}</span>
-            <h2 className='max-w-3xl type-section-title text-balance'>
-              {c.whoWeAre.headline}
-            </h2>
-            <p className='max-w-2xl text-base text-text-muted'>
-              {c.whoWeAre.body}
-            </p>
-          </div>
-          <div className='relative'>
-            <ul className='flex flex-col gap-grid-half'>
-              {c.whoWeAre.services.map(service => (
-                <Card
-                  as='li'
-                  key={service.name}
-                  className='grid gap-grid-half md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-baseline md:gap-grid-1'
-                >
-                  <h3 className='type-card-title'>{service.name}</h3>
-                  <ul className='flex flex-wrap gap-x-grid-1 gap-y-2'>
-                    {service.items.map(item => (
-                      <li
-                        key={item}
-                        className='flex items-center gap-2 text-base text-text-muted'
-                      >
-                        <span
-                          className='h-1.5 w-1.5 shrink-0 bg-text-muted'
-                          aria-hidden
-                        />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              ))}
-            </ul>
-          </div>
-        </Section>
-      </Band>
-      <Band tone='dark'>
-        {/* Who to refer */}
-        <Section className='flex flex-col gap-stack'>
-          <h2 className='type-section-title'>{c.whoToSend.label}</h2>
-          <div className='grid gap-grid-1 md:grid-cols-3'>
-            {c.whoToSend.cards.map(card => (
-              <Card key={card.title} className='flex flex-col gap-grid-1'>
-                <h3 className='type-card-title'>{card.title}</h3>
-                <p className='text-base text-text-muted'>{card.body}</p>
-              </Card>
-            ))}
-          </div>
-          <div className='grid gap-grid-1 pt-grid-1 md:grid-cols-12 md:gap-grid-2'>
-            <div className='flex flex-col gap-eyebrow md:col-span-4'>
-              <span className='bp-label font-mono'>
-                {c.whoToSend.quotesLabel}
-              </span>
-              <h3 className='type-card-title text-balance'>
-                {c.whoToSend.leadIn}
-              </h3>
-            </div>
-            <ol className='flex flex-col md:col-span-8'>
-              {c.whoToSend.quotes.map((quote, index) => (
-                <RuledRow
-                  key={quote}
-                  className='grid grid-cols-[48px_minmax(0,1fr)] items-baseline gap-grid-half py-grid-half'
-                >
-                  <span className='font-mono text-sm text-text-muted'>
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <p className='type-lead'>&ldquo;{quote}&rdquo;</p>
-                </RuledRow>
-              ))}
-            </ol>
-          </div>
-        </Section>
-      </Band>
-      <Band tone='light'>
-        {/* How it works */}
+        {/* How it works, with the terms behind the hero's asterisk */}
         <Section className='flex flex-col gap-stack'>
           <h2 className='type-section-title'>{c.howItWorks.label}</h2>
-          <ol className='grid gap-grid-1 lg:grid-cols-3'>
-            {c.howItWorks.steps.map(step => (
-              <Card
-                as='li'
-                key={step.number}
-                // The email address needs the width until xl.
-                className='flex flex-col gap-grid-1 lg:max-xl:p-grid-1'
-              >
-                <span className='font-mono text-sm text-text-muted'>
-                  {step.number}
-                </span>
-                <h3 className='type-card-title'>{step.title}</h3>
-                <p className='text-base text-text-muted'>{step.body}</p>
-              </Card>
-            ))}
-          </ol>
-        </Section>
-
-        {/* How we work */}
-        <Section className='flex flex-col gap-stack'>
-          <h2 className='type-section-title'>{c.howWeWork.label}</h2>
-          <ul className='grid gap-grid-1 md:grid-cols-3'>
-            {c.howWeWork.points.map(point => (
-              <Card
-                as='li'
-                key={point.title}
-                className='flex flex-col gap-grid-1'
-              >
-                <h3 className='type-card-title'>{point.title}</h3>
-                <p className='text-base text-text-muted'>{point.body}</p>
-              </Card>
-            ))}
-          </ul>
-          {/* The terms behind the hero's asterisk. */}
+          <ItemGrid
+            numbered
+            columns={3}
+            items={c.howItWorks.steps.map(toItem)}
+          />
           <p
             id='referral-terms'
             className='scroll-mt-grid-4 text-base text-text-muted'
@@ -193,6 +95,45 @@ export default function ReferralPage() {
               {c.join.noteCta}
             </TrackedLink>
           </p>
+        </Section>
+      </Band>
+      <Band tone='dark'>
+        {/* Who to refer, and what they say */}
+        <Section className='flex flex-col gap-stack'>
+          <h2 className='type-section-title'>{c.whoToSend.label}</h2>
+          <ItemGrid columns={3} items={c.whoToSend.cards.map(toItem)} />
+          <div className='flex flex-col gap-grid-1 pt-grid-1'>
+            <h3 className='type-card-title'>{c.whoToSend.leadIn}</h3>
+            <ul className='grid lg:grid-cols-2 lg:gap-x-grid-2'>
+              {c.whoToSend.quotes.map(quote => (
+                <RuledRow key={quote} className='py-grid-half text-base'>
+                  &ldquo;{quote}&rdquo;
+                </RuledRow>
+              ))}
+            </ul>
+          </div>
+        </Section>
+      </Band>
+      <Band tone='light'>
+        {/* Who we are: what we build, the items on one line each */}
+        <Section className='flex flex-col gap-stack'>
+          <SectionHeading
+            beside
+            label={c.whoWeAre.label}
+            title={c.whoWeAre.headline}
+            intro={c.whoWeAre.body}
+          />
+          <NamedRows
+            items={c.whoWeAre.services.map(service => ({
+              name: service.name,
+              // The dot stays with the item before it, never opening a line.
+              body: service.items.join('\u00a0· '),
+            }))}
+          />
+        </Section>
+        <Section className='flex flex-col gap-stack'>
+          <h2 className='type-section-title'>{c.howWeWork.label}</h2>
+          <ItemGrid columns={3} items={c.howWeWork.points.map(toItem)} />
         </Section>
       </Band>
       <ClosingBand title={c.audit.heading} description={c.audit.body}>

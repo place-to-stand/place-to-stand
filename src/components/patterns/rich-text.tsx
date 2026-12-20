@@ -124,7 +124,7 @@ export function BlogBody({ blocks }: { blocks: BlogBlock[] }) {
         }
 
         return (
-          <p key={index} className={text}>
+          <p key={index} className={cn(text, !inSources && 'pb-grid-half')}>
             <RichText text={block.text} />
           </p>
         )

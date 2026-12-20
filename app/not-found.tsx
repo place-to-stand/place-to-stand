@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main id='main' className='flex-1 pt-page-start pb-edge'>
+    <main id='main' className='flex-1 pt-page-start'>
       <Hero
         variant='page'
-        sectionClassName='flex flex-col gap-header'
+        sectionClassName='flex flex-col gap-stack pb-edge'
         label='404'
         title='Nothing stands here'
         intro='The page you were looking for has moved or never existed.'

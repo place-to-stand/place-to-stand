@@ -33,7 +33,7 @@ Standing rules:
 
 - On light sections lime appears only as the marker behind black label text and as the lime button. (guard: review)
 - Never a colored bar down the left of a block. (guard: lint `design/no-left-accent`)
-- No more than two dark sections in a row. (guard: scripts/design/dark-runs.mjs)
+- No more than two dark sections in a row, and only one before the footer, which is dark too. (guard: scripts/design/dark-runs.mjs)
 - Everything that frames the page sits on the 24px grid. (guard: lint `design/no-raw-spacing`)
 - Nothing runs out of its box or makes the page scroll sideways. (guard: scripts/design/overflow.mjs)
 - Anything you tap is 24px or more each way. (guard: scripts/design/hit-areas.mjs)
@@ -356,15 +356,16 @@ links in two columns.
 
 ## 6. Templates
 
-| Template                     | Page       | Layout                                                                                   |
-| ---------------------------- | ---------- | ---------------------------------------------------------------------------------------- |
-| `HomeTemplate`               | Home       | Hero with the client logos at its foot, then light and dark bands by turns, closing band |
-| `OfferPageTemplate`          | Platform   | Hero, Run, Sell, Senior help, data and ownership, after launch, closing band             |
-| `CaseStudyTemplate`          | Heatonist  | Hero with the numbers, the story with its result and quote, the work, closing band       |
-| `ArticleShell`/`ArticleBody` | Blog posts | A shell shared by every post, and the post that streams into it                          |
-| `ContactTemplate`            | Contact    | Hero with three ways in, the calendar, what the call is, the audit, the message form     |
+| Template                     | Page           | Layout                                                                                   |
+| ---------------------------- | -------------- | ---------------------------------------------------------------------------------------- |
+| `HomeTemplate`               | Home           | Hero with the client logos at its foot, then light and dark bands by turns, closing band |
+| `OfferPageTemplate`          | Platform       | Hero, Run, Sell, Senior help, data and ownership, after launch, closing band             |
+| `CaseStudyTemplate`          | Heatonist      | Hero with the numbers, the story with its result and quote, the work, closing band       |
+| `ArticleShell`/`ArticleBody` | Blog posts     | A shell shared by every post, and the post that streams into it                          |
+| `LegalPage`                  | Privacy, Terms | Dark title, then the numbered clauses on a light band, title beside text                 |
+| `ContactTemplate`            | Contact        | Hero with three ways in, the calendar, what the call is, the audit, the message form     |
 
-Not templated yet: Process, About, Clients, Portal (`/platform/portal`), Referral, the blog list, Privacy, Terms, the audit and 404. They compose sections directly.
+Not templated yet: Process, About, Clients, Portal (`/platform/portal`), Referral, the blog list, the audit and 404. They compose sections directly.
 
 ## Guidelines
 

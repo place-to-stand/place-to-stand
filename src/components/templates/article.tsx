@@ -29,7 +29,7 @@ export function ArticleShell({
   )
 }
 
-/** The post: title block, byline, body, newer and older posts, subscribe. */
+/** The post: title block, byline, body, subscribe, newer and older posts. */
 export function ArticleBody({
   post,
   newer,
@@ -101,7 +101,10 @@ export function ArticleBody({
           </div>
         </Section>
 
-        {/* Newer and older posts */}
+        {/* The signup while the post is fresh, then the newer and older posts */}
+        <Section>
+          <SubscribeForm />
+        </Section>
         {(newer || older) && (
           <Section>
             {/* Older on the left, newer on the right, each set to its outer
@@ -155,9 +158,6 @@ export function ArticleBody({
             </RuledList>
           </Section>
         )}
-        <Section>
-          <SubscribeForm />
-        </Section>
       </Band>
     </>
   )

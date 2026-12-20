@@ -38,16 +38,22 @@ export function ContactTemplate() {
       <Band tone='light'>
         <BookingCalendarSection />
 
-        <Section id='audit' className='flex scroll-mt-24 flex-col gap-stack'>
+        {/* The heading, then the text and its button together beside it */}
+        <Section
+          id='audit'
+          className='grid scroll-mt-24 gap-intro lg:grid-cols-2 lg:items-start'
+        >
           <Reveal index={0}>
             <SectionHeading
-              beside
               label='Free Audit · 2 Min'
               title='Not ready to talk?'
-              intro='Answer a few questions and see where software would help most. You get a preview on screen and the full results by email.'
             />
           </Reveal>
-          <Reveal index={1} className='flex flex-col items-start'>
+          <Reveal index={1} className='flex flex-col items-start gap-grid-1'>
+            <p className='max-w-2xl type-intro text-pretty'>
+              Answer a few questions and see where software would help most. You
+              get a preview on screen and the full results by email.
+            </p>
             <Button
               asChild
               size='lg'
