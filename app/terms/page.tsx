@@ -7,7 +7,7 @@ import {
   LegalSection,
 } from '@/src/components/patterns/legal-prose'
 
-const UPDATED = 'July 29, 2026'
+const UPDATED = 'December 20, 2026'
 const CONTACT_EMAIL = 'hello@placetostandagency.com'
 // Texas, confirmed by the business. Place To Stand also operates out of
 // Brooklyn, NY, so this is a deliberate choice rather than an inferred default.
@@ -49,7 +49,8 @@ export default function TermsPage() {
                 website describes those services and lets you get in touch or
                 request an Opportunity Audit. Nothing on this site is an offer
                 of services. Work begins once you accept our terms of engagement
-                in writing and buy your first block of prepaid hours.
+                in writing and either buy your first block of prepaid hours or
+                start a Managed services plan.
               </p>
             </LegalSection>
 

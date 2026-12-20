@@ -7,7 +7,7 @@ import {
   LegalSection,
 } from '@/src/components/patterns/legal-prose'
 
-const UPDATED = 'August 25, 2026'
+const UPDATED = 'December 20, 2026'
 const CONTACT_EMAIL = 'hello@placetostandagency.com'
 
 export const metadata: Metadata = pageMetadata({
