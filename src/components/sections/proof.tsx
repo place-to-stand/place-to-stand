@@ -4,6 +4,7 @@ import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { HOME_PROOF } from '@/src/lib/home'
+import { HeatonistStats } from '@/src/components/sections/results'
 import { ClientFontsScope } from '@/src/components/patterns/client-widgets/client-fonts-scope'
 import { HotOnesCard } from '@/src/components/patterns/client-widgets/hot-ones-card'
 import {
@@ -189,187 +190,195 @@ export function ProofSection() {
           intro={HOME_PROOF.body}
         />
       </Reveal>
-      <Reveal index={1}>
-        <ClientFontsScope>
-          <figure className='flex flex-col'>
-            {/* Laptops: the composition on its grid (see PANEL_W). The panel's
+      {/* The numbers come before the work (Dec 20). From lg they keep to the
+          left two thirds: the big Hot Ones card rises into the right. */}
+      <Reveal index={1} className='lg:w-2/3'>
+        <HeatonistStats stats={HOME_PROOF.stats} />
+      </Reveal>
+      {/* The work and its link are one block, a single cell apart. */}
+      <div className='flex flex-col gap-grid-1'>
+        <Reveal index={1}>
+          <ClientFontsScope>
+            <figure className='flex flex-col'>
+              {/* Laptops: the composition on its grid (see PANEL_W). The panel's
             height is its own 56:19 shape: 456px at the 1344px content
             width. */}
-            <div
-              className='[container-type:inline-size] relative hidden aspect-[56/19] lg:block'
-              style={{
-                backgroundColor: HO_BLACK,
-                // Let the hero rise out of the top; clip the sides.
-                clipPath: 'inset(-600px 0 0 0)',
-              }}
-            >
-              {/* The callouts below are drawn (aria-hidden); this is what
-                  screen readers get on laptops, the same list phones show. */}
-              <ul className='sr-only'>
-                {CALLOUTS.map(c => (
-                  <li key={c.title}>
-                    {c.title}: {c.detail.join(' ')}
-                  </li>
-                ))}
-              </ul>
-              {/* Heatonist: the 10 Pack card in columns 1-2, top margin to bottom
-              margin; the filter in columns 2-3 over the right half of its
-              photo, one row down, clear of its text. */}
-              <BundleCard
-                className='absolute'
-                style={{
-                  left: g(colX(1)),
-                  width: g(colR(2) - colX(1)),
-                  top: g(MARGIN),
-                }}
-              />
-              <HeatFilter
-                className='absolute z-10'
-                style={{
-                  left: g(colX(3) - 2),
-                  width: g(FILTER_W),
-                  top: g(MARGIN + 4),
-                }}
-              />
-              {/* Hot Ones: the small card (Los Calientes Rojo, flips once on
-              view) in columns 8-9, its bottom on the bottom
-              margin; the big card (House Sauce) in columns 10-12, rising 5
-              rows out of the top (2 below 1280px). */}
-              <HotOnesCard
-                {...LOS_CALIENTES_ROJO}
-                autoFlip
-                className='absolute z-10 origin-bottom -rotate-[9deg] brightness-[0.94]'
-                style={{
-                  left: g(colX(8)),
-                  width: g(2 * COL + 1),
-                  bottom: g(MARGIN),
-                }}
-              />
-              <HotOnesCard
-                {...HOUSE_SAUCE}
-                // Rises 5 rows out of the panel from 1280px up; 2 rows below
-                // that, where the intro runs wide and the card would cover
-                // its last line. Below 1280 it also sits 1 unit right, so
-                // it clears the small card's HEAT LEVEL slab.
-                className='absolute z-20 rotate-[6deg] [--rise:2] [--shift:1] xl:[--rise:5] xl:[--shift:0]'
-                style={{
-                  left: `calc(${g(colX(9) + COL / 2)} + var(--shift) * 100cqw / ${PANEL_W})`,
-                  width: g(colR(11) - colX(9)),
-                  top: `calc(var(--rise) * -100cqw / ${PANEL_W})`,
-                }}
-              />
-              {/* All three labels left-aligned on the column-5 line, evenly
-              spaced and centered on the panel's middle (LABEL_STEP); each
-              leader runs level to a dot on its piece's edge: the 10 Pack
-              card, the filter, and the small card's left edge. */}
-              <Callout
-                dot={colR(2)}
-                side='left'
-                y={PANEL_H / 2 - LABEL_STEP}
-                {...CALLOUTS[2]}
-              />
-              <Callout
-                dot={GAP_LEFT}
-                side='left'
-                y={PANEL_H / 2}
-                {...CALLOUTS[1]}
-              />
-              <Callout
-                dot={colX(8) - 0.42}
-                side='right'
-                y={PANEL_H / 2 + LABEL_STEP}
-                {...CALLOUTS[0]}
-              />
-              <GridOverlay />
-            </div>
-
-            {/* Tablets: the same four pieces on a squarer panel, 30 x 17.5
-            units (a unit is 24px at 720px wide), the callouts in one row
-            under it, each below its piece. */}
-            <div className='hidden flex-col md:max-lg:flex'>
               <div
-                className='[container-type:inline-size] relative aspect-[60/35]'
+                className='[container-type:inline-size] relative hidden aspect-[56/19] lg:block'
                 style={{
                   backgroundColor: HO_BLACK,
+                  // Let the hero rise out of the top; clip the sides.
                   clipPath: 'inset(-600px 0 0 0)',
                 }}
               >
-                <BundleCard className='absolute' style={t(1.5, 1.5, 7.5)} />
-                <HeatFilter className='absolute z-10' style={t(7.5, 5, 7)} />
+                {/* The callouts below are drawn (aria-hidden); this is what
+                  screen readers get on laptops, the same list phones show. */}
+                <ul className='sr-only'>
+                  {CALLOUTS.map(c => (
+                    <li key={c.title}>
+                      {c.title}: {c.detail.join(' ')}
+                    </li>
+                  ))}
+                </ul>
+                {/* Heatonist: the 10 Pack card in columns 1-2, top margin to bottom
+              margin; the filter in columns 2-3 over the right half of its
+              photo, one row down, clear of its text. */}
+                <BundleCard
+                  className='absolute'
+                  style={{
+                    left: g(colX(1)),
+                    width: g(colR(2) - colX(1)),
+                    top: g(MARGIN),
+                  }}
+                />
+                <HeatFilter
+                  className='absolute z-10'
+                  style={{
+                    left: g(colX(3) - 2),
+                    width: g(FILTER_W),
+                    top: g(MARGIN + 4),
+                  }}
+                />
+                {/* Hot Ones: the small card (Los Calientes Rojo, flips once on
+              view) in columns 8-9, its bottom on the bottom
+              margin; the big card (House Sauce) in columns 10-12, rising 5
+              rows out of the top (2 below 1280px). */}
                 <HotOnesCard
                   {...LOS_CALIENTES_ROJO}
                   autoFlip
-                  className='absolute z-10 -rotate-[9deg] brightness-[0.94]'
-                  style={t(15.75, 6, 6.25)}
+                  className='absolute z-10 origin-bottom -rotate-[9deg] brightness-[0.94]'
+                  style={{
+                    left: g(colX(8)),
+                    width: g(2 * COL + 1),
+                    bottom: g(MARGIN),
+                  }}
                 />
                 <HotOnesCard
                   {...HOUSE_SAUCE}
-                  className='absolute z-20 rotate-[6deg]'
-                  style={t(20.75, -1, 7.75)}
+                  // Rises 5 rows out of the panel from 1280px up; 2 rows below
+                  // that, where the intro runs wide and the card would cover
+                  // its last line. Below 1280 it also sits 1 unit right, so
+                  // it clears the small card's HEAT LEVEL slab.
+                  className='absolute z-20 rotate-[6deg] [--rise:2] [--shift:1] xl:[--rise:5] xl:[--shift:0]'
+                  style={{
+                    left: `calc(${g(colX(9) + COL / 2)} + var(--shift) * 100cqw / ${PANEL_W})`,
+                    width: g(colR(11) - colX(9)),
+                    top: `calc(var(--rise) * -100cqw / ${PANEL_W})`,
+                  }}
                 />
+                {/* All three labels left-aligned on the column-5 line, evenly
+              spaced and centered on the panel's middle (LABEL_STEP); each
+              leader runs level to a dot on its piece's edge: the 10 Pack
+              card, the filter, and the small card's left edge. */}
+                <Callout
+                  dot={colR(2)}
+                  side='left'
+                  y={PANEL_H / 2 - LABEL_STEP}
+                  {...CALLOUTS[2]}
+                />
+                <Callout
+                  dot={GAP_LEFT}
+                  side='left'
+                  y={PANEL_H / 2}
+                  {...CALLOUTS[1]}
+                />
+                <Callout
+                  dot={colX(8) - 0.42}
+                  side='right'
+                  y={PANEL_H / 2 + LABEL_STEP}
+                  {...CALLOUTS[0]}
+                />
+                <GridOverlay />
               </div>
-              <ul className='grid grid-cols-3 border-x border-b border-border bg-bg-card'>
-                {[CALLOUTS[2], CALLOUTS[1], CALLOUTS[0]].map(c => (
-                  <li
-                    key={c.title}
-                    className='flex flex-col gap-2 border-l border-border p-grid-1 font-mono text-xs tracking-[0.1em] uppercase first:border-l-0'
-                  >
-                    <span className='font-semibold text-text'>{c.title}</span>
-                    <span className='text-text-muted'>
-                      {c.detail.join(' ')}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
 
-            {/* Phones: the hero card on black, the callouts as a list, then
-            the Heatonist pieces. */}
-            <div className='flex flex-col md:hidden'>
-              <div
-                className='relative overflow-hidden'
-                style={{ backgroundColor: HO_BLACK }}
-              >
-                <div className='relative flex flex-col items-center gap-grid-1 px-grid-1 py-grid-2'>
+              {/* Tablets: the same four pieces on a squarer panel, 30 x 17.5
+            units (a unit is 24px at 720px wide), the callouts in one row
+            under it, each below its piece. */}
+              <div className='hidden flex-col md:max-lg:flex'>
+                <div
+                  className='[container-type:inline-size] relative aspect-[60/35]'
+                  style={{
+                    backgroundColor: HO_BLACK,
+                    clipPath: 'inset(-600px 0 0 0)',
+                  }}
+                >
+                  <BundleCard className='absolute' style={t(1.5, 1.5, 7.5)} />
+                  <HeatFilter className='absolute z-10' style={t(7.5, 5, 7)} />
                   <HotOnesCard
                     {...LOS_CALIENTES_ROJO}
                     autoFlip
-                    className='w-[58%] max-w-[18rem] rotate-[3deg]'
+                    className='absolute z-10 -rotate-[9deg] brightness-[0.94]'
+                    style={t(15.75, 6, 6.25)}
+                  />
+                  <HotOnesCard
+                    {...HOUSE_SAUCE}
+                    className='absolute z-20 rotate-[6deg]'
+                    style={t(20.75, -1, 7.75)}
                   />
                 </div>
+                <ul className='grid grid-cols-3 border-x border-b border-border bg-bg-card'>
+                  {[CALLOUTS[2], CALLOUTS[1], CALLOUTS[0]].map(c => (
+                    <li
+                      key={c.title}
+                      className='flex flex-col gap-2 border-l border-border p-grid-1 font-mono text-xs tracking-[0.1em] uppercase first:border-l-0'
+                    >
+                      <span className='font-semibold text-text'>{c.title}</span>
+                      <span className='text-text-muted'>
+                        {c.detail.join(' ')}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className='flex flex-col border-x border-b border-border bg-bg-card'>
-                {CALLOUTS.map(c => (
-                  <li
-                    key={c.title}
-                    className='flex items-baseline gap-grid-half border-t border-border px-grid-1 py-grid-half font-mono text-xs tracking-[0.1em] uppercase first:border-t-0'
-                  >
-                    <span className='font-semibold whitespace-nowrap text-text'>
-                      {c.title}
-                    </span>
-                    <span className='text-text-muted'>
-                      {c.detail.join(' ')}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className='flex flex-col gap-grid-1 border-x border-b border-border bg-bg-card p-grid-1'>
-                <div className='flex items-start justify-center gap-grid-1'>
-                  <BundleCard className='w-[44%] max-w-[15rem]' />
-                  <HeatFilter className='mt-grid-2 w-[44%] max-w-[15rem]' />
+
+              {/* Phones: the hero card on black, the callouts as a list, then
+            the Heatonist pieces. */}
+              <div className='flex flex-col md:hidden'>
+                <div
+                  className='relative overflow-hidden'
+                  style={{ backgroundColor: HO_BLACK }}
+                >
+                  <div className='relative flex flex-col items-center gap-grid-1 px-grid-1 py-grid-2'>
+                    <HotOnesCard
+                      {...LOS_CALIENTES_ROJO}
+                      autoFlip
+                      className='w-[58%] max-w-[18rem] rotate-[3deg]'
+                    />
+                  </div>
+                </div>
+                <ul className='flex flex-col border-x border-b border-border bg-bg-card'>
+                  {CALLOUTS.map(c => (
+                    <li
+                      key={c.title}
+                      className='flex items-baseline gap-grid-half border-t border-border px-grid-1 py-grid-half font-mono text-xs tracking-[0.1em] uppercase first:border-t-0'
+                    >
+                      <span className='font-semibold whitespace-nowrap text-text'>
+                        {c.title}
+                      </span>
+                      <span className='text-text-muted'>
+                        {c.detail.join(' ')}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div className='flex flex-col gap-grid-1 border-x border-b border-border bg-bg-card p-grid-1'>
+                  <div className='flex items-start justify-center gap-grid-1'>
+                    <BundleCard className='w-[44%] max-w-[15rem]' />
+                    <HeatFilter className='mt-grid-2 w-[44%] max-w-[15rem]' />
+                  </div>
                 </div>
               </div>
-            </div>
-          </figure>
-        </ClientFontsScope>
-      </Reveal>
-      <Reveal index={2} className='flex flex-wrap gap-x-grid-2 gap-y-grid-1'>
-        {HOME_PROOF.links.map(link => (
-          <ArrowLink key={link.href} href={link.href as Route}>
-            {link.label}
-          </ArrowLink>
-        ))}
-      </Reveal>
+            </figure>
+          </ClientFontsScope>
+        </Reveal>
+        <Reveal index={2} className='flex flex-wrap gap-x-grid-2 gap-y-grid-1'>
+          {HOME_PROOF.links.map(link => (
+            <ArrowLink key={link.href} href={link.href as Route}>
+              {link.label}
+            </ArrowLink>
+          ))}
+        </Reveal>
+      </div>
     </Section>
   )
 }

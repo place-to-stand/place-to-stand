@@ -6,15 +6,17 @@ import { FieldError } from '@/src/components/primitives/field-error'
 import { Button } from '@/src/components/primitives/button'
 import { Input } from '@/src/components/primitives/input'
 
-/** The compact mailing-list signup in the footer, on every page. */
+/** The mailing-list signup in the footer, on every page: one field with a
+ *  quiet button joined to it. Never lime: the page's closing band, right
+ *  above, holds the main action. */
 export function FooterSubscribe() {
   const { state, onSubmit, isPending } = useSubscribe('footer')
 
   return (
-    <div className='flex w-full flex-col gap-grid-1'>
-      <span className='bp-label font-mono'>Newsletter</span>
+    <div className='flex w-full max-w-md flex-col gap-grid-1'>
+      <span className='type-fine'>Newsletter</span>
       {state.status === 'success' ? (
-        <p className='text-sm text-text' role='status'>
+        <p className='text-base text-text' role='status'>
           You’re subscribed. Thanks for reading.
         </p>
       ) : (
@@ -22,9 +24,7 @@ export function FooterSubscribe() {
           <label htmlFor='footer-subscribe-email' className='sr-only'>
             Email address
           </label>
-          {/* Button beside the input when the column is a full row (large
-              phones); stacked below that and in the columns from md up. */}
-          <div className='flex max-w-xl flex-col gap-grid-half sm:flex-row md:flex-col'>
+          <div className='flex'>
             <Input
               id='footer-subscribe-email'
               name='email'
@@ -34,14 +34,15 @@ export function FooterSubscribe() {
               placeholder='you@company.com'
               aria-invalid={state.status === 'error'}
               aria-describedby='footer-subscribe-consent'
-              className='bg-bg'
+              className='min-w-0 border-r-0 bg-bg'
             />
             <Button
               type='submit'
-              size='lg'
+              variant='secondary'
               loading={isPending}
               loadingLabel='Subscribing…'
-              className='w-full sm:w-auto sm:shrink-0 md:w-full'
+              // oxlint-disable-next-line design/no-raw-border -- one control with the input, so it takes the input's edge
+              className='h-12 shrink-0 border-control px-grid-1 tracking-normal normal-case'
             >
               Subscribe
             </Button>

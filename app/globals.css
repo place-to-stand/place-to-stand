@@ -34,8 +34,8 @@
   --color-accent: #b5f542;
   --color-accent-muted: rgba(181, 245, 66, 0.15);
   /* Accent lines come in two strengths only: accent-subtle (borders, focus
-     rings, link underlines) and accent itself (strong: active states, corner
-     marks, highlighted panels). */
+     rings, link underlines) and accent itself (strong: active states,
+     highlighted panels). */
   --color-accent-subtle: #b5f54299;
   /* Lines, bullets and underlines that should read as the accent: lime on
      dark bands, ink on light ones (.theme-light), where lime only ever
@@ -106,8 +106,8 @@
    - page-top: under the fixed nav to a page's first content (also the home
      hero's padding and headline gap)
    - section: between two sections, content to content
-   - edge: the home page's outer gaps (under the hero line, above the final
-     callout's dots)
+   - edge: the home page's outer gaps (under the hero line, above the closing
+     band's rule)
    - header: a page header (label, title, intro) to the content below it
    - stack: a section's heading group to its cards or list (named stack, not
      block: Tailwind's inline-block class would read a 'block' spacing token
@@ -116,8 +116,8 @@
    - eyebrow: the small label above a title to that title
    - label: a lone label (no heading) to the content it introduces, e.g.
      "Trusted by" above the logo wall
-   - card / callout: inner padding of cards and of the dotted callout box
-   - band: depth of the callout's dots above and below its box
+   - card / callout: inner padding of cards and of callouts
+   - band: top and bottom padding of the audit's page
    --nav-height is the fixed nav's measured height, not a grid value; it only
    offsets content so it starts below the nav. */
 :root {
@@ -184,6 +184,32 @@
   @media (width >= 48rem) {
     font-size: 3rem; /* 48 */
   }
+}
+/* The closing band's one line: the largest type on every page, one step
+   above the home hero's headline at each width (the hero is 8.6% of the
+   window on tablets, 7% from 1024px, and stops at 104px). From 1024px the
+   action stands beside it, so it steps down to leave room. */
+@utility type-closing-title {
+  font-family: var(--font-space-grotesk);
+  font-size: clamp(2.75rem, 9vw, 7.5rem); /* 44 to 92 */
+  @media (width >= 64rem) {
+    font-size: clamp(4.75rem, 7.5vw, 7.5rem); /* 76 to 120 */
+  }
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+/* How long a step takes, set big along the timeline (Home's How it works). */
+@utility type-time {
+  font-family: var(--font-space-grotesk);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem); /* 28 to 36 */
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--color-text);
+  text-box: trim-both cap alphabetic;
 }
 /* Titles of list items and big cards: offer names, process steps, blog
    rows, the phone menu. Between the section and card titles. */
@@ -342,11 +368,11 @@ html {
   }
 }
 
-/* Blueprint dots live in two places only: behind each page's hero and behind
-   the closing audit callout. Both draw a full-bleed layer behind the element.
-   The layer reaches 2400px (100 cells) past the element on each side, and a
-   dot column sits on the element's center line, so the dots are cut off evenly
-   at both edges of the screen at any width (the element is centered). */
+/* Blueprint dots live in two places only: behind each page's hero and in the
+   closing band. Both draw a full-bleed layer with a dot column on its center
+   line, so the dots are cut off evenly at both edges of the screen at any
+   width. The hero's element is only as wide as the content, so its layer
+   reaches 2400px (100 cells) past it on each side. */
 .dots-hero,
 .dots-band {
   position: relative;
@@ -361,8 +387,6 @@ html {
   content: '';
   position: absolute;
   z-index: -1;
-  left: -2400px;
-  right: -2400px;
   pointer-events: none;
   /* 18px: denser than one dot per 24px cell, deliberately off the grid so
      the texture reads finer than the layout grid. The dots are a little
@@ -393,6 +417,8 @@ html {
    page-start role (nav height + page top) on pages built with pt-page-start.
    Pages laid out differently set their own. */
 .dots-hero::before {
+  left: -2400px;
+  right: -2400px;
   top: calc(-1 * var(--dots-top, var(--spacing-page-start)));
   background-position: center;
   /* 48px under the intro; Hero shortens it on phones and tablets when a
@@ -423,23 +449,15 @@ html {
   ):not([data-stroke='solid']) {
   stroke-width: var(--stroke-emphasis);
 }
-/* Closing callout: --band-pad of dots above the box and the same under it,
-   down to the footer. Each page ends <main> --band-pad under the box.
-   --band-pad must equal the padding of the section around the box, or the
-   dots spill past it into the section above. */
+/* Closing band (ClosingBand): full width, a thin rule over it and the dots
+   filling it down to the footer. The layer is centered in the band, so the
+   cut under the rule matches the cut at the footer whatever its height. */
 .dots-band {
-  --band-pad: var(--space-band);
-}
-/* The same thin rule opens the band. */
-.dots-band::before {
-  top: calc(-1 * var(--band-pad));
-  /* The band ends --band-pad under the box, which is where <main> ends on
-     every page with a callout, so the layer spans exactly rule to footer and
-     the dots can be centered on it: the cut under the rule matches the cut
-     at the footer whatever the box height. */
-  bottom: calc(-1 * var(--band-pad));
+  isolation: isolate;
   border-top: 1px solid var(--dots-rule);
-  background-position: center;
+}
+.dots-band::before {
+  inset: 0;
 }
 /* Clips the dot layers to the page body so they never widen or lengthen the
    page. clip (not hidden) keeps position: sticky working inside. */
@@ -621,7 +639,7 @@ main {
   animation: hero-corner 0.4s var(--ease-enter) 0s both;
 }
 
-/* --hero-delay is set inline per line (see hero-section.tsx) and drives both the
+/* --hero-delay (0s unless hero-section.tsx sets it) drives both the
    text and its curtain. A custom property rather than animation-delay directly,
    because the curtain is a pseudo-element and needs to inherit the same value. */
 .hero-line {
@@ -1406,13 +1424,13 @@ main {
 
 /* Links come in three roles, and every text link on the site is one of
    them (see docs/design-system.md):
-   - .link-nav: header, footer and fine-print navigation. Mono caps 12px,
+   - .link-nav: header, footer and fine-print navigation. Body text, 16px,
      muted; on hover the text lightens and an accent bar slides in under it
      from the left. The current page keeps the bar.
    - .link-action: a standalone link that does something ("See the platform
      ->", "Read the case study ->", "Visit site", "Take the free audit ->").
-     Mono caps 12px in the text color, no line at rest (the caps and arrow
-     mark it as a link), the same sliding bar as nav links on hover, and the
+     Body text, 16px medium, in the text color, no line at rest (the weight
+     and arrow mark it as a link), the same sliding bar as nav links on hover, and the
      arrow nudges 3px right (↗ up-right); with an arrow the bar runs under the words only.
      Never wraps, so an arrow can't drop onto its own line.
    - .link-inline: a link inside running text. Plain text-color words with a
@@ -1424,10 +1442,9 @@ main {
   .link-nav,
   .link-action {
     position: relative;
-    font-family: var(--font-plex-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-family: var(--font-plex-sans);
+    font-size: 1rem;
+    line-height: 1.375;
     text-decoration: none;
     transition: color var(--link-dur) var(--hover-ease);
   }
@@ -1442,6 +1459,14 @@ main {
     font-weight: 500;
     white-space: nowrap;
     color: var(--color-text);
+  }
+  /* The home hero keeps its small mono link while its design is parked
+     (Dec 20). */
+  [data-pts-hero] .link-action {
+    font-family: var(--font-plex-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
   /* The arrow nudges right as the bar slides in. */
   .link-action > [aria-hidden] {
@@ -1480,8 +1505,7 @@ main {
     transition: transform var(--link-dur) var(--hover-ease);
   }
   /* With an arrow, the bar runs under the words only: the label span carries
-     it and the link's own bar is off. Its right edge stops at the last
-     letter's ink, not its trailing letter-spacing. */
+     it and the link's own bar is off. */
   .link-action > .link-label {
     position: relative;
   }
@@ -1492,7 +1516,7 @@ main {
     content: '';
     position: absolute;
     left: 0;
-    right: 0.1em;
+    right: 0;
     bottom: -4px;
     height: 2px;
     background-color: var(--color-accent-line);
@@ -1516,8 +1540,7 @@ main {
   .link-action:focus-visible::after {
     transform: scaleX(1);
   }
-  /* Nav link, icon variant: a 24px hit area around a 14px glyph (about the
-     visual weight of 12px mono caps), muted, accent line on hover. */
+  /* Nav link, icon variant: a 24px hit area around a 16px glyph, muted, accent line on hover. */
   .link-icon {
     display: inline-flex;
     /* Top-aligned so the 24px box never picks up a line's descender space. */
@@ -1537,7 +1560,7 @@ main {
   .link-icon:focus-visible {
     color: var(--color-accent-line);
   }
-  /* Fingers: small mono links and icons get a hit area of about 44px
+  /* Fingers: text links and icons get a hit area of about 44px
      around them without changing the layout. */
   @media (pointer: coarse) {
     .link-nav,
@@ -1550,7 +1573,7 @@ main {
     .link-icon::before {
       content: '';
       position: absolute;
-      inset: -15px -8px;
+      inset: -12px -8px;
     }
     .link-icon::before {
       inset: -10px;

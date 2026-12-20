@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/src/lib/page-metadata'
-import { Section } from '@/src/components/patterns/section'
-import { Callout, Card, RuledRow } from '@/src/components/boxes'
+import { Band, Section } from '@/src/components/patterns/section'
+import { Card, RuledRow } from '@/src/components/boxes'
+import { ClosingBand } from '@/src/components/sections/cta-band'
 import { Button } from '@/src/components/primitives/button'
 import { TrackedLink } from '@/src/components/primitives/tracked-link'
 import { referralContent as c } from '@/src/lib/referral-content'
@@ -14,53 +15,53 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ReferralPage() {
   return (
-    <main id='main' className='flex-1 pt-page-start pb-band'>
-      <div className='flex flex-col gap-section pb-edge'>
-        {/* Hero */}
-        <Section priority>
-          <div className='dots-hero flex flex-col gap-grid-1'>
-            <div className='flex flex-col gap-intro'>
-              <div className='flex flex-col gap-eyebrow'>
-                <span className='bp-label font-mono'>{c.hero.label}</span>
-                <h1 className='max-w-4xl type-page-title text-balance'>
-                  {c.hero.headline}
-                  <a
-                    href='#referral-terms'
-                    aria-label='See referral program terms'
-                    className='link-inline ml-1 align-super font-mono text-[0.45em] font-normal'
-                  >
-                    *
-                  </a>
-                </h1>
-              </div>
-              <p className='max-w-2xl type-intro'>{c.hero.body}</p>
+    <main id='main' className='flex-1 pt-page-start'>
+      {/* Hero */}
+      <Section priority className='pb-grid-2'>
+        <div className='dots-hero flex flex-col gap-grid-1'>
+          <div className='flex flex-col gap-intro'>
+            <div className='flex flex-col gap-eyebrow'>
+              <span className='bp-label font-mono'>{c.hero.label}</span>
+              <h1 className='max-w-4xl type-page-title text-balance'>
+                {c.hero.headline}
+                <a
+                  href='#referral-terms'
+                  aria-label='See referral program terms'
+                  className='link-inline ml-1 align-super font-mono text-[0.45em] font-normal'
+                >
+                  *
+                </a>
+              </h1>
             </div>
-            <div className='flex flex-col gap-grid-half sm:flex-row sm:items-center sm:gap-grid-1'>
-              <Button asChild size='lg' className='w-full sm:w-auto'>
-                <TrackedLink href={c.join.href} location='referral-hero'>
-                  {c.hero.joinLabel}
-                </TrackedLink>
-              </Button>
-              {/*
+            <p className='max-w-2xl type-intro'>{c.hero.body}</p>
+          </div>
+          <div className='flex flex-col gap-grid-half sm:flex-row sm:items-center sm:gap-grid-1'>
+            <Button asChild size='lg' className='w-full sm:w-auto'>
+              <TrackedLink href={c.join.href} location='referral-hero'>
+                {c.hero.joinLabel}
+              </TrackedLink>
+            </Button>
+            {/*
             A plain anchor rather than next/link: the target is a route handler
             that streams a file, so client-side navigation (and prefetching)
             would generate the PDF once for the router and again for the
             browser's fallback hard navigation.
           */}
-              <Button
-                asChild
-                size='lg'
-                variant='outline'
-                className='w-full sm:w-auto'
-              >
-                <a href='/referral/pdf' download>
-                  {c.hero.downloadLabel}
-                </a>
-              </Button>
-            </div>
+            <Button
+              asChild
+              size='lg'
+              variant='outline'
+              className='w-full sm:w-auto'
+            >
+              <a href='/referral/pdf' download>
+                {c.hero.downloadLabel}
+              </a>
+            </Button>
           </div>
-        </Section>
+        </div>
+      </Section>
 
+      <Band tone='light'>
         {/* Who we are */}
         <Section className='flex flex-col gap-stack'>
           <div className='flex flex-col gap-eyebrow'>
@@ -88,7 +89,7 @@ export default function ReferralPage() {
                         className='flex items-center gap-2 text-base text-text-muted'
                       >
                         <span
-                          className='h-1.5 w-1.5 shrink-0 bg-accent-line'
+                          className='h-1.5 w-1.5 shrink-0 bg-text-muted'
                           aria-hidden
                         />
                         {item}
@@ -100,7 +101,8 @@ export default function ReferralPage() {
             </ul>
           </div>
         </Section>
-
+      </Band>
+      <Band tone='dark'>
         {/* Who to refer */}
         <Section className='flex flex-col gap-stack'>
           <h2 className='type-section-title'>{c.whoToSend.label}</h2>
@@ -127,7 +129,7 @@ export default function ReferralPage() {
                   key={quote}
                   className='grid grid-cols-[48px_minmax(0,1fr)] items-baseline gap-grid-half py-grid-half'
                 >
-                  <span className='font-mono text-xs tracking-[0.2em] text-accent'>
+                  <span className='font-mono text-sm text-text-muted'>
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <p className='type-lead'>&ldquo;{quote}&rdquo;</p>
@@ -136,16 +138,18 @@ export default function ReferralPage() {
             </ol>
           </div>
         </Section>
-
+      </Band>
+      <Band tone='light'>
         {/* How it works */}
         <Section className='flex flex-col gap-stack'>
           <h2 className='type-section-title'>{c.howItWorks.label}</h2>
-          <ol className='grid gap-grid-1 md:grid-cols-3'>
+          <ol className='grid gap-grid-1 lg:grid-cols-3'>
             {c.howItWorks.steps.map(step => (
               <Card
                 as='li'
                 key={step.number}
-                className='flex flex-col gap-grid-half'
+                // The email address needs the width until xl.
+                className='flex flex-col gap-grid-1 lg:max-xl:p-grid-1'
               >
                 <span className='font-mono text-sm text-text-muted'>
                   {step.number}
@@ -172,15 +176,12 @@ export default function ReferralPage() {
               </Card>
             ))}
           </ul>
-        </Section>
-
-        {/* Audit callout */}
-        <Section>
+          {/* The terms behind the hero's asterisk. */}
           <p
             id='referral-terms'
-            className='scroll-mt-grid-4 text-center text-base text-text-muted'
+            className='scroll-mt-grid-4 text-base text-text-muted'
           >
-            <span className='font-mono text-accent' aria-hidden>
+            <span className='font-mono' aria-hidden>
               *
             </span>{' '}
             {c.join.note}{' '}
@@ -193,25 +194,14 @@ export default function ReferralPage() {
             </TrackedLink>
           </p>
         </Section>
-      </div>
-      <Section className='pt-band'>
-        <Callout band>
-          <div className='flex flex-col gap-stack md:flex-row md:items-center md:justify-between'>
-            <div className='flex flex-col gap-intro'>
-              <h2 className='type-section-title'>{c.audit.heading}</h2>
-              <p className='max-w-md type-lead'>{c.audit.body}</p>
-            </div>
-            <Button asChild size='lg' className='w-full shrink-0 sm:w-auto'>
-              <TrackedLink
-                href={c.audit.href}
-                location='referral-audit-callout'
-              >
-                {c.audit.buttonLabel}
-              </TrackedLink>
-            </Button>
-          </div>
-        </Callout>
-      </Section>
+      </Band>
+      <ClosingBand title={c.audit.heading} description={c.audit.body}>
+        <Button asChild size='lg' className='w-full sm:w-auto'>
+          <TrackedLink href={c.audit.href} location='referral-audit-callout'>
+            {c.audit.buttonLabel}
+          </TrackedLink>
+        </Button>
+      </ClosingBand>
     </main>
   )
 }

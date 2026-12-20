@@ -33,7 +33,7 @@ function BulletRows({ items }: { items: string[] }) {
         >
           <span
             aria-hidden
-            className='mt-2 h-1.5 w-1.5 shrink-0 bg-accent-line'
+            className='mt-2 h-1.5 w-1.5 shrink-0 bg-text-muted'
           />
           {item}
         </RuledRow>
@@ -182,7 +182,7 @@ export function ManagedKnowSection() {
           {MANAGED_KNOW.items.map(item => (
             <RuledRow
               key={item.title}
-              accent
+              strong
               className='pt-grid-1 text-base text-text-muted'
             >
               <strong className='block pb-grid-half type-card-title'>

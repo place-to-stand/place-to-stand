@@ -1,6 +1,5 @@
-import { Reveal } from '@/src/components/primitives/animated-section'
-import { Section } from '@/src/components/patterns/section'
-import { Callout, Card, RuledRow } from '@/src/components/boxes'
+import { Band, Section } from '@/src/components/patterns/section'
+import { Callout, Card, RuledRow, StatTile } from '@/src/components/boxes'
 import {
   ChangeLogPiece,
   LineupPiece,
@@ -58,7 +57,7 @@ function SpecList({
           <h3 className='flex items-baseline gap-grid-half type-card-title'>
             <span
               aria-hidden
-              className='h-0.5 w-3 shrink-0 -translate-y-[0.35em] bg-accent-line'
+              className='h-0.5 w-3 shrink-0 -translate-y-[0.35em] bg-text-muted'
             />
             {item.title}
           </h3>
@@ -79,45 +78,45 @@ export function CaseStudyTemplate() {
     <main id='main' className='flex-1 pt-page-start'>
       <JsonLd data={caseStudyJsonLd(cs)} />
 
-      {/* The page owns every gap: the section role between blocks. */}
-      <div className='flex flex-col gap-section pb-edge'>
-        {/* The header, with the three numbers under it set as type */}
-        <Hero
-          variant='page'
-          sectionClassName='flex flex-col gap-header'
-          label='Case Study · Heatonist'
-          title={cs.headline}
-          intro={
-            <>
-              {introBefore}
-              <a
-                href={cs.introLink.href}
-                target='_blank'
-                rel='noopener noreferrer'
-                className='link-inline font-semibold'
-              >
-                {cs.introLink.text}
-                <span className='sr-only'> (opens in a new tab)</span>
-              </a>
-              {introAfter}
-            </>
-          }
-        >
-          <div className='flex flex-col items-start gap-label'>
-            <span className='bp-label font-mono'>At a glance</span>
-            <ul className='grid w-full gap-x-grid-1 gap-y-grid-2 md:grid-cols-3'>
-              {cs.stats.map((stat, index) => (
-                <li key={stat.value}>
-                  <Reveal index={index} className='flex flex-col gap-grid-half'>
-                    <span className='type-stat text-text'>{stat.value}</span>
-                    <span className='type-intro'>{stat.label}</span>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Hero>
+      {/* The header, with the three numbers under it set as type */}
+      <Hero
+        variant='page'
+        sectionClassName='flex flex-col gap-header pb-band-pad'
+        label='Case Study · Heatonist'
+        title={cs.headline}
+        intro={
+          <>
+            {introBefore}
+            <a
+              href={cs.introLink.href}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='link-inline font-semibold'
+            >
+              {cs.introLink.text}
+              <span className='sr-only'> (opens in a new tab)</span>
+            </a>
+            {introAfter}
+          </>
+        }
+      >
+        <div className='flex flex-col items-start gap-label'>
+          <span className='bp-label font-mono'>At a glance</span>
+          <ul className='grid w-full gap-x-grid-1 gap-y-grid-2 md:grid-cols-3'>
+            {cs.stats.map(stat => (
+              <StatTile
+                key={stat.value}
+                value={stat.value}
+                label={stat.label}
+              />
+            ))}
+          </ul>
+        </div>
+      </Hero>
 
+      {/* Tones alternate from here: the story, the work, the custom builds
+          and the launch. */}
+      <Band tone='light'>
         {/* The problem, how we work together, and Ty's quote */}
         <Section className='flex flex-col gap-stack'>
           <SpecRow label='Before' title='The problem'>
@@ -130,17 +129,18 @@ export function CaseStudyTemplate() {
             <blockquote className='type-quote text-balance'>
               &ldquo;{cs.quote.text}&rdquo;
             </blockquote>
-            <figcaption className='bp-label font-mono'>
+            <figcaption className='type-fine'>
               {cs.quote.name}, {cs.quote.company}
             </figcaption>
           </Callout>
         </Section>
-
+      </Band>
+      <Band tone='dark'>
         {/* What we did, beside a product card (search and filters) and a
             strip of the change log */}
         <Section className='flex flex-col gap-stack'>
           <div className='flex flex-col gap-intro'>
-            <SpecRow label='Since April 2023' title='What we did' />
+            <SpecRow title='What we did' />
             <p className='type-intro'>{cs.whatWeDidIntro}</p>
           </div>
           <div className='grid gap-stack lg:grid-cols-12 lg:gap-x-grid-1'>
@@ -153,7 +153,8 @@ export function CaseStudyTemplate() {
             </div>
           </div>
         </Section>
-
+      </Band>
+      <Band tone='light'>
         {/* Beyond Shopify: the four custom builds */}
         <Section className='flex flex-col gap-stack'>
           <div className='flex flex-col gap-intro'>
@@ -186,7 +187,7 @@ export function CaseStudyTemplate() {
             <p>{cs.result}</p>
           </SpecRow>
         </Section>
-      </div>
+      </Band>
 
       <CtaBand location='heatonist-case-study-cta' />
     </main>

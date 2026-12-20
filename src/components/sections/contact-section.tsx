@@ -202,7 +202,7 @@ export function ContactSection() {
       <Suspense fallback={null}>
         <SubjectPrefill onSubject={applySubjectFromQuery} />
       </Suspense>
-      <Panel className='w-full max-w-3xl gap-grid-2 md:p-grid-2'>
+      <Panel className='w-full gap-grid-2 md:p-grid-2'>
         <form
           noValidate
           onSubmit={onSubmit}
@@ -225,30 +225,32 @@ export function ContactSection() {
               defaultValue=''
             />
           </div>
-          <div className='flex flex-col gap-2'>
-            <Label htmlFor='name'>Name</Label>
-            <Input
-              id='name'
-              {...form.register('name')}
-              aria-invalid={!!form.formState.errors.name}
-            />
-            {form.formState.errors.name ? (
-              <FieldError>{form.formState.errors.name.message}</FieldError>
-            ) : null}
+          <div className='grid gap-grid-half md:grid-cols-2 md:gap-x-grid-1'>
+            <div className='flex flex-col gap-2'>
+              <Label htmlFor='name'>Name</Label>
+              <Input
+                id='name'
+                {...form.register('name')}
+                aria-invalid={!!form.formState.errors.name}
+              />
+              {form.formState.errors.name ? (
+                <FieldError>{form.formState.errors.name.message}</FieldError>
+              ) : null}
+            </div>
+            <div className='flex flex-col gap-2'>
+              <Label htmlFor='email'>Email</Label>
+              <Input
+                id='email'
+                type='email'
+                {...form.register('email')}
+                aria-invalid={!!form.formState.errors.email}
+              />
+              {form.formState.errors.email ? (
+                <FieldError>{form.formState.errors.email.message}</FieldError>
+              ) : null}
+            </div>
           </div>
-          <div className='flex flex-col gap-2'>
-            <Label htmlFor='email'>Email</Label>
-            <Input
-              id='email'
-              type='email'
-              {...form.register('email')}
-              aria-invalid={!!form.formState.errors.email}
-            />
-            {form.formState.errors.email ? (
-              <FieldError>{form.formState.errors.email.message}</FieldError>
-            ) : null}
-          </div>
-          <div className='grid gap-grid-half md:grid-cols-2'>
+          <div className='grid gap-grid-half md:grid-cols-2 md:gap-x-grid-1'>
             <div className='flex flex-col gap-2'>
               <Label htmlFor='company'>Company Name (optional)</Label>
               <Input
@@ -274,42 +276,54 @@ export function ContactSection() {
               ) : null}
             </div>
           </div>
-          <div className='flex flex-col gap-2'>
-            <Label htmlFor='subject'>Subject</Label>
-            <Select
-              id='subject'
-              {...form.register('subject')}
-              aria-invalid={!!form.formState.errors.subject}
-            >
-              <option value='' disabled>
-                Choose a subject
-              </option>
-              {CONTACT_SUBJECTS.map(subject => (
-                <option key={subject} value={subject}>
-                  {subject}
-                </option>
-              ))}
-            </Select>
-            {form.formState.errors.subject ? (
-              <FieldError>{form.formState.errors.subject.message}</FieldError>
-            ) : null}
-          </div>
-          {selectedSubject === CONTACT_SUBJECT_OTHER ? (
-            <div className='flex flex-col gap-2'>
-              <Input
-                id='subjectOther'
-                aria-label='Subject'
-                placeholder='Tell us what it’s about'
-                {...form.register('subjectOther')}
-                aria-invalid={!!form.formState.errors.subjectOther}
-              />
-              {form.formState.errors.subjectOther ? (
-                <FieldError>
-                  {form.formState.errors.subjectOther.message}
-                </FieldError>
+          <div className='grid gap-grid-half md:grid-cols-2 md:gap-x-grid-1'>
+            <div className='flex flex-col gap-grid-half'>
+              <div className='flex flex-col gap-2'>
+                <Label htmlFor='subject'>Subject</Label>
+                <Select
+                  id='subject'
+                  {...form.register('subject')}
+                  aria-invalid={!!form.formState.errors.subject}
+                >
+                  <option value='' disabled>
+                    Choose a subject
+                  </option>
+                  {CONTACT_SUBJECTS.map(subject => (
+                    <option key={subject} value={subject}>
+                      {subject}
+                    </option>
+                  ))}
+                </Select>
+                {form.formState.errors.subject ? (
+                  <FieldError>
+                    {form.formState.errors.subject.message}
+                  </FieldError>
+                ) : null}
+              </div>
+              {selectedSubject === CONTACT_SUBJECT_OTHER ? (
+                <div className='flex flex-col gap-2'>
+                  <Input
+                    id='subjectOther'
+                    aria-label='Subject'
+                    placeholder='Tell us what it’s about'
+                    {...form.register('subjectOther')}
+                    aria-invalid={!!form.formState.errors.subjectOther}
+                  />
+                  {form.formState.errors.subjectOther ? (
+                    <FieldError>
+                      {form.formState.errors.subjectOther.message}
+                    </FieldError>
+                  ) : null}
+                </div>
               ) : null}
             </div>
-          ) : null}
+            <HeardFromField
+              id='heardFrom'
+              select={form.register('heardFrom')}
+              other={form.register('heardFromOther')}
+              showOther={heardFromChoice === HEARD_FROM_OTHER}
+            />
+          </div>
           <div className='flex flex-col gap-2'>
             <Label htmlFor='contact-message'>Message</Label>
             <Textarea
@@ -322,12 +336,6 @@ export function ContactSection() {
               <FieldError>{form.formState.errors.message.message}</FieldError>
             ) : null}
           </div>
-          <HeardFromField
-            id='heardFrom'
-            select={form.register('heardFrom')}
-            other={form.register('heardFromOther')}
-            showOther={heardFromChoice === HEARD_FROM_OTHER}
-          />
           <div className='flex items-start gap-grid-half pt-1'>
             <Checkbox
               id='marketingConsent'

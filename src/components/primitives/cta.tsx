@@ -97,15 +97,17 @@ export function NoteLink({
 /**
  * The primary call to action as one unit: the "Book a call" button with
  * "or …" centered under it: the free audit, or a note through the Contact
- * form (the closing bands). Used wherever the two appear together, so the
- * second line always sits centered on the button itself, even when another
- * button stands beside it.
+ * form. Used wherever the two appear together, so the second line always
+ * sits centered on the button itself, even when another button stands beside
+ * it. With `beside` (the closing bands) the line follows the button on the
+ * same row from 640px up.
  */
 export function BookCallGroup({
   location,
   className,
   buttonClassName,
   secondary = 'audit',
+  beside = false,
   ...data
 }: {
   location: string
@@ -114,26 +116,33 @@ export function BookCallGroup({
   /** The line under the button: the free audit, a note, or none (when a
    *  second button stands beside it instead). */
   secondary?: 'audit' | 'note' | 'none'
+  /** The line on the button's row, not under it (from 640px). */
+  beside?: boolean
   'data-pts-hero-cta'?: boolean
 }) {
   return (
-    <div className={cn('flex flex-col items-center gap-grid-1', className)}>
+    <div
+      className={cn(
+        'flex flex-col items-center gap-grid-1',
+        beside && 'sm:max-lg:flex-row',
+        className
+      )}
+    >
       <BookCallButton
         location={location}
         className={buttonClassName}
         {...data}
       />
-      {/* One label style for the whole line: mono caps at 12px under the
-          button text, "or" muted and the link in the normal link color. The
-          negative right margin cancels the letter-spacing after the last
-          letter, so the line centers on its ink, not its box. */}
+      {/* Body text: "or" muted, the link in the normal link color. The
+          audit's label opens with a capital where it stands alone; inside
+          this sentence it doesn't. */}
       {secondary !== 'none' && (
-        <p className='-mr-[0.1em] font-mono text-xs tracking-[0.1em] text-text-muted uppercase'>
+        <p className='text-base text-text-muted'>
           or{' '}
           {secondary === 'note' ? (
             <NoteLink location={location} />
           ) : (
-            <AuditLink location={location} />
+            <AuditLink location={location} className='lowercase' />
           )}
         </p>
       )}

@@ -5,6 +5,7 @@ import { GoogleTagManager } from '@next/third-parties/google'
 import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/react'
+import { SITE_DESCRIPTION, SITE_TITLE } from '@/src/lib/site'
 import { cn } from '@/src/lib/utils'
 import { Toaster } from '@/src/components/primitives/use-toast'
 import { Header } from '@/src/components/sections/header'
@@ -39,15 +40,13 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://placetostandagency.com/'),
   title: {
-    default: 'Custom Software & AI Development | Place To Stand Agency',
+    default: SITE_TITLE,
     template: '%s | Place To Stand Agency',
   },
-  description:
-    'Custom software, automation and online stores, shaped to how your business runs. Built by the engineers you talk to, and yours to keep.',
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: 'Custom Software & AI Development | Place To Stand Agency',
-    description:
-      'Custom software, automation and online stores, shaped to how your business runs. Built by the engineers you talk to, and yours to keep.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: 'https://placetostandagency.com/',
     siteName: 'Place To Stand Agency',
     locale: 'en_US',
@@ -64,9 +63,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom Software & AI Development | Place To Stand Agency',
-    description:
-      'Custom software, automation and online stores, shaped to how your business runs. Built by the engineers you talk to, and yours to keep.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 }
 

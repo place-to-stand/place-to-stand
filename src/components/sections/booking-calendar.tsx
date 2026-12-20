@@ -1,3 +1,4 @@
+import { STEPS } from '@/src/lib/offers'
 import { Section } from '@/src/components/patterns/section'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { CTA } from '@/src/components/primitives/cta'
@@ -20,7 +21,7 @@ const CALENDAR_EMBED_URL =
 const CALL = [
   {
     label: 'What happens',
-    body: 'Tell us what’s wrong and roughly how big it is. We’ll say plainly if we’re the right fit.',
+    body: STEPS[0].detail,
   },
   {
     label: 'Who you meet',

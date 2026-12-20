@@ -45,7 +45,7 @@ export default function BlogPage() {
         </div>
       </Section>
       <Band tone='light'>
-        <Section className='flex flex-col gap-section'>
+        <Section className='flex flex-col gap-stack'>
           {/* One ruled row per post: title on the left, date and reading time
             on the right, where "Read" appears on hover */}
           <RuledList className='flex flex-col'>

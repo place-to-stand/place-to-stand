@@ -2,20 +2,19 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
 import Link from 'next/link'
 import type { Route } from 'next'
 import { cn } from '@/src/lib/utils'
-import { BlueprintCorners } from '@/src/components/boxes/corners'
 
 /**
- * The site's six box types. Each one owns its stroke, so a page never sets a
+ * The site's box types. Each one owns its stroke, so a page never sets a
  * border itself (design/no-raw-border). The stroke rule:
  *
  * - Card: always a 1px border and the card fill. A link card changes only its
  *   fill on hover.
- * - Callout: the page's one ask (or a quote). No border; corner marks set it
- *   apart, with the dot band when it closes a page.
+ * - Callout: something set apart from the text around it (a quote, the
+ *   newsletter box). No border and no corner marks; its fill does it.
+ * - Stat tile: a 1px top rule, a number and what it counts. No box.
  * - Panel: holds a form or a tool. No border; its fill sets it apart.
  * - Ruled row: a 1px top rule, one color per tone (`rule`). The ownership
- *   block alone uses the accent rule.
- * - Side note: a 4px accent-line bar on the left (ink on light, lime on dark).
+ *   rows use the strong rule (2px).
  * - Chip: a 1px border around a short tag.
  *
  * 2px strokes are only for selected and focus states.
@@ -69,7 +68,9 @@ export function LinkCard({
   )
 }
 
-/** A number and what it counts: one style everywhere (Home, Clients). */
+/** A number and what it counts, open on a hairline: one style everywhere
+ *  (Home, Clients, the case study). On phones they share a row. The number is in the text color; on dark
+ *  bands lime is kept for the main action. */
 export function StatTile({
   value,
   label,
@@ -80,35 +81,31 @@ export function StatTile({
   className?: string
 }) {
   return (
-    <Card as='li' className={cn('flex flex-col gap-grid-1', className)}>
-      <span className='type-stat text-accent'>{value}</span>
-      <span className='text-base text-text-muted'>{label}</span>
-    </Card>
+    <RuledRow
+      className={cn(
+        'grid grid-cols-[10rem_minmax(0,1fr)] items-baseline gap-grid-1 pt-grid-1 md:flex md:flex-col md:items-start',
+        className
+      )}
+    >
+      <p className='type-stat text-text'>{value}</p>
+      <p className='text-base text-text-muted'>{label}</p>
+    </RuledRow>
   )
 }
 
 /**
- * The page's one ask, or a quote: no stroke, 20px corner marks. `band` adds
- * the dot band that runs from its rule to the footer (closing callouts).
+ * Something set apart from the text around it (the case study's quote, the
+ * newsletter box): fill only, no stroke and no corner marks.
  */
 export function Callout<T extends ElementType = 'div'>({
   as,
-  band = false,
   className,
   children,
   ...props
-}: BoxProps<T> & { band?: boolean }) {
+}: BoxProps<T>) {
   const Tag = (as ?? 'div') as ElementType
   return (
-    <Tag
-      className={cn(
-        'relative bg-bg-card p-callout',
-        band && 'dots-band',
-        className
-      )}
-      {...props}
-    >
-      <BlueprintCorners size={20} all />
+    <Tag className={cn('bg-bg-card p-callout', className)} {...props}>
       {children}
     </Tag>
   )
@@ -130,23 +127,23 @@ export function Panel<T extends ElementType = 'div'>({
 }
 
 /** One row in a ruled list: a 1px top rule in the tone's rule color. With
- *  `accent`, the ownership blocks' rule: 2px (the emphasis weight) in
- *  accent-subtle. */
+ *  `strong`, the ownership rows' rule: 2px (the emphasis weight) in the line
+ *  color. */
 export function RuledRow<T extends ElementType = 'li'>({
   as,
-  accent = false,
+  strong = false,
   className,
   children,
   ...props
 }: BoxProps<T> & {
-  /** The ownership blocks' signature rule (2px). Nowhere else. */
-  accent?: boolean
+  /** The ownership rows' rule (2px). Nowhere else. */
+  strong?: boolean
 }) {
   const Tag = (as ?? 'li') as ElementType
   return (
     <Tag
       className={cn(
-        accent ? 'border-t-2 border-accent-subtle' : 'border-t border-rule',
+        strong ? 'border-t-2 border-line' : 'border-t border-rule',
         className
       )}
       {...props}
@@ -169,27 +166,6 @@ export function RuledList<T extends ElementType = 'ul'>({
   return (
     <Tag
       className={cn(top ? 'border-y' : 'border-b', 'border-rule', className)}
-      {...props}
-    >
-      {children}
-    </Tag>
-  )
-}
-
-/** A short aside set off by a 2px accent-line bar (the emphasis stroke) on the left. */
-export function SideNote<T extends ElementType = 'div'>({
-  as,
-  className,
-  children,
-  ...props
-}: BoxProps<T>) {
-  const Tag = (as ?? 'div') as ElementType
-  return (
-    <Tag
-      className={cn(
-        'border-l-(length:--stroke-emphasis) border-accent-line pl-grid-1',
-        className
-      )}
       {...props}
     >
       {children}

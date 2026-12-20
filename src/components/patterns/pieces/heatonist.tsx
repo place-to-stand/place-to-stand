@@ -128,8 +128,8 @@ const CHANGES = [
 export function ChangeLogPiece({ className, compact }: PieceProps) {
   return (
     <UiPiece
-      alt='A strip of the Heatonist change log: search filters, Heat Week limits, order routing and promotions, part of more than 1,400 changes.'
-      caption='Change log · 1,400+ changes since April 2023'
+      alt='A strip of the Heatonist change log: search filters, Heat Week limits, order routing and promotions.'
+      caption='Change log'
       width='lg'
       compact={compact}
       className={className}

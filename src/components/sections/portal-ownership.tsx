@@ -5,7 +5,7 @@ import { PORTAL_OWNERSHIP } from '@/src/lib/portal'
 
 /**
  * Portal, "Yours, not a subscription": the five lines about owning your copy,
- * with the ownership block's accent rules. Heading left, lines right on
+ * on the 2px ownership rules. Heading left, lines right on
  * laptops. Tone: dark.
  */
 export function PortalOwnershipSection() {
@@ -22,12 +22,12 @@ export function PortalOwnershipSection() {
           {PORTAL_OWNERSHIP.lines.map(line => (
             <RuledRow
               key={line}
-              accent
-              className='flex gap-grid-half py-grid-1 text-base text-text'
+              strong
+              className='flex gap-grid-half py-grid-1 text-base text-text last:pb-0'
             >
               <span
                 aria-hidden
-                className='mt-2 h-1.5 w-1.5 shrink-0 bg-accent-line'
+                className='mt-2 h-1.5 w-1.5 shrink-0 bg-text-muted'
               />
               {line}
             </RuledRow>

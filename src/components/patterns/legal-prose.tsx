@@ -52,7 +52,7 @@ export function LegalList({ items }: { items: ReactNode[] }) {
     <ul className='flex flex-col gap-2'>
       {items.map((item, index) => (
         <li key={index} className='flex items-start gap-2'>
-          <span aria-hidden className='mt-2 h-px w-3 shrink-0 bg-accent-line' />
+          <span aria-hidden className='mt-2 h-px w-3 shrink-0 bg-text-muted' />
           <span>{item}</span>
         </li>
       ))}

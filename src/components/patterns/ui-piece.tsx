@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { BlueprintCorners } from '@/src/components/boxes/corners'
 import { cn } from '@/src/lib/utils'
 
 /**
@@ -7,7 +6,7 @@ import { cn } from '@/src/lib/utils'
  * blueprint (Guidelines > Imagery, approved Nov 13): the picture style for
  * client work and the portal, in place of full-page screenshots.
  *
- * The stage is the card fill with the corner marks. On it the piece sits on a
+ * The stage is the card fill. On it the piece sits on a
  * light "screen" (the app's own colors, so it reads as someone's software, not
  * ours), over a dashed outline offset half a cell down and right: the layer
  * it was lifted from. A mono caption under the stage names what it is.
@@ -71,7 +70,6 @@ export function UiPiece({
               )
         )}
       >
-        <BlueprintCorners size={20} all />
         <div
           aria-hidden
           className={cn('relative w-full min-w-0', WIDTH[width])}

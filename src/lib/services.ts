@@ -1,3 +1,7 @@
+import { OFFERS, PLAN_HOURS, SENIOR_HELP } from '@/src/lib/offers'
+
+const [run, sell] = OFFERS
+
 export type Service = {
   slug: string
   title: string
@@ -18,8 +22,7 @@ export const services: Service[] = [
     slug: 'run-your-business',
     title: 'Run your business',
     tagline: 'One system for the work behind the scenes',
-    description:
-      'One system for the work behind the scenes, built around how your team works. It starts as a copy of the portal we run on, trimmed to what you need. Every person and every AI tool sees only what their role allows.',
+    description: `${run.summary} Every person and every AI tool sees only what their role allows.`,
     icon: 'GitBranch',
     features: [
       'Team workspace: clients, projects, tasks and time',
@@ -35,8 +38,7 @@ export const services: Service[] = [
     slug: 'sell-online',
     title: 'Sell online',
     tagline: 'Custom stores and marketplaces, on Shopify when it fits',
-    description:
-      'Custom stores and marketplaces for things standard store tools can’t sell well, on Shopify when it fits. Built for brands like Hot Ones and Heatonist.',
+    description: `${sell.summary} Built for brands like Hot Ones and Heatonist.`,
     icon: 'Code2',
     features: [
       'Custom marketplaces',
@@ -51,22 +53,15 @@ export const services: Service[] = [
     slug: 'senior-help',
     title: 'Senior engineers for your team',
     tagline: 'Someone senior beside the team you have',
-    description:
-      'For teams that already have code, and sometimes developers, and need someone senior beside them.',
+    description: SENIOR_HELP.summary,
     icon: 'Users',
-    features: [
-      'Pick up where others left off',
-      'Make an AI-built first version solid',
-      'Work beside your developers',
-      'Technical consulting',
-    ],
+    features: SENIOR_HELP.items.map(item => item.name),
   },
   {
     slug: 'managed-services',
     title: 'Managed services',
     tagline: 'We keep it running after launch',
-    description:
-      'Uptime and security checks, updates tested before they go live, and fixes for what we find, with a monthly email and a 30-minute check-in. Plans include hours each month, and unused hours don’t carry over to the next month.',
+    description: `Uptime and security checks, updates tested before they go live, and fixes for what we find, with a monthly email and a 30-minute check-in. ${PLAN_HOURS}`,
     icon: 'ServerCog',
     features: [
       'Uptime, sign-in and security checks',

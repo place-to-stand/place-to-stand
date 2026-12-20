@@ -15,13 +15,17 @@ type PageHeroProps = ComponentProps<typeof PageHeader> & {
  * The top of a page. Variants:
  * - home: the Home hero, its headline, drawing and intro choreography exactly
  *   as built in hero-section.tsx (the reference for motion on the site).
+ *   Children stand at its foot, on the same dark block (the client logos).
  * - page: an inner page's label, title and intro over the blueprint dots.
  * Tone: dark.
  */
 export function Hero(
-  props: { variant: 'home' } | ({ variant: 'page' } & PageHeroProps)
+  props:
+    | { variant: 'home'; children?: ReactNode }
+    | ({ variant: 'page' } & PageHeroProps)
 ) {
-  if (props.variant === 'home') return <HeroSection />
+  if (props.variant === 'home')
+    return <HeroSection>{props.children}</HeroSection>
   // oxlint-disable-next-line ts-js/no-unused-vars -- variant is consumed above
   const { variant, sectionClassName, children, ...header } = props
   return (

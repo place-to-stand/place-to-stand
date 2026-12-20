@@ -15,18 +15,13 @@ import { HOW_IT_WORKS_HOME_INTRO } from '@/src/lib/home'
 export function HomeTemplate() {
   return (
     <main id='main' className='flex-1'>
-      <Hero variant='home' />
-      {/* The logos stay on the hero's dark, then the bands alternate from
-          the proof on (Jason, Nov 14: no three dark sections in a row):
-          light, dark, light, dark, light, and the dark closing band. Bands
-          pad themselves by the section role, so content-to-content spacing
-          is the same everywhere. */}
-      <Band
-        tone='dark'
-        className='pt-edge pb-[calc(var(--spacing-edge)-var(--spacing-grid-half))]'
-      >
+      {/* The hero and the logos are one dark block; from the proof on the
+          bands alternate (Jason, Nov 14 and Dec 20: no long run of dark).
+          Bands pad themselves by the section role, so content-to-content
+          spacing is the same everywhere. */}
+      <Hero variant='home'>
         <ClientLogosSection />
-      </Band>
+      </Hero>
       <Band tone='light'>
         <ProofSection />
         <ClientQuotesSection />

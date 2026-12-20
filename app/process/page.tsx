@@ -13,7 +13,7 @@ import { PortalSection } from '@/src/components/sections/portal-section'
 import { StepsSection } from '@/src/components/sections/process'
 import { vendors } from '@/src/lib/vendors'
 import { vendorIcons } from '@/src/components/primitives/vendor-icons'
-import { PAYMENT, FAQ } from '@/src/lib/offers'
+import { AFTER_LAUNCH, PAYMENT, FAQ } from '@/src/lib/offers'
 import { Hero } from '@/src/components/sections/hero'
 import { BookCallGroup } from '@/src/components/primitives/cta'
 
@@ -26,8 +26,8 @@ export const metadata: Metadata = pageMetadata({
 
 const ONCE_IT_WORKS = [
   'If you want, we keep it running for an agreed price, with a monthly email and a 30-minute check-in.',
-  'We teach your team to use AI tools on their own real tasks while we build.',
-  'When you’re ready for more, we start on it.',
+  // Training, then keep building.
+  ...AFTER_LAUNCH.slice(1).map(item => item.body),
 ]
 
 export default function ProcessPage() {
@@ -73,7 +73,7 @@ export default function ProcessPage() {
                   >
                     <span
                       aria-hidden
-                      className='mt-2 h-1.5 w-1.5 shrink-0 bg-accent-line'
+                      className='mt-2 h-1.5 w-1.5 shrink-0 bg-text-muted'
                     />
                     {line}
                   </RuledRow>

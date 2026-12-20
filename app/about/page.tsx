@@ -15,13 +15,13 @@ import { Reveal } from '@/src/components/primitives/animated-section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { SocialIcon } from '@/src/components/primitives/social-icon'
 import { ALT_ROW } from '@/src/components/patterns/alt-row'
+import { BUILT_BY } from '@/src/lib/site'
 import { Hero } from '@/src/components/sections/hero'
 import { MediaFrame } from '@/src/components/patterns/media-frame'
 
 export const metadata: Metadata = pageMetadata({
   title: 'About',
-  description:
-    'Place To Stand builds software its clients own, from Austin and Brooklyn. Built by senior engineers, including a former Squarespace group engineering manager.',
+  description: `Place To Stand builds software its clients own, from Austin and Brooklyn. ${BUILT_BY}`,
   path: '/about',
 })
 
@@ -76,7 +76,7 @@ export default function AboutPage() {
                 >
                   <div className='flex flex-col gap-intro'>
                     <div className='flex flex-col gap-eyebrow'>
-                      <div className='flex flex-wrap items-baseline gap-x-grid-1 gap-y-grid-half'>
+                      <div className='flex flex-wrap items-baseline gap-x-grid-half gap-y-grid-half md:gap-x-grid-1'>
                         <span className='bp-label font-mono'>
                           {member.title}
                         </span>

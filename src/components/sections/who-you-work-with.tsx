@@ -3,62 +3,55 @@ import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { MediaFrame } from '@/src/components/patterns/media-frame'
-import { Card } from '@/src/components/boxes'
 import { team } from '@/src/lib/team'
 import { WHO_YOU_WORK_WITH_HOME as WHO } from '@/src/lib/home'
 
 /**
- * Home's "Who you work with": the promise, then the two founders as a pair
- * of equal cards, each photo running to the card's edges. The client quotes
- * have their own section (Dec 20).
+ * Home's "Who you work with", top down (Dec 20): the promise, then the two
+ * founders as an equal pair, photo beside words, with no boxes, and the link
+ * to About right under them. The client quotes have their own section.
  *
- * Laptops (from 1024px): photo on the left of each card, words beside it.
- * Tablets: a square photo across the card, words under it.
- * Phones: a small portrait beside the name, so both founders fit a screen.
- * Tone: light.
+ * Laptops: the pair side by side, words beside each photo. Tablets: also side by
+ * side, a smaller portrait beside the name and the words under both. Phones:
+ * the same, one founder per row. Tone: light.
  */
 export function WhoYouWorkWithSection() {
   return (
     <Section className='flex flex-col gap-stack'>
-      <Reveal index={0}>
-        <SectionHeading label={WHO.label} title={WHO.title} intro={WHO.body} />
+      {/* From lg the intro sits beside the title, as in How it works. */}
+      <Reveal index={0} className='grid gap-intro lg:grid-cols-2 lg:items-end'>
+        <SectionHeading label={WHO.label} title={WHO.title} />
+        <p className='max-w-xl type-intro text-pretty'>{WHO.body}</p>
       </Reveal>
-      <Reveal index={1}>
-        <ul className='grid gap-grid-1 md:grid-cols-2'>
+      <Reveal index={1} className='flex flex-col gap-grid-2'>
+        <ul className='grid gap-x-grid-1 gap-y-grid-2 md:grid-cols-2'>
           {team.map(member => (
-            <Card
-              as='li'
+            <li
               key={member.name}
-              className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-grid-1 p-0 md:grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'
+              className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-grid-1 gap-y-grid-1 lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)]'
             >
               <MediaFrame
                 shape='portrait'
-                squareOnTablets
-                className='w-grid-5 md:w-full lg:row-span-2 lg:min-h-full'
+                className='w-grid-4 md:w-grid-6 lg:row-span-2 lg:w-full'
               >
                 <Image
                   src={member.image}
                   alt={`${member.name}, ${member.title}`}
                   fill
-                  sizes='(min-width: 1024px) 280px, (min-width: 768px) 50vw, 120px'
+                  sizes='(min-width: 1280px) 288px, (min-width: 1024px) 192px, (min-width: 768px) 144px, 96px'
                   className='object-cover'
                 />
               </MediaFrame>
-              <div className='flex min-w-0 flex-col justify-center gap-grid-half pr-grid-1 md:px-card md:pt-card lg:justify-end lg:pt-grid-1 lg:pl-grid-half'>
-                <h3 className='type-card-title md:max-lg:type-item-title xl:type-item-title'>
-                  {member.name}
-                </h3>
+              <div className='flex min-w-0 flex-col gap-grid-half self-center lg:self-end'>
+                <h3 className='type-item-title'>{member.name}</h3>
                 <span className='type-fine'>{member.title}</span>
               </div>
-              <p className='p-grid-1 text-base text-pretty text-text-muted max-md:col-span-2 md:px-card md:pb-card lg:pl-grid-half'>
+              <p className='max-w-md text-base text-pretty text-text-muted max-lg:col-span-2'>
                 {WHO.founders[member.name]}
               </p>
-            </Card>
+            </li>
           ))}
         </ul>
-      </Reveal>
-      {/* The section's one action, after the row, as Process and Proof end. */}
-      <Reveal index={2}>
         <ArrowLink href='/about'>About us</ArrowLink>
       </Reveal>
     </Section>

@@ -29,6 +29,13 @@ export const STREET_ADDRESS = {
 // (February 2026); this is the brand's start, not the legal entity's.
 export const FOUNDING_YEAR = 2023
 
+export const SITE_TITLE =
+  'Custom Software & AI Development | Place To Stand Agency'
+
+/** Who builds it, at the end of a page's search description. */
+export const BUILT_BY =
+  'Built by senior engineers, including a former Squarespace group engineering manager.'
+
 export const SITE_DESCRIPTION =
   'Custom software, automation and online stores, shaped to how your business runs. Built by the engineers you talk to, and yours to keep.'
 

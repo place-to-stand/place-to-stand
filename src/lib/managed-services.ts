@@ -5,16 +5,18 @@
  */
 export const MANAGED_SERVICES_PATH = '/platform/managed-services'
 
+const WHAT_IT_IS =
+  'Monitoring, upkeep and security fixes for web apps in production.'
+const FREE_REVIEW = 'The first code review is free.'
+
 export const MANAGED_HEADER = {
   label: 'Managed Services',
   title: 'We keep your app running, so you can keep building.',
-  intro:
-    'Monitoring, upkeep and security fixes for web apps in production. You ship features. We watch the site, keep it current and fix what breaks, for a flat monthly fee.',
+  intro: `${WHAT_IT_IS} You ship features. We watch the site, keep it current and fix what breaks, for a flat monthly fee.`,
 }
 
 /** The search description: the hero line, shorter, with the free review. */
-export const MANAGED_DESCRIPTION =
-  'Monitoring, upkeep and security fixes for web apps in production. We keep it current and fix what breaks, for a flat monthly fee. The first code review is free.'
+export const MANAGED_DESCRIPTION = `${WHAT_IT_IS} We keep it current and fix what breaks, for a flat monthly fee. ${FREE_REVIEW}`
 
 export const MANAGED_GET = {
   title: 'What you get',
@@ -145,6 +147,5 @@ export const MANAGED_FIT = {
 
 export const MANAGED_CTA = {
   title: 'Want a second set of eyes on your app?',
-  description:
-    'Book 30 minutes. We’ll talk through your stack and what you need, and tell you which plan fits. The first code review is free.',
+  description: `Book 30 minutes. We’ll talk through your stack and what you need, and tell you which plan fits. ${FREE_REVIEW}`,
 }

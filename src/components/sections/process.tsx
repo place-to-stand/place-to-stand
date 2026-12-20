@@ -60,21 +60,20 @@ function StepsTimeline({
           label='How It Works'
           title='Start where it hurts most.'
         />
-        {intro && <p className='max-w-2xl type-intro text-pretty'>{intro}</p>}
+        {intro && <p className='max-w-xl type-intro text-pretty'>{intro}</p>}
       </Reveal>
       <Reveal index={1}>
         <ol className='grid xl:grid-cols-5'>
           {STEPS.map((step, i) => (
             <li
               key={step.number}
-              className='relative grid gap-grid-1 pb-grid-2 pl-grid-2 last:pb-0 md:grid-cols-[11rem_13rem_minmax(0,1fr)] md:items-baseline lg:grid-cols-[14rem_18rem_minmax(0,1fr)] xl:flex xl:flex-col xl:items-start xl:pt-grid-2 xl:pr-grid-2 xl:pb-0 xl:pl-0'
+              className='relative grid gap-grid-1 pb-grid-2 pl-grid-2 last:pb-0 md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[18rem_minmax(0,1fr)] xl:flex xl:flex-col xl:gap-grid-2 xl:pt-grid-2 xl:pr-grid-1 xl:pb-0 xl:pl-0'
             >
-              <TimelineMark last={i === STEPS.length - 1} />
-              <span className='bp-label font-mono whitespace-nowrap'>
-                {step.time}
-              </span>
-              <h3 className='type-item-title'>{step.name}</h3>
-              <div className='flex flex-col items-start gap-grid-half'>
+              <TimelineMark first={i === 0} last={i === STEPS.length - 1} />
+              {/* How long it takes is what the eye runs along the line. */}
+              <span className='type-time'>{step.time}</span>
+              <div className='flex max-w-sm flex-col items-start gap-grid-1'>
+                <h3 className='type-card-title'>{step.name}</h3>
                 <p className='text-base text-pretty text-text-muted'>
                   {step.summary}
                 </p>
@@ -94,10 +93,10 @@ function StepsTimeline({
       {(showBilling || showLink) && (
         <Reveal
           index={2}
-          className='flex flex-col gap-grid-2 md:flex-row md:items-end md:justify-between'
+          className='flex flex-col gap-grid-2 md:flex-row md:items-baseline md:justify-between'
         >
           {showBilling && (
-            <p className='max-w-3xl text-base text-pretty text-text'>
+            <p className='max-w-3xl text-base text-pretty text-text-muted'>
               {BILLING}
             </p>
           )}
@@ -112,10 +111,14 @@ function StepsTimeline({
   )
 }
 
+/** How long a step takes, in the rows: small mono caps. */
+const STEP_TIME = 'font-mono text-sm tracking-wider text-text-muted uppercase'
+
 /** A step's square on the line, and the line on to the next one: down the
- *  left edge, or along the top from xl. The last step's line is dashed,
- *  because the work keeps going. */
-function TimelineMark({ last }: { last: boolean }) {
+ *  left edge, or along the top from xl. Only the first square is lime, where
+ *  the work starts. The last step's line is dashed, because the work keeps
+ *  going. */
+function TimelineMark({ first, last }: { first: boolean; last: boolean }) {
   return (
     <span aria-hidden className='contents'>
       <span
@@ -124,7 +127,12 @@ function TimelineMark({ last }: { last: boolean }) {
           last && 'border-dashed'
         )}
       />
-      <span className='absolute top-0 left-0 size-3 bg-accent-line md:top-1 xl:top-0' />
+      <span
+        className={cn(
+          'absolute top-0 left-0 size-3 md:top-1 xl:top-0',
+          first ? 'bg-accent-line' : 'bg-text-muted'
+        )}
+      />
     </span>
   )
 }
@@ -150,9 +158,7 @@ function StepsRows() {
                   <span className='font-mono text-sm text-text-muted'>
                     {step.number}
                   </span>
-                  <span className='bp-label font-mono after:hidden'>
-                    {step.time}
-                  </span>
+                  <span className={STEP_TIME}>{step.time}</span>
                 </div>
                 <h3 className='type-item-title'>{step.name}</h3>
               </div>

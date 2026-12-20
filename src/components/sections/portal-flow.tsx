@@ -211,7 +211,7 @@ function PipelineStage({
 function StageNarration({ scene }: { scene: Scene }) {
   return (
     <div className='flex flex-col items-center gap-grid-half text-center'>
-      <span className='type-card-title text-balance text-accent uppercase'>
+      <span className='type-card-title text-balance uppercase'>
         {scene.status}
       </span>
       <p className='max-w-2xl text-base text-balance text-text-muted'>

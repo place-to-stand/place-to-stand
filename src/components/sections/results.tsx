@@ -6,6 +6,22 @@ import { StatTile } from '@/src/components/boxes'
 import { heatonistCaseStudy } from '@/src/lib/case-study-heatonist'
 import { LineupPiece } from '@/src/components/patterns/pieces/heatonist'
 
+/** The three Heatonist numbers in a row (Clients, and Home's Client
+ *  Results). One copy of the words, from the case study. */
+export function HeatonistStats({
+  stats = heatonistCaseStudy.stats,
+}: {
+  stats?: readonly { value: string; label: string }[]
+}) {
+  return (
+    <ul className='grid gap-x-grid-1 gap-y-grid-1 md:grid-cols-3'>
+      {stats.map(stat => (
+        <StatTile key={stat.value} value={stat.value} label={stat.label} />
+      ))}
+    </ul>
+  )
+}
+
 /**
  * The Heatonist case study as one band at the top of /clients: the heading
  * and intro beside the Hot Ones lineup, the three numbers, and the link to
@@ -33,16 +49,7 @@ export function ResultsSection() {
         </Reveal>
       </div>
       <Reveal index={2}>
-        <ul className='grid gap-grid-1 md:grid-cols-3'>
-          {cs.stats.map(stat => (
-            <StatTile
-              key={stat.value}
-              value={stat.value}
-              label={stat.label}
-              className='h-full'
-            />
-          ))}
-        </ul>
+        <HeatonistStats />
       </Reveal>
     </div>
   )

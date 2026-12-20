@@ -8,7 +8,7 @@ import { SOUND_FAMILIAR } from '@/src/lib/home'
 /**
  * Home's warning signs: "These sound familiar? It’s time to call." One row
  * per place you hear them (back office, store, tech side): the place, three
- * separate messages side by side, and what we build for it with one lime
+ * separate messages side by side, and what we build for it with one
  * link. The messages stand alone, each from its own person, so nobody reads
  * them as a conversation (Dec 20; they were three chat windows before).
  *
@@ -55,10 +55,7 @@ export function SoundFamiliarSection() {
                 <p className='max-w-2xl text-base text-pretty text-text'>
                   {group.build}
                 </p>
-                <ArrowLink
-                  href={group.link.href as Route}
-                  className='shrink-0 text-accent'
-                >
+                <ArrowLink href={group.link.href as Route} className='shrink-0'>
                   {group.link.label}
                 </ArrowLink>
               </div>

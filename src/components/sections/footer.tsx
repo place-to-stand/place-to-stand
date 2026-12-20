@@ -21,7 +21,6 @@ async function currentYear() {
 }
 
 const LINK = 'link-nav'
-const FINE_LINK = 'link-nav'
 
 const LEGAL = [
   { href: '/privacy' as const, label: 'Privacy' },
@@ -52,101 +51,99 @@ const PROFILES = [
 ]
 
 /**
- * Footer on the 12-column grid, every column left-aligned and built the same
- * way: a lime label, then links or a short form. The phone and street address
- * sit with the brand, so the bar at the bottom holds only the copyright, the
- * legal links and the company's profiles (Dec 20).
+ * Footer, in two parts on the 12-column grid, all in body text with only the
+ * small group names in mono caps (Dec 20):
+ * - who we are and where to go: the name, what we do and the newsletter in
+ *   columns 1-5, the page links in columns 7-12;
+ * - the fine print under a hairline: phone and address on the left, the
+ *   company's profiles, legal links and copyright on the right.
  *
- * From 1280px: brand (3 columns), three link columns (2 each), newsletter
- * (3). Tablets and small laptops: brand beside the newsletter, then the link
- * columns in one row, Explore in two. Phones: Explore in one column, Get
- * started over Company in the other, newsletter full width.
+ * Tablets: brand beside the newsletter, the links in one row under them.
+ * Phones: one column, the links in two.
  */
 export async function Footer() {
   const year = await currentYear()
   return (
     <footer className='bg-bg-card text-text-muted'>
-      <div className='mx-auto grid w-full max-w-content grid-cols-2 gap-x-grid-1 gap-y-stack px-grid-1 py-band md:grid-cols-12 lg:px-grid-2'>
-        {/* Brand */}
-        <div className='col-span-2 flex flex-col gap-grid-1 md:order-first md:col-span-6 md:pr-grid-1 xl:col-span-3'>
-          <LogoLockup className='w-fit' />
-          <p className='max-w-sm text-base text-text-muted'>
-            Your engineering team, by the hour. Senior engineers who build
-            software you own.
-          </p>
-          <p className='type-fine'>Austin, TX &middot; Brooklyn, NY</p>
-          <ContactDetails stacked className='gap-grid-half pt-grid-half' />
+      <div className='mx-auto grid w-full max-w-content gap-grid-3 px-grid-1 py-grid-3 lg:grid-cols-12 lg:gap-x-grid-1 lg:px-grid-2 lg:py-grid-4'>
+        <div className='grid gap-grid-2 md:max-lg:grid-cols-2 md:max-lg:gap-x-grid-1 lg:col-span-5 lg:content-between'>
+          <div className='flex flex-col gap-grid-1'>
+            <LogoLockup className='w-fit' />
+            <p className='max-w-sm type-lead text-pretty'>
+              Your engineering team, by the hour. Senior engineers who build
+              software you own.
+            </p>
+          </div>
+          <FooterSubscribe />
         </div>
 
-        {/* Link columns */}
-        {FOOTER_GROUPS.map(group => (
-          <nav
-            key={group.label}
-            aria-label={group.label}
-            className='flex flex-col gap-grid-1 first-of-type:row-span-2 md:col-span-3 md:first-of-type:col-span-6 md:first-of-type:row-span-1 xl:col-span-2 xl:first-of-type:col-span-2'
-          >
-            <span className='bp-label font-mono'>{group.label}</span>
-            <ul
-              className={cn(
-                'flex flex-col gap-grid-1 xl:gap-grid-half',
-                // Tablets: the long list runs in two columns.
-                group.links.length > 4 &&
-                  'md:max-xl:grid md:max-xl:grid-flow-col md:max-xl:grid-rows-4'
-              )}
+        <div className='grid grid-cols-2 content-start gap-x-grid-1 gap-y-grid-2 md:grid-cols-3 lg:col-span-6 lg:col-start-7'>
+          {FOOTER_GROUPS.map(group => (
+            <nav
+              key={group.label}
+              aria-label={group.label}
+              className='flex flex-col gap-grid-1 first-of-type:row-span-2 md:first-of-type:row-span-1'
             >
-              {group.links.map(link => (
-                <li key={link.label}>
-                  <Link href={link.href} className={LINK}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              {group.label === 'Company' && (
-                <li>
-                  <TrackedLink
-                    href={CLIENT_PORTAL_URL}
-                    rel='nofollow'
-                    location='footer-portal'
-                    className={LINK}
-                  >
-                    Login
-                  </TrackedLink>
-                </li>
-              )}
-            </ul>
-          </nav>
-        ))}
-
-        {/* Newsletter */}
-        <div className='col-span-2 md:order-first md:col-span-6 xl:order-none xl:col-span-3'>
-          <FooterSubscribe />
+              <span className='type-fine'>{group.label}</span>
+              <ul className='flex flex-col items-start gap-grid-half'>
+                {group.links.map(link => (
+                  <li key={link.label}>
+                    <Link href={link.href} className={LINK}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+                {group.label === 'Company' && (
+                  <li>
+                    <TrackedLink
+                      href={CLIENT_PORTAL_URL}
+                      rel='nofollow'
+                      location='footer-portal'
+                      className={LINK}
+                    >
+                      Login
+                    </TrackedLink>
+                  </li>
+                )}
+              </ul>
+            </nav>
+          ))}
         </div>
       </div>
 
-      {/* Fine print: copyright, legal and company profiles on one line */}
       <div className='border-t border-border'>
-        <div className='mx-auto flex w-full max-w-content flex-col-reverse gap-grid-1 px-grid-1 py-grid-1 md:flex-row md:items-center md:justify-between lg:px-grid-2'>
-          <p className='type-fine'>
-            &copy; {FOUNDING_YEAR}&ndash;{year} Place To Stand Agency LLC
-          </p>
-          <ul className='flex flex-wrap items-center gap-x-grid-1 gap-y-grid-half'>
-            {LEGAL.map(link => (
-              <li key={link.label}>
-                <Link href={link.href} className={FINE_LINK}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            {PROFILES.map(profile => (
-              <li key={profile.name} className='self-center'>
-                <SocialIcon
-                  network={profile.network}
-                  href={profile.href}
-                  label={`Place To Stand on ${profile.name}`}
-                />
-              </li>
-            ))}
-          </ul>
+        <div className='mx-auto grid w-full max-w-content gap-grid-2 px-grid-1 py-grid-2 md:grid-cols-2 md:items-end md:gap-x-grid-1 lg:grid-cols-12 lg:px-grid-2'>
+          <div className='flex flex-col gap-grid-half text-base lg:col-span-5'>
+            <ContactDetails stacked />
+            <span>Austin, TX &middot; Brooklyn, NY</span>
+          </div>
+          <div className='flex flex-col gap-grid-1 lg:col-span-6 lg:col-start-7'>
+            <ul className='-ml-1 flex items-center gap-grid-half'>
+              {PROFILES.map(profile => (
+                <li key={profile.name}>
+                  <SocialIcon
+                    network={profile.network}
+                    href={profile.href}
+                    label={`Place To Stand on ${profile.name}`}
+                  />
+                </li>
+              ))}
+            </ul>
+            <div className='flex flex-wrap items-baseline gap-x-grid-1 gap-y-grid-half text-sm'>
+              <p>
+                &copy; {FOUNDING_YEAR}&ndash;{year} Place To Stand Agency LLC
+              </p>
+              <ul className='flex gap-grid-1'>
+                {LEGAL.map(link => (
+                  <li key={link.label}>
+                    <Link href={link.href} className={cn(LINK, 'text-sm')}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
