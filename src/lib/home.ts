@@ -6,14 +6,14 @@
  */
 
 export const HOME_HERO = {
-  sub: 'Our senior engineers build the systems behind your business and the stores in front of it. We keep building after launch, for as long as you want. You own the code and the data, with no per‑user fees.',
+  sub: 'Our senior engineers build the systems behind your business and the stores in front of it. We keep building after launch, for as long as you want. You own the code and the data, with no seat fees.',
   auditLead: 'Not ready to talk?',
 } as const
 
 export const HOME_PROOF = {
   label: 'Client Results',
   // A no-break space keeps "Hot Ones" on one line.
-  title: 'Building the Hot\u00a0Ones and Heatonist stores since 2023.',
+  title: 'Building for Heatonist since 2023, and Hot\u00a0Ones since 2025.',
   body: 'Online stores and Shopify apps for Heatonist and its long-time partner, Hot Ones. Over 1,400 changes shipped so far, and we’re still on the team.',
   links: [
     { label: 'Read the Heatonist case study', href: '/clients/heatonist' },
@@ -93,7 +93,7 @@ export const SOUND_FAMILIAR = {
       ],
       build:
         'Senior engineers who stick around. We’re able to pick up where others left off, fix what AI built, and work alongside your\u00a0developers.',
-      link: { label: 'Engineering help', href: '/platform#senior-help' },
+      link: { label: 'Senior engineers', href: '/platform#senior-help' },
       chat: {
         people: [
           { name: 'Sam', role: 'Founder' },

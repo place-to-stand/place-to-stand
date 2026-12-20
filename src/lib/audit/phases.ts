@@ -18,7 +18,7 @@ export const PHASES: Record<PhaseId, PhaseDefinition> = {
     ],
     nextSteps: [
       'Prove demand before building anything heavy',
-      'Book an hour of technical consulting to plan the first version',
+      'Book a free intro call to plan the first version',
       'Join our newsletter for what to build when you are ready',
     ],
   },

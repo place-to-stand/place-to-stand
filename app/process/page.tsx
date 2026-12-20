@@ -24,9 +24,9 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const ONCE_IT_WORKS = [
-  'If you want, we keep it running for an agreed price, with a shared channel in your Slack, Teams or Google Chat.',
-  'We teach your team to change it themselves, starting while we build.',
-  'When something else starts to hurt, we start on it.',
+  'If you want, we keep it running for an agreed price, with a monthly email and a 30-minute check-in.',
+  'We teach your team to use AI tools on their own real tasks while we build.',
+  'When you’re ready for more, we start on it.',
 ]
 
 export default function ProcessPage() {

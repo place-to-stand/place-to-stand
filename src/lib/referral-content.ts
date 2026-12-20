@@ -101,11 +101,11 @@ export const referralContent = {
       },
       {
         title: 'No surprise bills.',
-        body: 'Clients prepay blocks and see hours, tasks, and invoices live in their portal.',
+        body: 'Clients prepay blocks and see hours, tasks and invoices live in their portal.',
       },
       {
         title: 'They own the software.',
-        body: 'No per-seat fees, no subscription fees to us, no feature bloat, all their data in one place.',
+        body: 'No seat fees, no subscription fees to us, no feature bloat, all their data in one place.',
       },
     ],
   },

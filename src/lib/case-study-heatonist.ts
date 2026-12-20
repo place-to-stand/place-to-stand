@@ -11,14 +11,14 @@ export const heatonistCaseStudy = {
   company: 'Heatonist',
   title: 'Heatonist Case Study',
   description:
-    'How Place To Stand runs engineering for Heatonist and hotones.com: two busy Shopify stores, no full-time hire, and hotones.com built in under three months.',
+    'How Place To Stand became the engineering team for Heatonist and hotones.com: two busy Shopify stores, no full-time hire, and hotones.com built in under three months.',
   headline: 'Their engineering team, by the hour.',
   intro:
-    'Heatonist and its long-time partner, Hot Ones, sell hot sauce to fans everywhere. Since 2023 we’ve run engineering for both of their Shopify stores, and Heatonist pays only for the hours we work.',
+    'Heatonist and its long-time partner, Hot Ones, sell hot sauce to fans everywhere. We’ve been the engineering team for both of their Shopify stores, heatonist.com since 2023 and hotones.com since 2025, and Heatonist pays only for the hours we work.',
   /** Words in `intro` that link out, once. */
   introLink: { text: 'Hot Ones', href: 'https://hotones.com' },
   stats: [
-    { value: '3.5 yrs', label: 'Running engineering since April 2023' },
+    { value: '3.5 yrs', label: 'Their engineering team since April 2023' },
     { value: '1,400+', label: 'Changes shipped' },
     { value: '< 3 mo', label: 'To build and launch hotones.com' },
   ],

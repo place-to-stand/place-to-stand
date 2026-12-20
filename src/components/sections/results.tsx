@@ -20,7 +20,7 @@ export function ResultsSection() {
       <div className='grid items-center gap-stack lg:grid-cols-12 lg:gap-x-grid-1'>
         <Reveal index={0} className='flex flex-col gap-stack lg:col-span-6'>
           <SectionHeading
-            label='Case Study · Hot Ones & Heatonist'
+            label='Case Study · Heatonist'
             title={cs.headline}
             intro={cs.intro}
           />

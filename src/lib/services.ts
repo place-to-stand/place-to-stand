@@ -49,7 +49,7 @@ export const services: Service[] = [
   },
   {
     slug: 'senior-help',
-    title: 'Senior help for your team',
+    title: 'Senior engineers for your team',
     tagline: 'Someone senior beside the team you have',
     description:
       'For teams that already have code, and sometimes developers, and need someone senior beside them.',
@@ -66,13 +66,13 @@ export const services: Service[] = [
     title: 'Managed services',
     tagline: 'We keep it running after launch',
     description:
-      'Security updates, error and speed checks, analytics and SEO reports, data checks and a weekly email, with a shared channel in Slack, Teams, Google Chat or Discord.',
+      'Uptime and security checks, updates tested before they go live, and fixes for what we find, with a monthly email and a 30-minute check-in.',
     icon: 'ServerCog',
     features: [
-      'Security updates, error and speed checks',
-      'Analytics and SEO reports',
-      'Data checks and a weekly email',
-      'A shared channel where your team already works',
+      'Uptime, sign-in and security checks',
+      'Updates tested before they go live',
+      'Fixes for what the checks find',
+      'A monthly email and a 30-minute check-in',
     ],
   },
   {

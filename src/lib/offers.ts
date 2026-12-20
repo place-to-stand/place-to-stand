@@ -32,7 +32,7 @@ export const PLATFORM_HEADER = {
   label: 'Platform',
   title: 'Software you own, built around how you work.',
   intro:
-    'One team, three kinds of work: systems that run the business, stores that sell, and senior help for teams that already write code. Each piece works on its own, and they all share one home for your data.',
+    'One team, three kinds of work: systems that run the business, stores that sell, and senior engineers for teams that already write code. Each piece works on its own, and they all share one home for your data.',
 }
 
 /** "Your data, ready for AI" on Platform (approved Nov 13). */
@@ -282,26 +282,26 @@ export const AFTER_LAUNCH_INTRO =
 export const AFTER_LAUNCH = [
   {
     name: 'Managed services',
-    body: 'We keep it running: security updates, error and speed checks, analytics and SEO reports, data checks, a weekly email, and a shared channel in Slack, Teams, Google Chat or Discord. Ask us for a price.',
+    body: 'We keep it running: uptime and security checks, updates tested before they go live, and fixes for what we find. You get a monthly email and a 30-minute check-in. Ask us for a price.',
   },
   {
     name: 'Training',
     body: 'We teach your team to use AI tools on their own real tasks while we build.',
   },
   {
-    name: 'The next fix',
-    body: 'When something else starts to hurt, we start on it.',
+    name: 'Keep building',
+    body: 'When you’re ready for more, we start on it.',
   },
 ]
 
 /** The billing promise under the steps on Home (approved Nov 13). */
 export const BILLING =
-  'You pay for people’s time, nothing else. Hours come in prepaid blocks, five to start, and they never expire. AI costs nothing extra, and neither do features our portal already has. Walk away any time.'
+  'You pay for people’s time, nothing else. Hours come in prepaid blocks, with a five-hour minimum to start, and they never expire. AI costs nothing extra, and neither do features our portal already has. Walk away any time.'
 
 /** "How you pay" on Process (approved Nov 13). */
 export const PAYMENT = {
   title: 'You pay for people’s time. Nothing else.',
-  body: 'We bill only for the hours a person spends on your work. Hours come in prepaid blocks, five to start, and they never expire. AI tools and agents cost nothing extra, and neither do features our portal already has: you pay only for the time to set them up and shape them. No contract. Walk away any time.',
+  body: 'We bill only for the hours a person spends on your work. Hours come in prepaid blocks, with a five-hour minimum to start, and they never expire. AI tools and agents cost nothing extra, and neither do features our portal already has: you pay only for the time to set them up and shape them. No contract. Walk away any time.',
 }
 
 export const FAQ = [
@@ -336,7 +336,7 @@ export const FAQ = [
   },
   {
     q: 'What happens after launch?',
-    a: 'You choose. If you want, we keep it running for an agreed price, with a shared channel for your team. We can teach your team to change it, and we start the next fix when you’re ready. Either way, we’re always an email or a message away.',
+    a: 'You choose. If you want, we keep it running for an agreed price, with a monthly email and a 30-minute check-in. We can teach your team to use AI tools on their own work, and we keep building when you’re ready for more. Either way, we’re always an email or a message away.',
   },
   {
     q: 'Can I leave?',
