@@ -12,6 +12,10 @@ export const MANAGED_HEADER = {
     'Monitoring, upkeep and security fixes for web apps in production. You ship features. We watch the site, keep it current and fix what breaks, for a flat monthly fee.',
 }
 
+/** The search description: the hero line, shorter, with the free review. */
+export const MANAGED_DESCRIPTION =
+  'Monitoring, upkeep and security fixes for web apps in production. We keep it current and fix what breaks, for a flat monthly fee. The first code review is free.'
+
 export const MANAGED_GET = {
   title: 'What you get',
   items: [
@@ -112,8 +116,8 @@ export const MANAGED_START = {
   title: 'How it starts',
   steps: [
     {
-      title: 'Code review',
-      body: 'We read your code and tell you plainly if anything worries us.',
+      title: 'Free code review',
+      body: 'Before you sign up, we read your code and tell you plainly if anything worries us.',
     },
     {
       title: 'Setup',
@@ -142,5 +146,5 @@ export const MANAGED_FIT = {
 export const MANAGED_CTA = {
   title: 'Want a second set of eyes on your app?',
   description:
-    'Book 30 minutes. We’ll talk through your stack and what you need, and tell you which plan fits.',
+    'Book 30 minutes. We’ll talk through your stack and what you need, and tell you which plan fits. The first code review is free.',
 }

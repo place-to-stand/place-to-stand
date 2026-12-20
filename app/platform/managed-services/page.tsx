@@ -16,13 +16,14 @@ import { JsonLd } from '@/src/components/seo/json-ld'
 import { managedServicesJsonLd } from '@/src/lib/structured-data'
 import {
   MANAGED_CTA,
+  MANAGED_DESCRIPTION,
   MANAGED_HEADER,
   MANAGED_SERVICES_PATH,
 } from '@/src/lib/managed-services'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Managed services for web apps',
-  description: MANAGED_HEADER.intro,
+  description: MANAGED_DESCRIPTION,
   path: MANAGED_SERVICES_PATH,
 })
 
