@@ -1,3 +1,5 @@
+import type { Message } from '@/src/components/patterns/message-card'
+
 /**
  * Home page copy (approved Nov 13). The hero, steps, ownership and closing
  * band keep their copy in their own components and src/lib/offers.ts; this
@@ -27,85 +29,111 @@ export const SOUND_FAMILIAR = {
   title: 'These sound familiar? It’s time to call.',
   intro:
     'Stop bending your business to fit your software. Each of these could be holding you back. None of them have to stay that way.',
-  // Each group is shown as a team chat (Nov 15): made-up first names and
-  // roles, times and reactions; the quotes are the messages, in order.
+  // Each group is three separate messages (Dec 20), every one from its own
+  // made-up person; the words are unchanged from the chats they were in.
   // No-break spaces keep "can’t do" and "for us" together.
   groups: [
     {
       name: 'In the back office',
-      quotes: [
-        'We run this on spreadsheets and it’s breaking.',
-        'We pay for five tools that don’t talk to each\u00a0other.',
-        'I have all this data and still can’t answer one simple question about my business.',
+      messages: [
+        {
+          name: 'Dana',
+          role: 'Ops lead',
+          text: 'We run this on spreadsheets and it’s breaking.',
+          reactions: [['😩', 2]],
+        },
+        {
+          name: 'Marcus',
+          role: 'Finance',
+          text: 'We pay for five tools that don’t talk to each\u00a0other.',
+          reactions: [['💯', 3]],
+        },
+        {
+          name: 'Rachel',
+          role: 'Owner',
+          text: 'I have all this data and still can’t answer one simple question about my business.',
+        },
       ],
       build:
         'One system for the work behind the scenes, built around how you work, with all your data in one place. We run Place To Stand on it ourselves.',
       link: { label: 'Run your business', href: '/platform#run' },
-      chat: {
-        people: [
-          { name: 'Dana', role: 'Ops lead' },
-          { name: 'Marcus', role: 'Finance' },
-          { name: 'Rachel', role: 'Owner' },
-        ],
-        messages: [
-          { by: 0, time: '9:12 AM', reactions: [['😩', 2]] },
-          { by: 1, time: '9:14 AM', reactions: [['💯', 3]] },
-          { by: 2, time: '9:31 AM' },
-        ],
-        newBefore: 2,
-      },
     },
     {
       name: 'In your store',
-      quotes: [
-        'Our Shopify store can’t\u00a0do the thing we need.',
-        'Orders come in by DM, text and phone, and we lose track of them.',
-        'Off-the-shelf store tools weren’t built to sell what we sell.',
+      messages: [
+        {
+          name: 'Priya',
+          role: 'Marketing',
+          text: 'Our Shopify store can’t\u00a0do the thing we need.',
+          reactions: [['👀', 4]],
+        },
+        {
+          name: 'Leo',
+          role: 'Support',
+          text: 'Orders come in by DM, text and phone, and we lose track of them.',
+          reactions: [
+            ['😩', 1],
+            ['🙃', 2],
+          ],
+        },
+        {
+          name: 'Elena',
+          role: 'Merchandising',
+          text: 'Off-the-shelf store tools weren’t built to sell what we sell.',
+        },
       ],
       build:
         'A store built around what you sell, on Shopify when it fits and custom when it doesn’t. Every order lands in one place, however it came in.',
       link: { label: 'Sell online', href: '/platform#sell' },
-      chat: {
-        people: [
-          { name: 'Priya', role: 'Marketing' },
-          { name: 'Leo', role: 'Support' },
-        ],
-        messages: [
-          { by: 0, time: '2:03 PM', reactions: [['👀', 4]] },
-          {
-            by: 1,
-            time: '2:05 PM',
-            reactions: [
-              ['😩', 1],
-              ['🙃', 2],
-            ],
-          },
-          { by: 0, time: '2:09 PM', replies: 2 },
-        ],
-      },
     },
     {
       name: 'On the tech side',
-      quotes: [
-        'We need a developer but can’t hire one full\u2011time.',
-        'Someone built this for\u00a0us and disappeared.',
-        'We built it with AI and now it keeps breaking.',
+      messages: [
+        {
+          name: 'Sam',
+          role: 'Founder',
+          text: 'We need a developer but can’t hire one full\u2011time.',
+          reactions: [['🙏', 1]],
+        },
+        {
+          name: 'Jordan',
+          role: 'Head of ops',
+          text: 'Someone built this for\u00a0us and disappeared.',
+          reactions: [['😬', 5]],
+        },
+        {
+          name: 'Owen',
+          role: 'Product',
+          text: 'We built it with AI and now it keeps breaking.',
+        },
       ],
       build:
         'Senior engineers who stick around. We’re able to pick up where others left off, fix what AI built, and work alongside your\u00a0developers.',
       link: { label: 'Senior engineers', href: '/platform#senior-help' },
-      chat: {
-        people: [
-          { name: 'Sam', role: 'Founder' },
-          { name: 'Jordan', role: 'Head of ops' },
-        ],
-        messages: [
-          { by: 0, time: '4:40 PM', reactions: [['🙏', 1]] },
-          { by: 1, time: '4:42 PM', reactions: [['😬', 5]] },
-          { by: 0, time: '4:47 PM' },
-        ],
-        typing: 1,
-      },
+    },
+  ] as {
+    name: string
+    messages: Message[]
+    build: string
+    link: { label: string; href: string }
+  }[],
+}
+
+/** Two clients in their own words: excerpts from our public Google reviews
+ *  (read Nov 15, 2026), trimmed with an ellipsis where marked. Their own
+ *  section, after Client Results (Dec 20). */
+export const CLIENT_QUOTES = {
+  label: 'What Clients Say',
+  picks: [
+    {
+      text: 'They ask the right questions, understand not just what needs to be built, but why… It genuinely feels like they’re part of our team rather than an outside company.',
+      name: 'Dan A.',
+      url: 'https://share.google/UdDwjx0vGokNHla8f',
+    },
+    {
+      text: 'Jason and Kris have been fantastic to work with… always responsive and willing to jump on a call to help us find the best solutions.',
+      name: 'Eric C.',
+      url: 'https://share.google/RxyKMm1HU8hyCZ0jo',
     },
   ],
 } as const
@@ -121,24 +149,6 @@ export const WHO_YOU_WORK_WITH_HOME = {
     'Kris Crawford':
       'Designed physical systems built to last decades; now he builds software that holds up just as well. After ten years running his own businesses, he knows what yours needs.',
   } as Record<string, string>,
-  /** Excerpts from our public Google reviews (read Nov 15, 2026; 5.0 from
-   *  9 reviews, all 5 stars). The reviewers' own words, trimmed with an
-   *  ellipsis where marked. */
-  reviews: {
-    url: 'https://share.google/zRPxFMqfA8RshzAjR',
-    picks: [
-      {
-        text: 'They ask the right questions, understand not just what needs to be built, but why… It genuinely feels like they’re part of our team rather than an outside company.',
-        name: 'Dan A.',
-        url: 'https://share.google/UdDwjx0vGokNHla8f',
-      },
-      {
-        text: 'Jason and Kris have been fantastic to work with… always responsive and willing to jump on a call to help us find the best solutions.',
-        name: 'Eric C.',
-        url: 'https://share.google/RxyKMm1HU8hyCZ0jo',
-      },
-    ],
-  },
 } as const
 
 /** Home's "How it works" intro: moved here from "Who you work with" (Nov 15)

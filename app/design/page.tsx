@@ -36,7 +36,8 @@ import Image from 'next/image'
 import { DesignIndex } from './_components/design-index'
 import { DesignGroup, DesignSection, Specimen } from './_components/specimen'
 import { SplitSection } from '@/src/components/patterns/split-section'
-import { TeamChat } from '@/src/components/patterns/team-chat'
+import { MessageCard } from '@/src/components/patterns/message-card'
+import { SOUND_FAMILIAR } from '@/src/lib/home'
 import { Quote } from '@/src/components/patterns/quote'
 import { RuledLabel } from '@/src/components/patterns/ruled-label'
 import {
@@ -97,7 +98,6 @@ const TYPE = [
   {
     cls: 'type-voice',
     sample: '“We run this on spreadsheets and it’s breaking.”',
-    proposed: true,
   },
   { cls: 'type-lead', sample: 'Reading text one step up, in the text color.' },
   { cls: 'type-intro', sample: 'The paragraph under a page or section title.' },
@@ -675,36 +675,14 @@ export default function DesignPage() {
           <DesignSection
             id='chat'
             label='Patterns'
-            title='Team chat'
-            when='A short team chat in our own plain chat UI, for showing what people say at work (Home’s warning signs). Where it happens on top, then messages with initials, name, role and time; reactions, replies, a New divider and a typing line are optional. On first view the messages arrive one by one at the bottom and push the earlier ones up, as in Slack.'
+            title='Message card'
+            when='One thing somebody at work says, standing on its own (Home’s warning signs): a block portrait, name, role, the words, and reactions on the card’s bottom edge that you can add to. Never in a window, with times, or two from one person, so it doesn’t read as a conversation.'
           >
-            <Specimen
-              names={['TeamChat', 'BlockAvatar']}
-              note='the fix sits under it'
-            >
-              <div className='flex max-w-md flex-col gap-grid-1'>
-                <TeamChat
-                  label='In your store'
-                  people={[
-                    { name: 'Priya', role: 'Marketing' },
-                    { name: 'Leo', role: 'Support' },
-                  ]}
-                  messages={[
-                    {
-                      by: 0,
-                      time: '2:03 PM',
-                      text: 'Our Shopify store can’t do the thing we need.',
-                      reactions: [['👀', 4]],
-                    },
-                    {
-                      by: 1,
-                      time: '2:05 PM',
-                      text: 'Orders come in by DM, text and phone, and we lose track of them.',
-                    },
-                  ]}
-                  newBefore={1}
-                  typing={0}
-                />
+            <Specimen names={['MessageCard', 'BlockAvatar']}>
+              <div className='flex max-w-md flex-col gap-grid-2'>
+                <ul>
+                  <MessageCard message={SOUND_FAMILIAR.groups[1].messages[0]} />
+                </ul>
                 <div className='flex flex-wrap gap-grid-half'>
                   {BLOCK_AVATAR_NAMES.map(name => (
                     <span
@@ -717,11 +695,6 @@ export default function DesignPage() {
                       </span>
                     </span>
                   ))}
-                </div>
-                <div className='flex flex-col gap-grid-half px-grid-1'>
-                  <p className='text-base text-text'>
-                    Custom stores and marketplaces, on Shopify when it fits.
-                  </p>
                 </div>
               </div>
             </Specimen>
@@ -766,7 +739,7 @@ export default function DesignPage() {
             id='cards'
             label='Sections'
             title='Steps'
-            when='The steps in their Home variant: five cards, with how billing works under them.'
+            when='The steps in their Home variant: five steps on one line, with how billing works under them.'
           >
             <Specimen
               names={['StepsSection', 'showBilling']}

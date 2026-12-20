@@ -1,6 +1,7 @@
 import { Hero } from '@/src/components/sections/hero'
 import { ClientLogosSection } from '@/src/components/sections/client-logos-section'
 import { ProofSection } from '@/src/components/sections/proof'
+import { ClientQuotesSection } from '@/src/components/sections/client-quotes'
 import { SoundFamiliarSection } from '@/src/components/sections/sound-familiar'
 import { WhoYouWorkWithSection } from '@/src/components/sections/who-you-work-with'
 import { StepsSection } from '@/src/components/sections/process'
@@ -28,6 +29,7 @@ export function HomeTemplate() {
       </Band>
       <Band tone='light'>
         <ProofSection />
+        <ClientQuotesSection />
       </Band>
       <Band tone='dark'>
         <SoundFamiliarSection />

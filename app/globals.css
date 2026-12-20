@@ -138,7 +138,7 @@
   :root {
     --nav-height: 65px;
     --space-page-top: 48px;
-    --space-section: 144px;
+    --space-section: 120px;
     --space-edge: 96px;
     --space-header: 72px;
     --space-callout: 48px;
@@ -248,10 +248,9 @@
   font-weight: 300;
   line-height: 1.35;
   letter-spacing: -0.01em;
-  text-indent: -0.4em;
-  text-wrap: balance;
+  text-wrap: pretty;
   color: var(--color-text);
-  @media (width >= 48rem) {
+  @media (width >= 80rem) {
     font-size: 1.75rem; /* 28 */
   }
 }
@@ -537,7 +536,7 @@ main {
   }
 }
 
-/* A reaction count's bump when it changes (TeamChat). */
+/* A reaction count's bump when it changes (MessageCard). */
 @keyframes chip-bump {
   0% {
     transform: translateY(0);

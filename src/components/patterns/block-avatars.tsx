@@ -1,5 +1,5 @@
 /**
- * Tiny geometric portraits for the made-up people in TeamChat: built from
+ * Tiny geometric portraits for the made-up people in MessageCard: built from
  * basic shapes on a square tile (a circle head, rounded hair shapes,
  * rounded shoulders) on a gray tile, flat fills, no outlines or gradients, and no facial
  * features: people differ by hair and skin. Simple and friendly, not
@@ -24,7 +24,7 @@ const SHIRT = {
   light: '#e8e6e3', // text
 }
 
-/** Who looks like what. Sam appears twice and keeps one face. */
+/** Who looks like what. One person per message. */
 const LOOKS: Record<string, Look> = {
   Dana: { skin: '#c68a62', hair: '#24170f', style: 'long', shirt: SHIRT.ink },
   Marcus: {
@@ -48,6 +48,8 @@ const LOOKS: Record<string, Look> = {
     style: 'curly',
     shirt: SHIRT.slate,
   },
+  Elena: { skin: '#d9a07a', hair: '#4a2a1a', style: 'bun', shirt: SHIRT.light },
+  Owen: { skin: '#e6b795', hair: '#7a4a28', style: 'short', shirt: SHIRT.coal },
 }
 
 // On a 32x32 tile: head circle at (16, 14) r 7, shoulders below.

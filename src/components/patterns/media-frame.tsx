@@ -26,12 +26,17 @@ const WIDE_FROM = {
   lg: 'lg:aspect-[21/9]',
 } as const
 
+/** portrait people shots that go square from md to lg, where they run across
+ *  a card in a pair (Home's founders). */
+const SQUARE_ON_TABLETS = 'md:max-lg:aspect-square'
+
 export type MediaShape = keyof typeof SHAPE
 
 type Props<T extends ElementType> = {
   as?: T
   shape: MediaShape
   wideFrom?: keyof typeof WIDE_FROM
+  squareOnTablets?: boolean
   className?: string
   children: ReactNode
 } & Omit<ComponentPropsWithoutRef<T>, 'as' | 'className' | 'children'>
@@ -40,6 +45,7 @@ export function MediaFrame<T extends ElementType = 'div'>({
   as,
   shape,
   wideFrom,
+  squareOnTablets = false,
   className,
   children,
   ...props
@@ -51,6 +57,7 @@ export function MediaFrame<T extends ElementType = 'div'>({
         'relative overflow-hidden bg-bg-card',
         SHAPE[shape],
         wideFrom && WIDE_FROM[wideFrom],
+        squareOnTablets && SQUARE_ON_TABLETS,
         className
       )}
       {...props}

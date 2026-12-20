@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { cn } from '@/src/lib/utils'
 
 /**
  * A client's words: a large opening quote mark in the accent line color
@@ -14,23 +15,35 @@ export function Quote({
   name,
   source,
   rating,
+  size = 'body',
 }: {
   text: string
   name: string
   /** Stars out of five, e.g. from a review. */
   rating?: number
+  /** body: regular text. voice: large and light, for a section of quotes. */
+  size?: 'body' | 'voice'
   /** Shown after the name, e.g. a link to the original review. */
   source?: ReactNode
 }) {
   return (
-    <figure className='flex flex-col gap-grid-half'>
+    <figure
+      className={cn(
+        'flex flex-col',
+        size === 'voice' ? 'gap-grid-1' : 'gap-grid-half'
+      )}
+    >
       <span
         aria-hidden
         className='-mb-1 h-grid-half type-item-title leading-none text-accent-line'
       >
         &ldquo;
       </span>
-      <blockquote className='text-base text-text'>{text}</blockquote>
+      <blockquote
+        className={size === 'voice' ? 'type-voice' : 'text-base text-text'}
+      >
+        {text}
+      </blockquote>
       <figcaption className='flex flex-wrap items-baseline gap-x-2 gap-y-1'>
         <span className='type-fine text-text'>{name}</span>
         {rating !== undefined && (
