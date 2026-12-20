@@ -26,7 +26,8 @@ type LegalSectionProps = {
   children: ReactNode
 }
 
-/** One numbered clause, using the same row-number gutter as the audit list. */
+/** One numbered clause, using the same row-number gutter as the audit list.
+ *  The rule runs full width; the words keep a readable measure. */
 export function LegalSection({ index, title, children }: LegalSectionProps) {
   return (
     <RuledRow
@@ -38,7 +39,7 @@ export function LegalSection({ index, title, children }: LegalSectionProps) {
       </span>
       <div className='flex flex-col gap-grid-half'>
         <h2 className='type-card-title'>{title}</h2>
-        <div className='flex flex-col gap-grid-half text-base text-text-muted'>
+        <div className='flex max-w-3xl flex-col gap-grid-half text-base text-text-muted'>
           {children}
         </div>
       </div>

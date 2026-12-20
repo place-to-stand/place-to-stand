@@ -40,7 +40,7 @@ export default function AboutPage() {
       <Band tone='light'>
         {/* One full-width row per founder, the same alternating pattern as
             the Clients page: a big photo on one side, the person on the
-            other, switching sides each row on large screens. */}
+            other, switching sides each row from tablets up. */}
         {team.map((member, index) => {
           const flipped = index % 2 === 1
           return (
@@ -48,15 +48,16 @@ export default function AboutPage() {
               <article
                 id={member.name.toLowerCase().replace(/\s+/g, '-')}
                 className={cn(
-                  'scroll-mt-24 gap-y-grid-2 lg:items-center',
-                  ALT_ROW
+                  'scroll-mt-24 gap-y-grid-2 md:items-center',
+                  ALT_ROW,
+                  'md:grid-cols-12'
                 )}
               >
                 <MediaFrame
                   shape='person'
                   className={cn(
-                    'lg:col-span-5 lg:row-start-1',
-                    flipped ? 'lg:col-start-8' : 'lg:col-start-1'
+                    'md:col-span-5 md:row-start-1',
+                    flipped ? 'md:col-start-8' : 'md:col-start-1'
                   )}
                 >
                   <Image
@@ -64,14 +65,14 @@ export default function AboutPage() {
                     alt={`${member.name}, ${member.title}`}
                     fill
                     loading='eager'
-                    sizes='(min-width: 1440px) 552px, (min-width: 1024px) 40vw, 100vw'
+                    sizes='(min-width: 1440px) 552px, (min-width: 768px) 40vw, 100vw'
                     className='object-cover'
                   />
                 </MediaFrame>
                 <div
                   className={cn(
-                    'flex flex-col gap-stack lg:col-span-7 lg:row-start-1',
-                    flipped ? 'lg:col-start-1' : 'lg:col-start-6'
+                    'flex flex-col gap-stack md:col-span-7 md:row-start-1',
+                    flipped ? 'md:col-start-1' : 'md:col-start-6'
                   )}
                 >
                   <div className='flex flex-col gap-intro'>
