@@ -344,10 +344,10 @@ raw pieces. The tone is exported on the component (`StepsSection.tone`).
 
 Header, footer and the audit tool also live in `sections/`.
 
-The footer has two parts with a hairline between them. Above: the logo, the one-line description and the newsletter
-on the left, three groups of links on the right, each under a `type-fine` name. Below: phone and address on the left,
-profile icons, copyright and the legal links on the right. Links are `link-nav`; the newsletter button is the quiet
-outline one, so the page's lime stays with Book a call.
+The footer keeps four even columns from top to bottom. The logo, the one-line description (`type-voice`), phone and
+address take the left half, the newsletter the right. The page links follow, Explore split over two columns so no
+list runs long. One line of copyright, legal links and profiles closes it, under a hairline. Phones stack it all, with the
+links in two columns.
 
 ## 6. Templates
 

@@ -13,7 +13,7 @@ export function FooterSubscribe() {
   const { state, onSubmit, isPending } = useSubscribe('footer')
 
   return (
-    <div className='flex w-full max-w-md flex-col gap-grid-1'>
+    <div className='flex w-full flex-col gap-grid-1'>
       <span className='type-fine'>Newsletter</span>
       {state.status === 'success' ? (
         <p className='text-base text-text' role='status'>
@@ -48,7 +48,10 @@ export function FooterSubscribe() {
             </Button>
           </div>
           {state.status === 'error' && <FieldError>{state.message}</FieldError>}
-          <p id='footer-subscribe-consent' className='text-sm text-text-muted'>
+          <p
+            id='footer-subscribe-consent'
+            className='text-sm text-balance text-text-muted'
+          >
             New posts and occasional marketing email. Unsubscribe any time.{' '}
             <Link href='/privacy' className='link-inline'>
               Privacy

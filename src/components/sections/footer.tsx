@@ -51,41 +51,48 @@ const PROFILES = [
 ]
 
 /**
- * Footer, in two parts on the 12-column grid, all in body text with only the
- * small group names in mono caps (Dec 20):
- * - who we are and where to go: the name, what we do and the newsletter in
- *   columns 1-5, the page links in columns 7-12;
- * - the fine print under a hairline: phone and address on the left, the
- *   company's profiles, legal links and copyright on the right.
+ * Footer, on four even columns from top to bottom (Dec 20), so every edge
+ * lines up:
+ * - who we are, in the light reading face under a page that ends in bold,
+ *   with phone and address; the newsletter takes the right half;
+ * - the page links, the long list split in two so none runs long;
+ * - one line of fine print: copyright, legal links, profiles.
  *
- * Tablets: brand beside the newsletter, the links in one row under them.
- * Phones: one column, the links in two.
+ * Only the group names are in mono caps. Phones: one column, the links in
+ * two.
  */
 export async function Footer() {
   const year = await currentYear()
   return (
     <footer className='bg-bg-card text-text-muted'>
-      <div className='mx-auto grid w-full max-w-content gap-grid-3 px-grid-1 py-grid-3 lg:grid-cols-12 lg:gap-x-grid-1 lg:px-grid-2 lg:py-grid-4'>
-        <div className='grid gap-grid-2 md:max-lg:grid-cols-2 md:max-lg:gap-x-grid-1 lg:col-span-5 lg:content-between'>
+      <div className='mx-auto flex w-full max-w-content flex-col gap-grid-3 px-grid-1 pt-grid-3 pb-grid-2 lg:px-grid-2 lg:pt-grid-4'>
+        <div className='grid gap-x-grid-1 gap-y-grid-2 md:grid-cols-2'>
           <div className='flex flex-col gap-grid-1'>
             <LogoLockup className='w-fit' />
-            <p className='max-w-sm type-lead text-balance'>
+            <p className='max-w-lg type-voice text-balance text-text'>
               A founder-led software agency in Austin and Brooklyn. Senior
               engineers who build software you own.
             </p>
+            <ContactDetails stacked />
           </div>
           <FooterSubscribe />
         </div>
 
-        <div className='grid grid-cols-2 content-start gap-x-grid-1 gap-y-grid-2 md:grid-cols-3 lg:col-span-6 lg:col-start-7'>
+        <div className='grid grid-cols-2 gap-x-grid-1 gap-y-grid-2 md:grid-cols-4'>
           {FOOTER_GROUPS.map(group => (
             <nav
               key={group.label}
               aria-label={group.label}
-              className='flex flex-col gap-grid-1 first-of-type:row-span-2 md:first-of-type:row-span-1'
+              className='flex flex-col gap-grid-1 first-of-type:row-span-2 md:first-of-type:col-span-2 md:first-of-type:row-span-1'
             >
               <span className='type-fine'>{group.label}</span>
-              <ul className='flex flex-col items-start gap-grid-half'>
+              <ul
+                className={cn(
+                  'grid justify-items-start gap-x-grid-1 gap-y-grid-half',
+                  group.links.length > 4 &&
+                    'md:grid-flow-col md:grid-cols-2 md:grid-rows-4'
+                )}
+              >
                 {group.links.map(link => (
                   <li key={link.label}>
                     <Link href={link.href} className={LINK}>
@@ -109,40 +116,31 @@ export async function Footer() {
             </nav>
           ))}
         </div>
-      </div>
 
-      <div className='border-t border-border'>
-        <div className='mx-auto grid w-full max-w-content gap-grid-2 px-grid-1 py-grid-2 md:grid-cols-2 md:items-end md:gap-x-grid-1 lg:grid-cols-12 lg:px-grid-2'>
-          <div className='flex flex-col gap-grid-half text-base lg:col-span-5'>
-            <ContactDetails stacked />
-          </div>
-          <div className='flex flex-col gap-grid-1 lg:col-span-6 lg:col-start-7'>
-            <ul className='-ml-1 flex items-center gap-grid-half'>
-              {PROFILES.map(profile => (
-                <li key={profile.name}>
-                  <SocialIcon
-                    network={profile.network}
-                    href={profile.href}
-                    label={`Place To Stand on ${profile.name}`}
-                  />
-                </li>
-              ))}
-            </ul>
-            <div className='flex flex-wrap items-baseline gap-x-grid-1 gap-y-grid-half text-sm'>
-              <p>
-                &copy; {FOUNDING_YEAR}&ndash;{year} Place To Stand Agency LLC
-              </p>
-              <ul className='flex gap-grid-1'>
-                {LEGAL.map(link => (
-                  <li key={link.label}>
-                    <Link href={link.href} className={cn(LINK, 'text-sm')}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        <div className='grid gap-x-grid-1 gap-y-grid-half border-t border-border pt-grid-1 text-sm md:grid-cols-4 md:items-center'>
+          <p className='md:col-span-2'>
+            &copy; {FOUNDING_YEAR}&ndash;{year} Place To Stand Agency LLC
+          </p>
+          <ul className='flex gap-grid-1'>
+            {LEGAL.map(link => (
+              <li key={link.label}>
+                <Link href={link.href} className={cn(LINK, 'text-sm')}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className='-ml-1 flex items-center gap-grid-half max-md:order-first'>
+            {PROFILES.map(profile => (
+              <li key={profile.name}>
+                <SocialIcon
+                  network={profile.network}
+                  href={profile.href}
+                  label={`Place To Stand on ${profile.name}`}
+                />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

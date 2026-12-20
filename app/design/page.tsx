@@ -857,7 +857,7 @@ export default function DesignPage() {
             id='cta-band'
             label='Sections'
             title='Closing band'
-            when='Last in every page’s main: one line in the largest type on the page, full width over the dots, with its button at the end of the line (under it below a laptop). No box, no corner marks. Default title “Tell us where it hurts most.” with Book a call and “or send us a note”; pass secondary for a second button in place of the note line. The footer below this page is the real footer.'
+            when='Last in every page’s main: one line in the largest type on the page, full width over the dots, with its button right under the line. No box, no corner marks. Default title “Tell us where it hurts most.” with Book a call and “or send us a note”; pass secondary for a second button in place of the note line. The footer below this page is the real footer.'
           >
             <Specimen
               names={['CtaBand', 'ClosingBand']}
