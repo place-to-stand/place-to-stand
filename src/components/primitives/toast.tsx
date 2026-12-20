@@ -32,9 +32,11 @@ function ToastViewport({
   ...props
 }: Part<typeof ToastPrimitive.Viewport>) {
   return (
+    // Clicks pass through the empty area: it lies over the header's corner, so
+    // without this it covers Login and Book a call. Each toast takes its own.
     <ToastPrimitive.Viewport
       className={cn(
-        'fixed top-0 right-0 z-(--z-toast) flex max-h-screen w-full flex-col gap-grid-half p-grid-half sm:top-grid-half sm:right-grid-half sm:w-[380px]',
+        'pointer-events-none fixed top-0 right-0 z-(--z-toast) flex max-h-screen w-full flex-col gap-grid-half p-grid-half sm:top-grid-half sm:right-grid-half sm:w-[380px]',
         className
       )}
       {...props}
