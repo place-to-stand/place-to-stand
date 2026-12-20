@@ -33,7 +33,12 @@ export function ClientFontsScope({
     return () => observer.disconnect()
   }, [])
   return (
-    <div ref={ref} className={`${className ?? ''} ${near ? CLIENT_FONTS : ''}`}>
+    <div
+      ref={ref}
+      // Read by scripts/visual.mjs, which waits for the fonts.
+      data-client-fonts={near ? 'on' : 'waiting'}
+      className={`${className ?? ''} ${near ? CLIENT_FONTS : ''}`}
+    >
       {children}
     </div>
   )

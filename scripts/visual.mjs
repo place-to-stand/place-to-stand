@@ -163,6 +163,22 @@ for (const width of WIDTHS) {
         'img:not([src*="/logos/"]), video, iframe { visibility: hidden !important }'
       document.head.append(style)
     })
+    // Home's client widgets fetch their own fonts once they come near the
+    // screen. On a busy machine the scroll above can pass them before the page
+    // is listening, so go there and wait for the fonts to be on.
+    if (await page.$('[data-client-fonts]')) {
+      await page.evaluate(() =>
+        document
+          .querySelector('[data-client-fonts]')
+          .scrollIntoView({ behavior: 'instant' })
+      )
+      await page.waitForSelector('[data-client-fonts="on"]', { timeout: 20000 })
+      await page.evaluate(async () => {
+        await new Promise(r => requestAnimationFrame(() => r()))
+        await document.fonts.ready
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      })
+    }
     await new Promise(r => setTimeout(r, 400))
     const shot = Buffer.from(
       await page.screenshot({ fullPage: true, type: 'webp', quality: 90 })
