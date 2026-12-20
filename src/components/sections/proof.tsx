@@ -39,6 +39,13 @@ const PANEL_H = 19
 const MARGIN = 2
 const COL = (PANEL_W - 2 * MARGIN - 11) / 12
 const g = (n: number) => `calc(${n} * 100cqw / ${PANEL_W})`
+/** A piece on the tablet panel: left, top and width in its own units. */
+const TABLET_W = 30
+const t = (left: number, top: number, width: number) => ({
+  left: `calc(${left} * 100cqw / ${TABLET_W})`,
+  top: `calc(${top} * 100cqw / ${TABLET_W})`,
+  width: `calc(${width} * 100cqw / ${TABLET_W})`,
+})
 /** Left edge of column k (1-12), in g. */
 const colX = (k: number) => MARGIN + (k - 1) * (COL + 1)
 /** Right edge of column k, in g. */
@@ -167,7 +174,8 @@ const CALLOUTS = [
  * and two of Hot Ones' own sauces as lineup cards (House Sauce big, Los
  * Calientes Rojo small), all rebuilt in HTML from the live sites so
  * they stay sharp, with blueprint callouts saying what we built. The cards flip on click, tap, Enter or Space
- * (the small one once on scroll). Phones: the hero card, the callouts as a list, then
+ * (the small one once on scroll). Tablets: the same pieces on a squarer panel with
+ * the callouts under it. Phones: the hero card, the callouts as a list, then
  * the Heatonist pieces. The link closes the section.
  * Tone: light.
  */
@@ -275,9 +283,49 @@ export function ProofSection() {
               <GridOverlay />
             </div>
 
-            {/* Phones and tablets: the hero card on black, the
-            callouts as a list, then the Heatonist pieces. */}
-            <div className='flex flex-col lg:hidden'>
+            {/* Tablets: the same four pieces on a squarer panel, 30 x 17.5
+            units (a unit is 24px at 720px wide), the callouts in one row
+            under it, each below its piece. */}
+            <div className='hidden flex-col md:max-lg:flex'>
+              <div
+                className='[container-type:inline-size] relative aspect-[60/35]'
+                style={{
+                  backgroundColor: HO_BLACK,
+                  clipPath: 'inset(-600px 0 0 0)',
+                }}
+              >
+                <BundleCard className='absolute' style={t(1.5, 1.5, 7.5)} />
+                <HeatFilter className='absolute z-10' style={t(7.5, 5, 7)} />
+                <HotOnesCard
+                  {...LOS_CALIENTES_ROJO}
+                  autoFlip
+                  className='absolute z-10 -rotate-[9deg] brightness-[0.94]'
+                  style={t(15.75, 6, 6.25)}
+                />
+                <HotOnesCard
+                  {...HOUSE_SAUCE}
+                  className='absolute z-20 rotate-[6deg]'
+                  style={t(20.75, -1, 7.75)}
+                />
+              </div>
+              <ul className='grid grid-cols-3 border-x border-b border-border bg-bg-card'>
+                {[CALLOUTS[2], CALLOUTS[1], CALLOUTS[0]].map(c => (
+                  <li
+                    key={c.title}
+                    className='flex flex-col gap-2 border-l border-border p-grid-1 font-mono text-xs tracking-[0.1em] uppercase first:border-l-0'
+                  >
+                    <span className='font-semibold text-text'>{c.title}</span>
+                    <span className='text-text-muted'>
+                      {c.detail.join(' ')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Phones: the hero card on black, the callouts as a list, then
+            the Heatonist pieces. */}
+            <div className='flex flex-col md:hidden'>
               <div
                 className='relative overflow-hidden'
                 style={{ backgroundColor: HO_BLACK }}

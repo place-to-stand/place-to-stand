@@ -497,7 +497,8 @@ export function HeroGraphic({ className }: { className?: string }) {
           x='56'
           y='4'
           textAnchor='middle'
-          className='cmp-title fill-text-muted font-headline'
+          // oxlint-disable-next-line design/no-raw-text-size -- SVG units; keeps the titles near 12px where the drawing is small
+          className='cmp-title fill-text-muted font-headline max-lg:text-[11px]'
           fontSize='8.5'
           fontWeight='500'
           letterSpacing='0.3'
@@ -513,7 +514,8 @@ export function HeroGraphic({ className }: { className?: string }) {
           x='222'
           y='4'
           textAnchor='middle'
-          className='cmp-title fill-accent font-headline'
+          // oxlint-disable-next-line design/no-raw-text-size -- SVG units; keeps the titles near 12px where the drawing is small
+          className='cmp-title fill-accent font-headline max-lg:text-[11px]'
           fontSize='8.5'
           fontWeight='500'
           letterSpacing='0.2'

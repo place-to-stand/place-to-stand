@@ -24,7 +24,7 @@ export function HeroSection() {
     <section
       id='home'
       data-pts-hero
-      className='relative flex min-h-[clamp(600px,100svh,1200px)] flex-col overflow-hidden border-b border-(--dots-rule) [--hero-gap:var(--space-page-top)] [--hero-pad:var(--spacing-grid-2)] md:[--hero-gap:calc(var(--space-page-top)+0.75rem)] md:[--hero-pad:var(--space-page-top)] lg:[--hero-gap:clamp(3rem,calc(3rem+(100svh-50rem)*0.24),4.5rem)] lg:[--hero-pad-b:clamp(1.5rem,calc(1.5rem+(100svh-50rem)*0.24),3rem)] lg:[--hero-pad:clamp(3rem,calc(3rem+(100svh-50rem)*0.24),4.5rem)]'
+      className='relative flex min-h-[clamp(600px,100svh,1200px)] flex-col overflow-hidden border-b border-(--dots-rule) [--hero-gap:var(--space-page-top)] [--hero-pad:var(--spacing-grid-2)] md:[--hero-gap:calc(var(--space-page-top)+0.75rem)] md:[--hero-pad:var(--space-page-top)] lg:[--hero-gap:clamp(3rem,calc(3rem+(100svh-50rem)*0.24),4.5rem)] lg:[--hero-pad-b:clamp(1.5rem,calc(1.5rem+(100svh-50rem)*0.24),3rem)] lg:[--hero-pad:clamp(3rem,calc(3rem+(100svh-50rem)*0.24),4.5rem)] md:portrait:min-h-0'
     >
       <div className='dots-hero mx-auto flex w-full max-w-content flex-1 flex-col px-grid-1 pt-[calc(var(--nav-height)+var(--hero-top,var(--hero-pad)))] pb-(--hero-pad) [--dots-top:0px] max-md:[--hero-top:var(--space-page-top)] lg:px-grid-2 lg:pt-[calc(var(--nav-height)+var(--hero-pad))] lg:pb-(--hero-pad-b)'>
         {/* The hero's gaps: under the nav, between the headline and the
@@ -58,7 +58,7 @@ export function HeroSection() {
             {/* Hero keeps the full-strength accent corners — the muted default
                 is for content cards further down the page. */}
             <BlueprintCorners size={20} />
-            <h1 className='px-grid-half py-grid-half text-center font-headline text-[clamp(2.25rem,min(7vw,max(11svh,5.5rem)),6.5rem)] leading-[0.88] font-bold tracking-tight text-text md:pr-0 md:pl-grid-1 md:text-left'>
+            <h1 className='px-grid-half py-grid-half text-center font-headline text-[clamp(2.25rem,min(7vw,max(11svh,5.5rem)),6.5rem)] leading-[0.88] font-bold tracking-tight text-text md:pr-0 md:pl-grid-1 md:text-left md:max-lg:text-[8.6vw]'>
               {/* Phones break by phrase (Off-the-shelf / software is built /
                   for everyone.); from md up it's two lines. */}
               <HeroWords delay='0s'>Off-the-shelf</HeroWords>{' '}

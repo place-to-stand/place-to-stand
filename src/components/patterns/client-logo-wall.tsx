@@ -19,7 +19,7 @@ import {
  * whole roster gets seen without a second row of logos.
  *
  * Phones show three rows of two; from 576px it is two rows of three, then
- * four from 800px and five from 1280px. Cell height (and so logo size) is a
+ * four from 768px and five from 1280px. Cell height (and so logo size) is a
  * fixed share of the cell's width, up to 72px, so logos fill their cells the
  * same way at every column count; the gaps follow the window width;
  * wide logos are also held to their cell's width. The extra cells are hidden
@@ -107,7 +107,7 @@ export function ClientLogoWall() {
     // Only the column count changes at breakpoints.
     <div
       ref={ref}
-      className='grid grid-cols-2 gap-x-[clamp(2.25rem,9vw,4rem)] gap-y-[clamp(0.75rem,3vw,2.25rem)] min-[36rem]:grid-cols-3 min-[50rem]:grid-cols-4 min-[80rem]:grid-cols-5 min-[80rem]:gap-x-grid-2'
+      className='grid grid-cols-2 gap-x-[clamp(2.25rem,9vw,4rem)] gap-y-[clamp(0.75rem,3vw,2.25rem)] min-[36rem]:grid-cols-3 md:grid-cols-4 min-[80rem]:grid-cols-5 min-[80rem]:gap-x-grid-2'
     >
       {shown.map((index, slot) => (
         <LogoCell
@@ -130,7 +130,7 @@ export function ClientLogoWall() {
  * then 8 and 10. */
 function slotVisibility(slot: number): string {
   if (slot >= VISIBLE_SLOTS.wideTablet) return 'hidden min-[80rem]:flex'
-  if (slot >= VISIBLE_SLOTS.tablet) return 'hidden min-[50rem]:flex'
+  if (slot >= VISIBLE_SLOTS.tablet) return 'hidden md:flex'
   return ''
 }
 
@@ -138,7 +138,7 @@ function slotVisibility(slot: number): string {
 function visibleSlots(): number {
   if (window.matchMedia('(min-width: 80rem)').matches)
     return VISIBLE_SLOTS.laptop
-  if (window.matchMedia('(min-width: 50rem)').matches)
+  if (window.matchMedia('(min-width: 48rem)').matches)
     return VISIBLE_SLOTS.wideTablet
   if (window.matchMedia('(min-width: 36rem)').matches)
     return VISIBLE_SLOTS.tablet
