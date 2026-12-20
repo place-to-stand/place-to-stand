@@ -42,7 +42,7 @@ export function OwnershipSection({
       <Reveal index={1}>
         <ul
           className={cn(
-            'grid gap-x-grid-2 gap-y-grid-2 sm:grid-cols-2',
+            'grid gap-x-grid-2 gap-y-grid-1 sm:grid-cols-2 sm:gap-y-grid-2',
             items.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
           )}
         >

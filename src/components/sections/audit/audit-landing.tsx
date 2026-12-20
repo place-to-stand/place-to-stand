@@ -246,10 +246,7 @@ export function AuditLandingContent({ onStart }: AuditLandingProps) {
             <div className='relative'>
               <div className='grid gap-grid-1 md:grid-cols-3'>
                 {FACETS.map(facet => (
-                  <Card
-                    key={facet.title}
-                    className='flex flex-col gap-grid-half'
-                  >
+                  <Card key={facet.title} className='flex flex-col gap-grid-1'>
                     <h3 className='type-card-title'>{facet.title}</h3>
                     <p className='text-base text-text-muted'>{facet.body}</p>
                   </Card>
@@ -278,7 +275,7 @@ export function AuditLandingContent({ onStart }: AuditLandingProps) {
                       className='object-cover'
                     />
                   </MediaFrame>
-                  <div>
+                  <div className='flex flex-col gap-2'>
                     <p className='text-base font-semibold text-text'>
                       {member.name}
                     </p>
@@ -307,7 +304,7 @@ export function AuditLandingContent({ onStart }: AuditLandingProps) {
                   <span className='font-mono text-xs text-text-muted tabular-nums'>
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h3 className='type-card-title'>{title}</h3>
+                  <h3 className='pb-grid-half type-card-title'>{title}</h3>
                   <p className='text-base text-text-muted'>{description}</p>
                 </li>
               ))}
@@ -349,9 +346,7 @@ export function AuditLandingContent({ onStart }: AuditLandingProps) {
           className='flex flex-col items-center gap-stack text-center'
         >
           <div className='flex flex-col items-center gap-intro'>
-            <h2 className='type-section-title uppercase'>
-              Ready to find your leverage?
-            </h2>
+            <h2 className='type-section-title'>Ready to find your leverage?</h2>
             <p className='max-w-md text-base text-balance text-text-muted'>
               Two minutes. Zero obligation. A preview on screen, then the full
               results by email, showing where custom software would help most.

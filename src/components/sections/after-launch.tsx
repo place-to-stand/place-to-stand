@@ -4,7 +4,7 @@ import { Card } from '@/src/components/boxes'
 import { AFTER_LAUNCH, AFTER_LAUNCH_INTRO } from '@/src/lib/offers'
 
 /**
- * Managed services, training and the next fix, with an intro and the
+ * Managed services, training and more building, with an intro and the
  * #after-launch anchor (Platform). Tone: light.
  */
 export function AfterLaunchSection() {
@@ -20,11 +20,7 @@ export function AfterLaunchSection() {
       <Reveal index={1}>
         <ul className='grid gap-grid-1 md:grid-cols-3'>
           {AFTER_LAUNCH.map(item => (
-            <Card
-              as='li'
-              key={item.name}
-              className='flex flex-col gap-grid-half'
-            >
+            <Card as='li' key={item.name} className='flex flex-col gap-grid-1'>
               <h3 className='type-card-title'>{item.name}</h3>
               <p className='text-base text-text-muted'>{item.body}</p>
             </Card>

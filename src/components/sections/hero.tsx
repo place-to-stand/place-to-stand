@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { PageHeader, Section } from '@/src/components/patterns/section'
 import { HeroSection } from '@/src/components/sections/hero-section'
+import { cn } from '@/src/lib/utils'
 
 type PageHeroProps = ComponentProps<typeof PageHeader> & {
   /** Layout of the hero section itself, e.g. 'pb-grid-2' or 'flex flex-col
@@ -25,7 +26,13 @@ export function Hero(
   const { variant, sectionClassName, children, ...header } = props
   return (
     <Section priority className={sectionClassName}>
-      <PageHeader {...header} />
+      <PageHeader
+        {...header}
+        className={cn(
+          header.className,
+          children && 'max-lg:[--dots-bottom:var(--spacing-grid-1)]'
+        )}
+      />
       {children}
     </Section>
   )

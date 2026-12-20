@@ -56,16 +56,16 @@ const PROFILES = [
  * 1280px: brand (3 columns), three link columns (2 each) and the newsletter
  * (3). From 1024px: brand (6) and the link columns on one row, the
  * newsletter on a full row of its own with the button beside the input.
- * Tablets: two link columns per row, newsletter full width. Phones: one
- * column. A rule and one line of fine print close it.
+ * Phones and tablets: Explore in one column, Get started over Company in the
+ * other, newsletter full width. A rule and one line of fine print close it.
  */
 export async function Footer() {
   const year = await currentYear()
   return (
     <footer className='bg-bg-card text-text-muted'>
-      <div className='mx-auto grid w-full max-w-content gap-x-grid-1 gap-y-stack px-grid-1 py-band sm:grid-cols-2 lg:grid-cols-12 lg:px-grid-2'>
+      <div className='mx-auto grid w-full max-w-content grid-cols-2 gap-x-grid-1 gap-y-stack px-grid-1 py-band lg:grid-cols-12 lg:px-grid-2'>
         {/* Brand */}
-        <div className='flex flex-col gap-grid-1 sm:col-span-2 lg:col-span-6 xl:col-span-3 xl:pr-grid-1'>
+        <div className='col-span-2 flex flex-col gap-grid-1 lg:col-span-6 xl:col-span-3 xl:pr-grid-1'>
           <LogoLockup className='w-fit' />
           <p className='max-w-sm text-base text-text-muted'>
             Your engineering team, by the hour. Senior engineers who build
@@ -79,10 +79,10 @@ export async function Footer() {
           <nav
             key={group.label}
             aria-label={group.label}
-            className='flex flex-col gap-grid-1 lg:col-span-2'
+            className='flex flex-col gap-grid-1 first-of-type:row-span-2 lg:col-span-2 lg:first-of-type:row-span-1'
           >
             <span className='bp-label font-mono'>{group.label}</span>
-            <ul className='flex flex-col gap-grid-half'>
+            <ul className='flex flex-col gap-grid-1 lg:gap-grid-half'>
               {group.links.map(link => (
                 <li key={link.label}>
                   <Link href={link.href} className={LINK}>
@@ -107,7 +107,7 @@ export async function Footer() {
         ))}
 
         {/* Newsletter */}
-        <div className='sm:col-span-2 lg:col-span-12 xl:col-span-3'>
+        <div className='col-span-2 lg:col-span-12 xl:col-span-3'>
           <FooterSubscribe />
         </div>
       </div>

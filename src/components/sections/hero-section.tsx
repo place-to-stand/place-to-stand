@@ -7,6 +7,18 @@ import { BlueprintCorners } from '@/src/components/boxes/corners'
 import { HeroGraphic } from '@/src/components/patterns/drawings/hero-graphic'
 import { HeroDrawingSlot } from '@/src/components/sections/hero-drawing-slot'
 
+/** A few words of the headline that never break, with the line reveal. */
+function HeroWords({ delay, children }: { delay: string; children: string }) {
+  return (
+    <span
+      className='hero-line inline-block whitespace-nowrap'
+      style={{ '--hero-delay': delay } as CSSProperties}
+    >
+      {children}
+    </span>
+  )
+}
+
 export function HeroSection() {
   return (
     <section
@@ -47,18 +59,15 @@ export function HeroSection() {
                 is for content cards further down the page. */}
             <BlueprintCorners size={20} />
             <h1 className='px-grid-half py-grid-half text-center font-headline text-[clamp(2.25rem,min(7vw,max(11svh,5.5rem)),6.5rem)] leading-[0.88] font-bold tracking-tight text-text md:pr-0 md:pl-grid-1 md:text-left'>
-              <span
-                className='hero-line block'
-                style={{ '--hero-delay': '0s' } as CSSProperties}
-              >
-                Off-the-shelf software
-              </span>
-              <span
-                className='hero-line block'
-                style={{ '--hero-delay': '0.12s' } as CSSProperties}
-              >
-                is built for everyone.
-              </span>
+              {/* Phones break by phrase (Off-the-shelf / software is built /
+                  for everyone.); from md up it's two lines. */}
+              <HeroWords delay='0s'>Off-the-shelf</HeroWords>{' '}
+              <br className='md:hidden' />
+              <HeroWords delay='0s'>software</HeroWords>{' '}
+              <br className='max-md:hidden' />
+              <HeroWords delay='0.12s'>is built</HeroWords>{' '}
+              <br className='md:hidden' />
+              <HeroWords delay='0.12s'>for everyone.</HeroWords>
               {/* On phones "everyone." sits right above this line and its
                   "y" tail touched the "W"; a little room keeps them apart. */}
               <span

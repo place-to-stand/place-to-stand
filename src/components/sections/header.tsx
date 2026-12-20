@@ -97,7 +97,7 @@ export function Header() {
 
           {/* Mobile menu: a sheet that slides in from the right */}
           <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
-            <Dialog.Trigger className='lg:hidden'>
+            <Dialog.Trigger className='-m-grid-half p-grid-half lg:hidden'>
               <span className='sr-only'>Open navigation</span>
               <Icon icon={Menu} size={24} className='text-text' />
             </Dialog.Trigger>

@@ -36,7 +36,7 @@ they work with any spacing utility: `pt-page-start`, `gap-section`, `p-card`, `p
 | `edge`       | 72 / 96 / 120           | Last content to the closing callout's dots; home hero line to sections                                                                 |
 | `header`     | 48 / 72 / 96            | A page header to the content in the same section                                                                                       |
 | `stack`      | 48 / 48 / 72            | A section's heading group to its cards, list or form                                                                                   |
-| `intro`      | 12 / 12 / 24            | A heading group to its intro paragraph                                                                                                 |
+| `intro`      | 24 at every width       | A heading group to its intro paragraph                                                                                                 |
 | `label`      | 36 / 36 / 48            | A lone label (no heading) to its content, e.g. "Trusted by" → logos                                                                    |
 | `eyebrow`    | 24 / 24 / 24            | The small label above a title, to that title                                                                                           |
 | `grid-half`  | 12                      | Tight structural pairs                                                                                                                 |

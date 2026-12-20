@@ -71,20 +71,26 @@ export function WhoYouWorkWithSection() {
                 key={member.name}
                 className='flex flex-col gap-grid-1'
               >
-                {/* The photo runs the card's full content width as a 4:5
-                    portrait, then the name, role and line. */}
-                <MediaFrame shape='portrait'>
-                  <Image
-                    src={member.image}
-                    alt={`${member.name}, ${member.title}`}
-                    fill
-                    sizes='(min-width: 1024px) 320px, (min-width: 768px) 300px, 90vw'
-                    className='object-cover'
-                  />
-                </MediaFrame>
-                <div className='flex flex-col gap-2'>
-                  <h3 className='type-card-title'>{member.name}</h3>
-                  <span className='type-fine'>{member.title}</span>
+                {/* Phones: a small 4:5 portrait beside the name and role.
+                    From tablets up the photo runs the card's full content
+                    width, the name and role under it. */}
+                <div className='flex items-center gap-grid-1 md:flex-col md:items-stretch'>
+                  <MediaFrame
+                    shape='portrait'
+                    className='w-grid-4 shrink-0 md:w-full'
+                  >
+                    <Image
+                      src={member.image}
+                      alt={`${member.name}, ${member.title}`}
+                      fill
+                      sizes='(min-width: 1024px) 320px, (min-width: 768px) 300px, 96px'
+                      className='object-cover'
+                    />
+                  </MediaFrame>
+                  <div className='flex min-w-0 flex-col gap-2'>
+                    <h3 className='type-card-title'>{member.name}</h3>
+                    <span className='type-fine'>{member.title}</span>
+                  </div>
                 </div>
                 <p className='text-base text-text-muted'>
                   {WHO.founders[member.name]}

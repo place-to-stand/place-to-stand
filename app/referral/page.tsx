@@ -106,7 +106,7 @@ export default function ReferralPage() {
           <h2 className='type-section-title'>{c.whoToSend.label}</h2>
           <div className='grid gap-grid-1 md:grid-cols-3'>
             {c.whoToSend.cards.map(card => (
-              <Card key={card.title} className='flex flex-col gap-grid-half'>
+              <Card key={card.title} className='flex flex-col gap-grid-1'>
                 <h3 className='type-card-title'>{card.title}</h3>
                 <p className='text-base text-text-muted'>{card.body}</p>
               </Card>
@@ -165,7 +165,7 @@ export default function ReferralPage() {
               <Card
                 as='li'
                 key={point.title}
-                className='flex flex-col gap-grid-half'
+                className='flex flex-col gap-grid-1'
               >
                 <h3 className='type-card-title'>{point.title}</h3>
                 <p className='text-base text-text-muted'>{point.body}</p>

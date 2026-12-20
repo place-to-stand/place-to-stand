@@ -161,12 +161,12 @@ export function CaseStudyTemplate() {
             <p className='type-intro'>{cs.beyondShopifyIntro}</p>
           </div>
           <div>
-            <ul className='grid gap-grid-1 md:grid-cols-2 lg:grid-cols-4'>
+            <ul className='grid gap-grid-1 md:grid-cols-2 xl:grid-cols-4'>
               {cs.beyondShopify.map(item => (
                 <Card
                   as='li'
                   key={item.title}
-                  className='flex flex-col gap-grid-half'
+                  className='flex flex-col gap-grid-1'
                 >
                   <h3 className='type-card-title text-balance'>{item.title}</h3>
                   <p className='text-base text-text-muted'>{item.body}</p>

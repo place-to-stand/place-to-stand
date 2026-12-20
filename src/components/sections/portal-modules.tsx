@@ -21,7 +21,7 @@ export function PortalModulesSection() {
             <li key={module.id} className='flex min-w-0 flex-col gap-grid-1'>
               <PortalModulePiece id={module.id} />
               <div className='flex flex-col gap-grid-half'>
-                <h3 className='type-card-title'>{module.title}</h3>
+                <h3 className='pb-grid-half type-card-title'>{module.title}</h3>
                 <p className='text-base text-text-muted'>{module.body}</p>
                 {module.insteadOf && (
                   <p className='type-fine'>Instead of: {module.insteadOf}</p>

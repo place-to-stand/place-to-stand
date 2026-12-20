@@ -73,12 +73,15 @@ export function TeamChat({
     }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        // A third of its height on screen; any sliver of its width, so the
+        // next chat peeking in on phones is never an empty box.
+        const { intersectionRect: seen, boundingClientRect: box } = entry
+        if (entry.isIntersecting && seen.height >= box.height * 0.35) {
           setCount(0)
           io.disconnect()
         }
       },
-      { threshold: 0.35 }
+      { threshold: [0, 0.03, 0.05, 0.1, 0.15, 0.2, 0.35, 0.5] }
     )
     io.observe(el)
     return () => io.disconnect()

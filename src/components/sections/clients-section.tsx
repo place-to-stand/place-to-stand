@@ -46,7 +46,7 @@ export function ClientsSection({ limit }: { limit?: number } = {}) {
 
 function Row({ row }: { row: ClientRow }) {
   return (
-    <RuledRow className='grid gap-grid-half py-grid-1 md:grid-cols-8 md:gap-x-grid-1'>
+    <RuledRow className='grid gap-grid-1 py-grid-1 md:grid-cols-8 md:gap-x-grid-1'>
       <h3 className='type-card-title text-balance md:col-span-3'>{row.name}</h3>
       <div className='flex flex-col gap-grid-1 md:col-span-5'>
         <div className='flex flex-col gap-grid-half'>

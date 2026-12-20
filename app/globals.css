@@ -127,7 +127,7 @@
   --space-edge: 72px;
   --space-header: 48px;
   --space-stack: 48px;
-  --space-intro: 12px;
+  --space-intro: 24px;
   --space-label: 36px;
   --space-eyebrow: 24px;
   --space-card: 24px;
@@ -153,7 +153,6 @@
     --space-edge: 120px;
     --space-header: 96px;
     --space-stack: 72px;
-    --space-intro: 24px;
     --space-label: 48px;
     --space-card: 36px;
     --space-callout: 72px;
@@ -397,7 +396,9 @@ html {
 .dots-hero::before {
   top: calc(-1 * var(--dots-top, var(--spacing-page-start)));
   background-position: center;
-  bottom: calc(-1 * var(--spacing-grid-2));
+  /* 48px under the intro; Hero shortens it on phones and tablets when a
+     button or stats follow, so the rule never lands on them. */
+  bottom: calc(-1 * var(--dots-bottom, var(--spacing-grid-2)));
   border-bottom: 1px solid var(--dots-rule);
 }
 /* Drawings: two stroke weights, at the same pixel width at every size.
@@ -1536,6 +1537,25 @@ main {
   .link-icon:hover,
   .link-icon:focus-visible {
     color: var(--color-accent-line);
+  }
+  /* Fingers: small mono links and icons get a hit area of about 44px
+     around them without changing the layout. */
+  @media (pointer: coarse) {
+    .link-nav,
+    .link-action,
+    .link-icon {
+      position: relative;
+    }
+    .link-nav::before,
+    .link-action::before,
+    .link-icon::before {
+      content: '';
+      position: absolute;
+      inset: -15px -8px;
+    }
+    .link-icon::before {
+      inset: -10px;
+    }
   }
   .link-inline {
     color: var(--color-text);

@@ -82,7 +82,7 @@ export function CrmPiece({ className }: { className?: string }) {
 
 const QUEUE = [
   { id: '#1042', name: 'Mural print, 36 × 48', status: 'New' },
-  { id: '#1041', name: 'Framed set of three', status: 'Printing' },
+  { id: '#1041', name: 'Framed prints', status: 'Printing' },
   { id: '#1040', name: 'Canvas, 24 × 36', status: 'Shipped' },
 ]
 

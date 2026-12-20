@@ -57,7 +57,7 @@ function ModuleCard({ module }: { module: Module }) {
   const tags = module.insteadOf ?? module.builtFor
   return (
     <Card as='li' className='flex flex-col gap-grid-1'>
-      <div className='flex flex-col gap-grid-half'>
+      <div className='flex flex-col gap-grid-1'>
         <h3 className='type-card-title'>{module.name}</h3>
         <p className='text-base text-text-muted'>{module.job}</p>
       </div>
@@ -96,7 +96,7 @@ function KindSection({
 }) {
   return (
     <Section id={id} className='flex scroll-mt-24 flex-col gap-stack'>
-      <div className='grid gap-stack lg:grid-cols-12 lg:gap-x-grid-2'>
+      <div className='grid grid-cols-1 gap-stack lg:grid-cols-12 lg:gap-x-grid-2'>
         <Reveal index={0} className='flex flex-col gap-stack lg:col-span-6'>
           <KindHeading title={title} intro={intro} />
           <SoundFamiliar quotes={quotes} />
@@ -109,13 +109,20 @@ function KindSection({
         <ul
           className={cn(
             'grid gap-grid-1 md:grid-cols-2',
-            columns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+            // Four across only from 1280: at 1024 the cards are too narrow
+            // for their tags. Four modules stay two by two until then.
+            columns === 4 && 'xl:grid-cols-4',
+            modules.length > 4 && 'lg:grid-cols-3'
           )}
         >
           {modules.map(module => (
             <ModuleCard key={module.name} module={module} />
           ))}
-          {after && <li className='flex items-center p-card'>{after}</li>}
+          {after && (
+            <li className='flex items-center pt-grid-half md:p-card'>
+              {after}
+            </li>
+          )}
         </ul>
       </Reveal>
     </Section>
