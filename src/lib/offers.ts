@@ -1,5 +1,5 @@
 /**
- * The site's core story, shared by Home, Platform and Process so each page
+ * The site's core story, shared by Home, Services and Process so each page
  * says the same thing in the same words. Copy comes from the Nov 5 planning
  * doc ("Website direction from the Nov 5 meeting"); change it here, not in
  * the pages.
@@ -14,35 +14,35 @@ export type Module = {
   builtFor?: string[]
 }
 
-/** A visitor's own words: the "Sound familiar?" lines on Platform. */
+/** A visitor's own words: the "Sound familiar?" lines on Services. */
 export type Quote = string
 
 export type Offer = {
-  /** Also the section id on Platform: /platform#run, /platform#sell. */
+  /** Also the section id on Services: /services#run, /services#sell. */
   slug: 'run' | 'sell'
   name: string
-  /** The intro under the title on Platform. */
+  /** The intro under the title on Services. */
   summary: string
   quotes: Quote[]
   modules: Module[]
 }
 
-/** The Platform header (approved Nov 13). */
+/** The Services header (approved Nov 13; Services renamed Dec 21). */
 export const PLATFORM_HEADER = {
-  label: 'Platform',
+  label: 'Services',
   title: 'Software you own, built around how you work.',
   intro:
-    'One team, three kinds of work: systems that run the business, stores that sell, and senior engineers for teams that already write code. Each piece works on its own, and they all share one home for your data.',
+    'One team, four kinds of work: systems that run the business, stores that sell, senior engineers for teams that already write code, and upkeep once it’s live. Each piece works on its own, and they all share one home for your data.',
 }
 
-/** "Your data, ready for AI" on Platform (approved Nov 13). */
+/** "Your data, ready for AI" on Services (approved Nov 13). */
 export const DATA_HOME = {
   label: 'Your Data, Ready for AI',
   title: 'One home for your data.',
   body: 'Everything we build shares one source of data, so you can answer questions about your business in one place. Your own AI tools can work with it too, and each person’s tools see only what their role allows.',
 }
 
-/** "Senior engineers for your team" on Platform (#senior-help; renamed Nov 15). */
+/** "Senior engineers for your team" on Services (#senior-help; renamed Nov 15). */
 export const SENIOR_HELP = {
   name: 'Senior engineers for your team',
   summary:
@@ -167,7 +167,7 @@ export const OFFERS: Offer[] = [
 ]
 
 /** The ownership promise (approved Nov 13). The full six lines show on
- *  Platform (#own) and Home (Nov 16). */
+ *  Services (#own) and Home (Nov 16). */
 export const OWNERSHIP_TITLE = 'You own all of it.'
 
 export const OWNERSHIP = [
@@ -268,7 +268,7 @@ export const STEPS: Step[] = [
 export const PLAN_HOURS =
   'Plans include hours each month, and unused hours don’t carry over to the next month.'
 
-/** After launch on Platform (#after-launch, approved Nov 13). */
+/** After launch on Services (#after-launch, approved Nov 13). */
 export const AFTER_LAUNCH_INTRO =
   'Once the first build is live, you choose how much help you want.'
 
@@ -282,7 +282,7 @@ export const AFTER_LAUNCH: {
     body: `We keep it running: uptime and security checks, updates tested before they go live, and fixes for what we find. You get a monthly email and a 30-minute check-in. ${PLAN_HOURS}`,
     link: {
       label: 'See managed services',
-      href: '/platform/managed-services',
+      href: '/services/managed-services',
     },
   },
   {
@@ -341,7 +341,7 @@ export const FAQ: {
     a: 'Yes, if it’s a web app in production. We monitor it, keep it updated and fix what breaks, for a flat monthly fee.',
     link: {
       label: 'See managed services',
-      href: '/platform/managed-services',
+      href: '/services/managed-services',
     },
   },
   {

@@ -33,7 +33,7 @@ export const HOME_PROOF = {
     { label: 'Read the Heatonist case study', href: '/clients/heatonist' },
     {
       label: 'See senior engineers for your team',
-      href: '/platform#senior-help',
+      href: '/services#senior-help',
     },
   ],
 } as const
@@ -72,7 +72,7 @@ export const SOUND_FAMILIAR = {
       ],
       build:
         'One system for the work behind the scenes, built around how you work, with all your data in one place. We run Place To Stand on it ourselves.',
-      link: { label: 'Run your business', href: '/platform#run' },
+      link: { label: 'Run your business', href: '/services#run' },
     },
     {
       name: 'In your store',
@@ -100,7 +100,7 @@ export const SOUND_FAMILIAR = {
       ],
       build:
         'A store built around what you sell, on Shopify when it fits and custom when it doesn’t. Every order lands in one place, however it came in.',
-      link: { label: 'Sell online', href: '/platform#sell' },
+      link: { label: 'Sell online', href: '/services#sell' },
     },
     {
       name: 'On the tech side',
@@ -125,7 +125,7 @@ export const SOUND_FAMILIAR = {
       ],
       build:
         'Senior engineers who stick around. We’re able to pick up where others left off, fix what AI built, and work alongside your\u00a0developers.',
-      link: { label: 'Senior engineers', href: '/platform#senior-help' },
+      link: { label: 'Senior engineers', href: '/services#senior-help' },
     },
   ] as {
     name: string

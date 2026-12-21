@@ -25,7 +25,7 @@ import { createRequire } from 'node:module'
 
 const PAGES = [
   '/',
-  '/platform',
+  '/services',
   '/process',
   '/contact',
   '/clients',
@@ -35,8 +35,8 @@ const PAGES = [
   '/audit',
   '/blog',
   '/blog/to-build-or-not-to-build',
-  '/platform/portal',
-  '/platform/managed-services',
+  '/services/portal',
+  '/services/managed-services',
   '/privacy',
   '/terms',
   '/nope-404',

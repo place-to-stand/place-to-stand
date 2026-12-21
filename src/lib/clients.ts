@@ -193,7 +193,7 @@ export type ClientRow = {
   logos?: readonly string[]
 }
 
-/** The rows on /clients, grouped like the Platform page so a visitor finds
+/** The rows on /clients, grouped like the Services page so a visitor finds
  * proof for the offer they came for (approved Nov 13). Safety Knights is a
  * logo only, with no row. */
 export const CLIENT_GROUPS: ReadonlyArray<{
@@ -285,7 +285,7 @@ export const CLIENT_GROUPS: ReadonlyArray<{
         who: 'Us.',
         built:
           'We run our whole company on our portal: leads, projects, hours and invoices. The code is public.',
-        page: { href: '/platform/portal', label: 'See the portal' },
+        page: { href: '/services/portal', label: 'See the portal' },
       },
       {
         name: '9 Point Studios',

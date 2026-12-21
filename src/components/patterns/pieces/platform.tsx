@@ -2,7 +2,7 @@ import { UiPiece } from '@/src/components/patterns/ui-piece'
 import { cn } from '@/src/lib/utils'
 
 /**
- * Two pieces for Platform, lifted out for UiPiece: an order form feeding one queue (Sell online) and the checks on a pull request (Senior help). Sample data only: made-up names,
+ * Two pieces for Services, lifted out for UiPiece: an order form feeding one queue (Sell online) and the checks on a pull request (Senior help). Sample data only: made-up names,
  * no prices.
  */
 

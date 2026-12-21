@@ -18,8 +18,8 @@ import {
 } from '@/src/lib/managed-services'
 
 /**
- * The sections of /platform/managed-services, in page order. Titles stand
- * alone, with no label, as on Platform and Clients: the page's label is the
+ * The sections of /services/managed-services, in page order. Titles stand
+ * alone, with no label, as on Services and Clients: the page's label is the
  * hero's. Tone: whatever band the page puts each one in.
  */
 

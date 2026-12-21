@@ -106,7 +106,7 @@ export default function AboutPage() {
             className='flex flex-wrap gap-x-grid-2 gap-y-grid-half'
           >
             <ArrowLink href='/process'>See how we work</ArrowLink>
-            <ArrowLink href='/platform#own'>What you own, in full</ArrowLink>
+            <ArrowLink href='/services#own'>What you own, in full</ArrowLink>
           </Reveal>
         </Section>
       </Band>

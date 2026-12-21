@@ -477,7 +477,7 @@ export default function DesignPage() {
               tones
             >
               <div className='flex flex-wrap items-center gap-grid-1'>
-                <ArrowLink href='/platform'>See the platform</ArrowLink>
+                <ArrowLink href='/services'>See our services</ArrowLink>
                 <AuditLink location='design' />
                 <NoteLink location='design' />
               </div>
@@ -628,7 +628,7 @@ export default function DesignPage() {
               className='relative overflow-hidden'
             >
               <PageHeader
-                label='Platform'
+                label='Services'
                 title='Software you own.'
                 intro='The paragraph under the title uses the intro role.'
               />
@@ -1299,7 +1299,7 @@ export default function DesignPage() {
                 <div className='theme-light flex flex-col items-start gap-grid-half p-card'>
                   <span className='bp-label font-mono'>Light band</span>
                   <Button variant='outline' className='focus-ring'>
-                    See the platform
+                    See our services
                   </Button>
                 </div>
               </div>

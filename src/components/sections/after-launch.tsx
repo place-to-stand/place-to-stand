@@ -7,7 +7,7 @@ import { AFTER_LAUNCH, AFTER_LAUNCH_INTRO } from '@/src/lib/offers'
 
 /**
  * Managed services, training and more building, with an intro and the
- * #after-launch anchor (Platform). Tone: light.
+ * #after-launch anchor (Services). Tone: light.
  */
 export function AfterLaunchSection() {
   return (

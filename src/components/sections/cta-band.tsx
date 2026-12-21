@@ -9,7 +9,7 @@ import { Button } from '@/src/components/primitives/button'
 import { TrackedLink } from '@/src/components/primitives/tracked-link'
 import { cn } from '@/src/lib/utils'
 
-/** The closing title on Home, Platform, Process, Clients and About
+/** The closing title on Home, Services, Process, Clients and About
  *  (approved Nov 13). */
 export const CTA_BAND_TITLE = 'Tell us where it hurts most.'
 

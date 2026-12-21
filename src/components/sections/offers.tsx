@@ -19,12 +19,12 @@ import {
 import { listed } from '@/src/lib/utils'
 
 /**
- * What we build, on Platform: three kinds of work, each its own section
+ * What we build, on Services: three kinds of work, each its own section
  * (#run, #sell, #senior-help), then "One home for your data". Tone: whatever
- * band the page puts each one in; the Platform template composes them.
+ * band the page puts each one in; the Services template composes them.
  */
 
-/** A Platform section's title and intro, with no label: the title is the
+/** A Services section's title and intro, with no label: the title is the
  *  label's job here. */
 function KindHeading({ title, intro }: { title: string; intro: string }) {
   return (
@@ -120,7 +120,7 @@ export function OfferDetail({ offer }: { offer: Offer }) {
       columns={run ? 4 : 3}
       after={
         run ? (
-          <ArrowLink href={'/platform/portal' as Route}>
+          <ArrowLink href={'/services/portal' as Route}>
             See the portal it starts from
           </ArrowLink>
         ) : undefined

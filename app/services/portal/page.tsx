@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
   title: 'Open-Source Client Portal and CRM',
   description:
     'An open-source client portal and CRM: leads, projects, time, invoices and client updates in one place. Your own copy, on your infrastructure, with no seat fees.',
-  path: '/platform/portal',
+  path: '/services/portal',
 })
 
 /** The Portal page: the system we run on, module by module, then whole. */

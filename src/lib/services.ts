@@ -13,7 +13,7 @@ export type Service = {
 
 /**
  * The services list used by the audit page, Referral and the Services
- * structured data. It mirrors Platform (src/lib/offers.ts): the three kinds
+ * structured data. It mirrors Services (src/lib/offers.ts): the three kinds
  * of work, then the after-launch services. Keep the two in step, and keep
  * the slugs: stored audit results refer to them.
  */
@@ -97,26 +97,26 @@ export const services: Service[] = [
   },
 ]
 
-/** Where each offer is told in full: its Platform section or its own page. */
+/** Where each offer is told in full: its Services section or its own page. */
 const OFFER_LINKS: Record<
   string,
   { label: string; href: `/${string}`; name?: string }
 > = {
-  'run-your-business': { label: 'See the system', href: '/platform#run' },
-  'sell-online': { label: 'See stores', href: '/platform#sell' },
+  'run-your-business': { label: 'See the system', href: '/services#run' },
+  'sell-online': { label: 'See stores', href: '/services#sell' },
   // Short here: the full name is its section's title further down.
   'senior-help': {
     name: 'Senior engineers',
     label: 'See how we join',
-    href: '/platform#senior-help',
+    href: '/services#senior-help',
   },
   'managed-services': {
     label: 'See managed services',
-    href: '/platform/managed-services',
+    href: '/services/managed-services',
   },
 }
 
-/** The four offers at the top of Platform (Dec 21), so every offer is in
+/** The four offers at the top of Services (Dec 21), so every offer is in
  *  one place: the same names and taglines as this list, each linking on. */
 export const PLATFORM_OFFERS = services
   .filter(s => s.slug in OFFER_LINKS)

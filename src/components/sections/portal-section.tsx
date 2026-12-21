@@ -25,7 +25,7 @@ export function PortalSection() {
             beside
           />
           <div className='flex flex-wrap gap-x-grid-2 gap-y-grid-1'>
-            <ArrowLink href={'/platform/portal' as Route}>
+            <ArrowLink href={'/services/portal' as Route}>
               See the portal
             </ArrowLink>
             <TrackedLink

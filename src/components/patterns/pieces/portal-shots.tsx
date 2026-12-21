@@ -109,7 +109,7 @@ function Picture({ src, sizes }: { src: string; sizes: string }) {
   return <Image src={src} alt='' width={1600} height={1000} sizes={sizes} />
 }
 
-/** One module's picture on the Portal page (and Platform's CRM). */
+/** One module's picture on the Portal page (and Services' CRM). */
 export function PortalModuleShot({
   id,
   className,

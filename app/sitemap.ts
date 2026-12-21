@@ -15,17 +15,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/platform`,
+      url: `${baseUrl}/services`,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/platform/portal`,
+      url: `${baseUrl}/services/portal`,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/platform/managed-services`,
+      url: `${baseUrl}/services/managed-services`,
       changeFrequency: 'monthly',
       priority: 0.8,
     },

@@ -31,10 +31,15 @@ const nextConfig = {
     qualities: [75, 90],
   },
   // The Nov 2026 restructure renamed three pages; Field notes folded into
-  // the blog.
+  // the blog. Dec 21: Platform became Services, its pages moved with it.
   async redirects() {
     return [
-      { source: '/services', destination: '/platform', permanent: true },
+      { source: '/platform', destination: '/services', permanent: true },
+      {
+        source: '/platform/:path*',
+        destination: '/services/:path*',
+        permanent: true,
+      },
       { source: '/how-we-work', destination: '/process', permanent: true },
       { source: '/team', destination: '/about', permanent: true },
       { source: '/field-notes', destination: '/blog', permanent: true },

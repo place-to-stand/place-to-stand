@@ -365,7 +365,7 @@ links in two columns.
 | `LegalPage`                  | Privacy, Terms | Dark title, then the numbered clauses on a light band, title beside text                 |
 | `ContactTemplate`            | Contact        | Hero with three ways in, the calendar, what the call is, the audit, the message form     |
 
-Not templated yet: Process, About, Clients, Portal (`/platform/portal`), Referral, the blog list, the audit and 404. They compose sections directly.
+Not templated yet: Process, About, Clients, Portal (`/services/portal`), Referral, the blog list, the audit and 404. They compose sections directly.
 
 ## Guidelines
 

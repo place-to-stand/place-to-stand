@@ -1,9 +1,9 @@
 /**
- * The Managed services page (/platform/managed-services). Copy from the
+ * The Managed services page (/services/managed-services). Copy from the
  * Managed Services Overview PDF, December 2026. The only page that shows
  * prices; the hourly rate for extra time stays off it.
  */
-export const MANAGED_SERVICES_PATH = '/platform/managed-services'
+export const MANAGED_SERVICES_PATH = '/services/managed-services'
 
 const WHAT_IT_IS =
   'Monitoring, upkeep and security fixes for web apps in production.'

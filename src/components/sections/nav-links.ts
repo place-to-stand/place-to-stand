@@ -1,9 +1,5 @@
 export const NAV_LINKS = [
-  { href: '/platform' as const, label: 'Platform' },
-  {
-    href: '/platform/managed-services' as const,
-    label: 'Managed services',
-  },
+  { href: '/services' as const, label: 'Services' },
   { href: '/process' as const, label: 'Process' },
   { href: '/clients' as const, label: 'Clients' },
   { href: '/about' as const, label: 'About' },
@@ -17,12 +13,12 @@ export type NavLink = (typeof NAV_LINKS)[number]
 export const FOOTER_GROUPS = [
   {
     label: 'Explore',
-    // The nav's pages minus Contact, with Portal beside Platform.
+    // The nav's pages minus Contact, with Portal and Managed services beside Services.
     links: [
-      { href: '/platform' as const, label: 'Platform' },
-      { href: '/platform/portal' as const, label: 'Portal' },
+      { href: '/services' as const, label: 'Services' },
+      { href: '/services/portal' as const, label: 'Portal' },
       {
-        href: '/platform/managed-services' as const,
+        href: '/services/managed-services' as const,
         label: 'Managed services',
       },
       { href: '/process' as const, label: 'Process' },

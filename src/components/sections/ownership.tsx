@@ -9,7 +9,7 @@ import { cn } from '@/src/lib/utils'
 /**
  * The ownership promise as a set piece. Variants:
  * - full: six cards, each topped by the thing you end up holding
- *   (Platform #own, and Home).
+ *   (Services #own, and Home).
  * - short: the title, one line and a link to the full list (unused since Nov 16).
  */
 export function OwnershipSection({
@@ -32,7 +32,7 @@ export function OwnershipSection({
           />
         </Reveal>
         <Reveal index={1}>
-          <ArrowLink href='/platform#own'>What you own, in full</ArrowLink>
+          <ArrowLink href='/services#own'>What you own, in full</ArrowLink>
         </Reveal>
       </Section>
     )

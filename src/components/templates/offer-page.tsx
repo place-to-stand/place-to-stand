@@ -15,7 +15,7 @@ import { PLATFORM_OFFERS } from '@/src/lib/services'
 import { Hero } from '@/src/components/sections/hero'
 
 /**
- * The Platform page (approved Nov 13): header with the four offers (Dec
+ * The Services page (approved Nov 13): header with the four offers (Dec
  * 21), the three kinds of work (#run,
  * #sell, #senior-help), one home for your data, the full ownership block
  * (#own), after launch (#after-launch) and the closing band.
