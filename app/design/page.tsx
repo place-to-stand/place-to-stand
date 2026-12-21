@@ -748,7 +748,7 @@ export default function DesignPage() {
             id='pieces'
             label='Patterns'
             title='Lifted-out UI pieces'
-            when='How client work and the portal are shown: one piece of the real screen, enlarged and layered on the blueprint, built as HTML with sample data. Use it instead of a screenshot.'
+            when='How client work is shown: one piece of the real screen, enlarged and layered on the blueprint, built as HTML with sample data. The portal is shown with crops of its redesign, made-up data, no dollar amounts.'
           >
             <Specimen
               names={['UiPiece', 'patterns/pieces']}
@@ -1189,11 +1189,11 @@ export default function DesignPage() {
                 >
                   <dt className='type-card-title'>6. Lifted-out pieces.</dt>
                   <dd className='text-base text-text-muted'>
-                    Approved Nov 13. Client work and the portal are shown as
-                    lifted-out pieces of real UI (UiPiece): one piece of the
-                    screen, enlarged and layered on the blueprint, built as
-                    HTML, sample data only. No full-page screenshots or
-                    lifestyle photos in new sections.
+                    Approved Nov 13. Client work is shown as lifted-out pieces
+                    of real UI (UiPiece): one piece of the screen, enlarged and
+                    layered on the blueprint, sample data only. The portal uses
+                    dark crops of its redesign (Dec 21), made-up data, no dollar
+                    amounts. No lifestyle photos in new sections.
                   </dd>
                 </RuledRow>
               </RuledList>

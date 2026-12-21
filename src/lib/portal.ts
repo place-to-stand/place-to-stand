@@ -104,15 +104,8 @@ export const PORTAL_MODULES: PortalModule[] = [
 ]
 
 export const PORTAL_SCREENS = {
-  label: 'See It Whole',
+  label: 'See it whole',
   title: 'Every screen, as it is.',
-  captions: [
-    'Leads board',
-    'Project tasks',
-    'Time log',
-    'Invoice',
-    'Monthly close',
-  ],
 } as const
 
 export const PORTAL_BUILD = {

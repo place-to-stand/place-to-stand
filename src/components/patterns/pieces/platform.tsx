@@ -2,9 +2,7 @@ import { UiPiece } from '@/src/components/patterns/ui-piece'
 import { cn } from '@/src/lib/utils'
 
 /**
- * Three pieces for Platform, lifted out for UiPiece: a CRM lead list (Run
- * your business), an order form feeding one queue (Sell online) and the
- * checks on a pull request (Senior help). Sample data only: made-up names,
+ * Two pieces for Platform, lifted out for UiPiece: an order form feeding one queue (Sell online) and the checks on a pull request (Senior help). Sample data only: made-up names,
  * no prices.
  */
 
@@ -17,66 +15,6 @@ function Marker({ on = false }: { on?: boolean }) {
         on ? 'border border-text bg-accent' : 'bg-line'
       )}
     />
-  )
-}
-
-const LEADS = [
-  {
-    name: 'Northside Dental',
-    source: 'Website form',
-    stage: 'New',
-    when: 'Just now',
-  },
-  {
-    name: 'Harbor & Pine',
-    source: 'Referral',
-    stage: 'Scoping',
-    when: '2 days ago',
-  },
-  {
-    name: 'Kettle Street Bakery',
-    source: 'Intro call',
-    stage: 'Won',
-    when: 'Last week',
-  },
-]
-
-export function CrmPiece({ className }: { className?: string }) {
-  return (
-    <UiPiece
-      alt='A lead list in the CRM: three companies with where each came from, its stage and the last time anyone spoke to them. The newest lead arrived from the website form a moment ago.'
-      caption='CRM · leads'
-      width='lg'
-      className={className}
-    >
-      <div className='flex flex-col'>
-        <div className='flex items-center justify-between border-b border-border px-grid-1 py-grid-half'>
-          <span className='type-fine'>Leads</span>
-          <span className='type-fine'>3 open</span>
-        </div>
-        <ul className='flex flex-col'>
-          {LEADS.map((lead, index) => (
-            <li
-              key={lead.name}
-              className='flex items-center gap-grid-half border-b border-border px-grid-1 py-grid-half last:border-b-0'
-            >
-              <Marker on={index === 0} />
-              <span className='flex min-w-0 flex-1 flex-col'>
-                <span className='truncate text-sm font-semibold'>
-                  {lead.name}
-                </span>
-                <span className='truncate text-sm text-text-muted'>
-                  {lead.source} · {lead.when}
-                </span>
-              </span>
-              <span className='shrink-0 border border-border px-2 font-mono text-xs uppercase'>
-                {lead.stage}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </UiPiece>
   )
 }
 

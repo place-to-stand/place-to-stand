@@ -1,12 +1,15 @@
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
-import { PortalScreenPiece } from '@/src/components/patterns/pieces/portal'
+import {
+  PORTAL_SCREEN_SHOTS,
+  PortalScreenShot,
+} from '@/src/components/patterns/pieces/portal-shots'
 import { PortalCarousel } from '@/src/components/sections/portal-carousel'
 import { PORTAL_SCREENS } from '@/src/lib/portal'
 
 /**
- * Portal, "See it whole": five full screens in a carousel, built from the
- * same parts as the module pieces, so the pieces read as one app. Tone: dark.
+ * Portal, "See it whole": six full screens from the portal redesign in a
+ * carousel, the same app the module pictures are cropped from. Tone: dark.
  */
 export function PortalScreensSection() {
   return (
@@ -20,9 +23,9 @@ export function PortalScreensSection() {
       <Reveal index={1}>
         <PortalCarousel
           label='Portal screens'
-          captions={PORTAL_SCREENS.captions}
-          slides={PORTAL_SCREENS.captions.map((caption, index) => (
-            <PortalScreenPiece key={caption} index={index} />
+          captions={PORTAL_SCREEN_SHOTS.map(shot => shot.caption)}
+          slides={PORTAL_SCREEN_SHOTS.map((shot, index) => (
+            <PortalScreenShot key={shot.caption} index={index} />
           ))}
         />
       </Reveal>
