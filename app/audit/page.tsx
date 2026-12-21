@@ -1,18 +1,18 @@
+import { BUILT_BY } from '@/src/lib/site'
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/src/lib/page-metadata'
-import { Section } from '@/src/components/layout/section'
-import { AuditApp } from '@/src/components/audit/audit-app'
+import { Section } from '@/src/components/patterns/section'
+import { AuditApp } from '@/src/components/sections/audit/audit-app'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Free Opportunity Audit',
-  description:
-    'Take our 2-minute audit to discover where custom software would give your business the most leverage. Built by a team led by a former Squarespace senior engineer.',
+  description: `Take our 2-minute audit to discover where custom software would give your business the most leverage. ${BUILT_BY}`,
   path: '/audit',
 })
 
 export default function AuditPage() {
   return (
-    <main className='flex-1 pt-page-start pb-band'>
+    <main id='main' className='flex-1 pt-page-start pb-band'>
       <Section priority>
         <div className='mx-auto w-full max-w-content'>
           <AuditApp />

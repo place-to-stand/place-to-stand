@@ -1,10 +1,17 @@
 import { services } from '@/src/lib/services'
+import {
+  MANAGED_HEADER,
+  MANAGED_PLANS,
+  MANAGED_SERVICES_PATH,
+} from '@/src/lib/managed-services'
 import { team, type TeamMember } from '@/src/lib/team'
 import {
   CONTACT_EMAIL,
   FOUNDING_YEAR,
   LEGAL_NAME,
   LOCATIONS,
+  PHONE,
+  STREET_ADDRESS,
   SAME_AS,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -21,7 +28,7 @@ import {
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
 
 function personId(member: TeamMember): string {
-  return `${SITE_URL}/team#${member.name.toLowerCase().replace(/\s+/g, '-')}`
+  return `${SITE_URL}/about#${member.name.toLowerCase().replace(/\s+/g, '-')}`
 }
 
 function personJsonLd(member: TeamMember) {
@@ -30,9 +37,18 @@ function personJsonLd(member: TeamMember) {
     '@id': personId(member),
     name: member.name,
     jobTitle: member.title,
+    workLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: member.city.name,
+        addressRegion: member.city.region,
+        addressCountry: 'US',
+      },
+    },
     description: member.bio,
     image: absoluteUrl(member.image),
-    url: absoluteUrl('/team'),
+    url: absoluteUrl('/about'),
     worksFor: { '@id': ORGANIZATION_ID },
     sameAs: Object.values(member.socials).filter(Boolean),
   }
@@ -61,16 +77,31 @@ export const organizationJsonLd = {
     'Systems integration',
   ],
   areaServed: { '@type': 'Country', name: 'United States' },
-  address: LOCATIONS.map(location => ({
-    '@type': 'PostalAddress',
-    addressLocality: location.locality,
-    addressRegion: location.region,
-    addressCountry: location.country,
-  })),
+  telephone: PHONE.intl,
+  // Austin is the street address on the Google Business Profile; Brooklyn
+  // stays city level.
+  address: LOCATIONS.map(location =>
+    location.locality === STREET_ADDRESS.locality
+      ? {
+          '@type': 'PostalAddress',
+          streetAddress: STREET_ADDRESS.street,
+          addressLocality: STREET_ADDRESS.locality,
+          addressRegion: STREET_ADDRESS.region,
+          postalCode: STREET_ADDRESS.postalCode,
+          addressCountry: STREET_ADDRESS.country,
+        }
+      : {
+          '@type': 'PostalAddress',
+          addressLocality: location.locality,
+          addressRegion: location.region,
+          addressCountry: location.country,
+        }
+  ),
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
     email: CONTACT_EMAIL,
+    telephone: PHONE.intl,
     url: absoluteUrl('/contact'),
     availableLanguage: 'English',
     areaServed: 'US',
@@ -110,6 +141,33 @@ export const servicesJsonLd = {
       description: service.description,
       provider: { '@id': ORGANIZATION_ID },
       areaServed: { '@type': 'Country', name: 'United States' },
+    },
+  })),
+}
+
+/** Managed services, with its two monthly plans as offers. */
+export const managedServicesJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${absoluteUrl(MANAGED_SERVICES_PATH)}#service`,
+  name: 'Managed services for web apps',
+  serviceType: 'Web application monitoring and maintenance',
+  description: MANAGED_HEADER.intro,
+  url: absoluteUrl(MANAGED_SERVICES_PATH),
+  provider: { '@id': ORGANIZATION_ID },
+  areaServed: { '@type': 'Country', name: 'United States' },
+  offers: MANAGED_PLANS.map(plan => ({
+    '@type': 'Offer',
+    name: plan.name,
+    url: absoluteUrl(`${MANAGED_SERVICES_PATH}#plans`),
+    price: plan.price,
+    priceCurrency: 'USD',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: plan.price,
+      priceCurrency: 'USD',
+      unitCode: 'MON',
+      unitText: 'month',
     },
   })),
 }

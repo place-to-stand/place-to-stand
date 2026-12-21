@@ -27,7 +27,7 @@
 import { launch } from 'chrome-launcher'
 import puppeteer from 'puppeteer-core'
 
-const DEFAULT_ROUTES = ['/', '/audit', '/how-we-work']
+const DEFAULT_ROUTES = ['/', '/audit', '/process']
 const BASE_URL = process.env.PERF_URL ?? 'http://localhost:3000'
 
 const args = process.argv.slice(2)

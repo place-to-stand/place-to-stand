@@ -32,11 +32,17 @@ each terminate on a grid line — that's expected.
 
 ## Design system
 
-Spacing, type, colours and accent lines all come from named roles: see **`docs/design-system.md`**. Use the
+Spacing, type, colors and accent lines all come from named roles: see **`docs/design-system.md`**. Use the
 spacing roles (`pt-page-start`, `gap-section`, `pb-edge`, `gap-header`, `gap-stack`, `gap-intro`, `p-card`,
 `p-callout`, `py-band`), the type roles (`type-page-title`, `type-section-title`, `type-card-title`, `type-intro`,
 `type-fine`, `bp-label`), and the `Section`, `PageHeader` and `CtaBand` components instead of raw sizes. Pages own
 the gaps between sections; sections have no outer padding. Accent lines use `accent-subtle` or `accent` only.
+
+## Design changes
+
+Before a push that changes layout: `npm run test:design` passes, and you have looked at every picture from
+`npm run review:shots`. The pull request comment or report lists what was checked. The rules are in
+`docs/design-system.md` (Site principles); the steps are the skill in `.claude/skills/site-design-review/SKILL.md`.
 
 ## Type size floor
 
@@ -51,3 +57,23 @@ labels, dates and badges, used sparingly. Nothing under 12px.
   variables from that single block, so a token change there updates everything.
 - No gradients — solid colors only.
 - Mix alignments for visual variety; avoid center-justifying everything.
+
+## Checks and CI
+
+- **CI** (`.github/workflows/ci.yml`) runs `npm run format`, `npm run lint`, `npm run type-check` and
+  `npm run build`, then the design checks (`test:layout`, `test:contrast`, `test:a11y`) on every pull request and push to `main`, on the Node version in `.nvmrc`, with
+  `node_modules` and Next's `.next/cache` restored from the cache.
+- **Formatting is oxfmt** (`.oxfmtrc.json`, migrated from the old Prettier config). It sorts Tailwind classes
+  against `app/globals.css` (`sortTailwindcss.stylesheet`), as prettier-plugin-tailwindcss did, and checks the
+  whole repo in well under a second. `npm run format` checks, `npm run format:write` fixes.
+- **Lint is Oxlint.** Rules live in `lint/config.mjs` (ESLint's flat format: Next's recommended presets from
+  `lint/presets.json`, then the design rules in `lint/rules/design.mjs`); `lint/to-oxlint.mjs` turns it into
+  Oxlint's config. Rules Oxlint implements identically run natively; the rest run from their original ESLint
+  plugins under an alias (`ts-js/`, `react-compiler/`, `react-js/`, `next-js/`, `jsx-a11y-js/`). A disable
+  comment names the rule as lint prints it (`// oxlint-disable-next-line next-js/no-img-element -- why`); a
+  stale one fails lint. Start comments that only mention a directive with other words: Oxlint reads
+  `// eslint-disable …` and `// oxlint-disable …` line comments as directives.
+- **Type-check is TypeScript 7** (`typescript-7`). TypeScript 6 stays installed as `typescript` for Next.js,
+  so run `npm run type-check`, not `npx tsc`.
+- **Pre-push hook** (`.githooks/pre-push`, set up by `npm install`): a push that changes what visitors see builds the
+  site and runs `test:layout` first, about a minute.

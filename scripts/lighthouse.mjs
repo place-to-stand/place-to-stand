@@ -18,7 +18,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 
-const DEFAULT_ROUTES = ['/', '/audit', '/how-we-work']
+const DEFAULT_ROUTES = ['/', '/audit', '/process']
 const BASE_URL = process.env.PERF_URL ?? 'http://localhost:3000'
 const OUT_DIR = '.lighthouse'
 
