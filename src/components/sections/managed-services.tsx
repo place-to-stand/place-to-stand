@@ -45,63 +45,13 @@ const usd = (amount: number) => `$${amount.toLocaleString('en-US')}`
 
 /** The two plans as a real table: a row per fact, a column per plan. */
 export function ManagedPlansSection() {
-  const rows = [
-    { name: 'Scans', cell: (p: Plan) => p.scans },
-    { name: 'Included hours a month', cell: (p: Plan) => p.hours },
-    { name: 'Response time', cell: (p: Plan) => p.response },
-    { name: 'Setup (one time)', cell: (p: Plan) => usd(p.setup) },
-  ]
   return (
     <Section id='plans' className='flex scroll-mt-24 flex-col gap-stack'>
       <Reveal index={0}>
         <Title>Plans</Title>
       </Reveal>
       <Reveal index={1} className='flex flex-col gap-grid-1'>
-        <table className='w-full table-fixed border-collapse text-left text-base'>
-          <caption className='sr-only'>
-            What the Essentials and Standard plans include
-          </caption>
-          <thead>
-            <tr className='align-bottom'>
-              <td className='w-[38%] pb-grid-half' />
-              {MANAGED_PLANS.map(plan => (
-                <th
-                  key={plan.name}
-                  scope='col'
-                  className='pb-grid-half pl-grid-half type-card-title md:pl-grid-1'
-                >
-                  {plan.name}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            <RuledRow as='tr'>
-              <PlanRowName>Monthly fee</PlanRowName>
-              {MANAGED_PLANS.map(plan => (
-                <td
-                  key={plan.name}
-                  className='py-grid-1 pl-grid-half type-item-title md:pl-grid-1'
-                >
-                  {usd(plan.price)}
-                </td>
-              ))}
-            </RuledRow>
-            {rows.map(row => (
-              <RuledRow as='tr' key={row.name}>
-                <PlanRowName>{row.name}</PlanRowName>
-                {MANAGED_PLANS.map(plan => (
-                  <td
-                    key={plan.name}
-                    className='py-grid-half pl-grid-half align-top text-text md:pl-grid-1'
-                  >
-                    {row.cell(plan)}
-                  </td>
-                ))}
-              </RuledRow>
-            ))}
-          </tbody>
-        </table>
+        <ManagedPlansTable />
         <RuledRow as='div' className='pt-grid-1'>
           <p className='max-w-3xl text-base text-text-muted'>
             {MANAGED_PLANS_NOTE}
@@ -109,6 +59,63 @@ export function ManagedPlansSection() {
         </RuledRow>
       </Reveal>
     </Section>
+  )
+}
+
+/** The plans table on its own, shared by this page and Home. */
+export function ManagedPlansTable() {
+  const rows = [
+    { name: 'Scans', cell: (p: Plan) => p.scans },
+    { name: 'Included hours a month', cell: (p: Plan) => p.hours },
+    { name: 'Response time', cell: (p: Plan) => p.response },
+    { name: 'Setup (one time)', cell: (p: Plan) => usd(p.setup) },
+  ]
+  return (
+    <table className='w-full table-fixed border-collapse text-left text-base'>
+      <caption className='sr-only'>
+        What the Essentials and Standard plans include
+      </caption>
+      <thead>
+        <tr className='align-bottom'>
+          <td className='w-[38%] pb-grid-half' />
+          {MANAGED_PLANS.map(plan => (
+            <th
+              key={plan.name}
+              scope='col'
+              className='pb-grid-half pl-grid-half type-card-title md:pl-grid-1'
+            >
+              {plan.name}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        <RuledRow as='tr'>
+          <PlanRowName>Monthly fee</PlanRowName>
+          {MANAGED_PLANS.map(plan => (
+            <td
+              key={plan.name}
+              className='py-grid-1 pl-grid-half type-item-title md:pl-grid-1'
+            >
+              {usd(plan.price)}
+            </td>
+          ))}
+        </RuledRow>
+        {rows.map(row => (
+          <RuledRow as='tr' key={row.name}>
+            <PlanRowName>{row.name}</PlanRowName>
+            {MANAGED_PLANS.map(plan => (
+              <td
+                key={plan.name}
+                className='py-grid-half pl-grid-half align-top text-text md:pl-grid-1'
+              >
+                {row.cell(plan)}
+              </td>
+            ))}
+          </RuledRow>
+        ))}
+      </tbody>
+    </table>
   )
 }
 type Plan = (typeof MANAGED_PLANS)[number]

@@ -1,5 +1,9 @@
 import type { Message } from '@/src/components/patterns/message-card'
 import { heatonistCaseStudy } from '@/src/lib/case-study-heatonist'
+import {
+  MANAGED_HEADER,
+  MANAGED_SERVICES_PATH,
+} from '@/src/lib/managed-services'
 
 /**
  * Home page copy (approved Nov 13). The hero, steps, ownership and closing
@@ -17,7 +21,8 @@ export const HOME_PROOF = {
   label: 'Client Results',
   // A no-break space keeps "Hot Ones" on one line.
   title: 'Building for Heatonist since 2023, and Hot\u00a0Ones since 2025.',
-  body: 'Online stores and Shopify apps for Heatonist and its long-time partner, Hot Ones. We’re still on the team.',
+  // The last sentence names the offer (Dec 21), in the case study's words.
+  body: 'Online stores and Shopify apps for Heatonist and its long-time partner, Hot Ones. We’re still their engineering team, by the hour.',
   // The case study's numbers; the first drops its "since April 2023", which
   // the title already says.
   stats: heatonistCaseStudy.stats.map(s => ({
@@ -26,6 +31,10 @@ export const HOME_PROOF = {
   })),
   links: [
     { label: 'Read the Heatonist case study', href: '/clients/heatonist' },
+    {
+      label: 'See senior engineers for your team',
+      href: '/platform#senior-help',
+    },
   ],
 } as const
 
@@ -161,4 +170,14 @@ export const WHO_YOU_WORK_WITH_HOME = {
 /** Home's "How it works" intro: moved here from "Who you work with" (Nov 15)
  *  so the AI workflow and the 5x stay on Home. */
 export const HOW_IT_WORKS_HOME_INTRO =
-  'Bring us one fix or a whole new system. The most important piece ships first, so you’re using real software in weeks, not months. AI writes much of the code and an engineer checks every change, so work moves up to 5x faster.'
+  'The most important piece ships first, so you’re using real software in weeks, not months.'
+
+/** Managed services on Home, right after the Heatonist proof (Dec 21): our
+ *  most packaged offer, with its two plans. Words from the Managed services
+ *  page, so both say the same thing. */
+export const HOME_MANAGED = {
+  label: 'Managed Services',
+  title: MANAGED_HEADER.title,
+  intro: MANAGED_HEADER.intro,
+  link: { label: 'See managed services', href: MANAGED_SERVICES_PATH },
+} as const

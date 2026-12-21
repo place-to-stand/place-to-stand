@@ -1,6 +1,7 @@
 import { Hero } from '@/src/components/sections/hero'
 import { ClientLogosSection } from '@/src/components/sections/client-logos-section'
 import { ProofSection } from '@/src/components/sections/proof'
+import { ManagedHomeSection } from '@/src/components/sections/managed-home'
 import { ClientQuotesSection } from '@/src/components/sections/client-quotes'
 import { SoundFamiliarSection } from '@/src/components/sections/sound-familiar'
 import { WhoYouWorkWithSection } from '@/src/components/sections/who-you-work-with'
@@ -25,6 +26,12 @@ export function HomeTemplate() {
       </Hero>
       <Band tone='light'>
         <ProofSection />
+      </Band>
+      {/* Our most packaged offer, right after the proof (Dec 21). */}
+      <Band tone='dark'>
+        <ManagedHomeSection />
+      </Band>
+      <Band tone='light'>
         <ClientQuotesSection />
       </Band>
       <Band tone='dark'>

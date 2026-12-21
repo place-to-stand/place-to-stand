@@ -1,5 +1,7 @@
+import type { Route } from 'next'
 import type { ReactNode } from 'react'
 import { RuledList, RuledRow } from '@/src/components/boxes'
+import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { cn } from '@/src/lib/utils'
 
 /**
@@ -7,7 +9,13 @@ import { cn } from '@/src/lib/utils'
  * at most one quiet note ("Instead of HubSpot or Pipedrive"). No boxes: the
  * name is the hierarchy. For things that run long or uneven, use NamedRows.
  */
-export type Item = { name: string; body: string; note?: string }
+export type Item = {
+  name: string
+  body: string
+  note?: string
+  /** Where to read more: a page, or a section on this one. */
+  link?: { label: string; href: `/${string}` }
+}
 
 export function ItemGrid({
   items,
@@ -48,6 +56,11 @@ export function ItemGrid({
           <p className='text-base text-pretty text-text-muted'>{item.body}</p>
           {item.note && (
             <p className='text-sm text-pretty text-text-muted'>{item.note}</p>
+          )}
+          {item.link && (
+            <ArrowLink href={item.link.href as Route} className='mt-grid-half'>
+              {item.link.label}
+            </ArrowLink>
           )}
         </RuledRow>
       ))}

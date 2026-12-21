@@ -1,6 +1,4 @@
 /* oxlint-disable design/no-raw-border -- the timeline's own line */
-import type { Route } from 'next'
-import Link from 'next/link'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
@@ -10,8 +8,9 @@ import { cn } from '@/src/lib/utils'
 
 /**
  * The five steps. Variants:
- * - timeline: the steps along one line, down the left edge and across the top
- *   from xl, optionally with the billing promise and a link to Process (Home).
+ * - timeline: each step's time and name along one line, down the left edge
+ *   and across the top from xl, optionally with the billing promise and a
+ *   link to Process (Home). Just the facts (Dec 21); Process has the detail.
  * - rows: one ruled row per step with its full detail (Process).
  * Tone: light on Process, dark on Home (Nov 14).
  */
@@ -72,20 +71,7 @@ function StepsTimeline({
               <TimelineMark first={i === 0} last={i === STEPS.length - 1} />
               {/* How long it takes is what the eye runs along the line. */}
               <span className='type-time'>{step.time}</span>
-              <div className='flex max-w-sm flex-col items-start gap-grid-1'>
-                <h3 className='type-card-title'>{step.name}</h3>
-                <p className='text-base text-pretty text-text-muted'>
-                  {step.summary}
-                </p>
-                {step.link && (
-                  <Link
-                    href={step.link.href as Route}
-                    className='link-inline text-base'
-                  >
-                    {step.link.label}
-                  </Link>
-                )}
-              </div>
+              <h3 className='type-card-title'>{step.name}</h3>
             </li>
           ))}
         </ol>

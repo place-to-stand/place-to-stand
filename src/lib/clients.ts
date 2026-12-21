@@ -186,6 +186,11 @@ export type ClientRow = {
   sites?: readonly string[]
   /** A page on this site instead (our own row). */
   page?: { href: string; label: string }
+  /** A photo from their own site, cut to the 16:10 work frame. */
+  photo?: { src: string; alt: string }
+  /** No photo: their logos on a dark tile, by `clients` title. A row with
+   * neither (our own) shows our mark. */
+  logos?: readonly string[]
 }
 
 /** The rows on /clients, grouped like the Platform page so a visitor finds
@@ -200,18 +205,27 @@ export const CLIENT_GROUPS: ReadonlyArray<{
     rows: [
       {
         name: 'Blake Brown Beauty',
+        photo: {
+          src: '/work-blake-brown-beauty-photo.jpg',
+          alt: 'A model with full, tousled hair in a metallic jacket, from a Blake Brown Beauty campaign.',
+        },
         who: 'Haircare founded by Blake Lively.',
         built: 'We built and maintain its Shopify store.',
         sites: [site('Blake Brown Beauty')],
       },
       {
         name: 'Florence by Mills',
+        photo: {
+          src: '/work-florence-by-mills-beauty-photo.jpg',
+          alt: 'Millie Bobby Brown among purple flowers in a Florence by Mills campaign photo.',
+        },
         who: 'Clean beauty and skincare founded by Millie Bobby Brown.',
         built: 'We built and maintained its Shopify store.',
         sites: [site('Florence by Mills Beauty')],
       },
       {
         name: 'Betsy & Adam, Blondie Nites and Xscape Evenings',
+        logos: ['Betsy & Adam', 'Blondie Nites', 'Xscape Evenings'],
         who: 'Three eveningwear brands under one owner.',
         built: 'We’re the engineering team for all three Shopify stores.',
         sites: [
@@ -222,12 +236,20 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       },
       {
         name: 'GreenWATT USA',
+        photo: {
+          src: '/work-greenwatt-usa-photo.jpg',
+          alt: 'Rows of solar panels across a field, seen from above.',
+        },
         who: 'A marketplace that connects community solar providers with business customers ready to sign up.',
         built: 'We built the marketplace and the way customers apply.',
         sites: [site('GreenWATT USA')],
       },
       {
         name: 'Up the Wall',
+        photo: {
+          src: '/work-up-the-wall-photo.jpg',
+          alt: 'A customer holding a Park & Hang movie poster printed by Up the Wall.',
+        },
         who: 'Print on demand for the highest-quality prints: “Design it, publish it, sell it. We’ll print it, pack it, and ship it.”',
         built:
           'We built the Shopify app behind it and their own copy of our portal.',
@@ -237,6 +259,10 @@ export const CLIENT_GROUPS: ReadonlyArray<{
         // Only officinadelbere1397.com is on file; add the Officina 1397
         // store's address here once we have it.
         name: 'Officina del Bere 1397',
+        photo: {
+          src: '/work-officina-del-bere-1397-photo.jpg',
+          alt: 'Shelves of wine and spirits under brass pendant lamps at Officina del Bere 1397.',
+        },
         who: 'Wine and bar accessories.',
         built:
           'We built both of its Shopify stores, Officina 1397 and Officina del Bere 1397.',
@@ -244,6 +270,7 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       },
       {
         name: 'The Rounds',
+        logos: ['The Rounds'],
         who: 'A bakery in Brooklyn.',
         built: 'We look after its Shopify store and keep adding to it.',
         sites: [site('The Rounds')],
@@ -262,12 +289,20 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       },
       {
         name: '9 Point Studios',
+        photo: {
+          src: '/work-9-point-studios-photo.jpg',
+          alt: 'Two musicians playing acoustic guitars in a 9 Point Studios control room.',
+        },
         who: 'A recording and video studio for artists.',
         built: 'They run on their own copy of our portal.',
         sites: [site('9 Point Studios')],
       },
       {
         name: 'The Good for Nothings Club',
+        photo: {
+          src: '/work-the-good-for-nothings-club-photo.jpg',
+          alt: 'A rehearsal room with a drum kit, amps and guitars on the wall, lit red and green.',
+        },
         who: 'A creators club in Austin.',
         built: 'We built its website and member portal.',
         sites: [site('The Good for Nothings Club')],
@@ -279,6 +314,10 @@ export const CLIENT_GROUPS: ReadonlyArray<{
     rows: [
       {
         name: 'Jeremy Turner',
+        photo: {
+          src: '/work-jeremy-turner-photo.jpg',
+          alt: 'Jeremy Turner in headphones, recording in the studio.',
+        },
         who: 'A composer for film and stage.',
         built:
           'We built his studio’s site and sites for two of his projects, Echo & Wave and Small Isles.',
@@ -286,12 +325,14 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       },
       {
         name: 'Lifepacks',
+        logos: ['Lifepacks'],
         who: 'Product guides that earn their writers a commission.',
         built: 'We built all of it.',
         sites: [site('Lifepacks')],
       },
       {
         name: 'so many cults',
+        logos: ['so many cults'],
         who: 'A band.',
         built: 'We built its website.',
         sites: [site('so many cults')],

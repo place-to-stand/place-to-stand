@@ -96,3 +96,32 @@ export const services: Service[] = [
     ],
   },
 ]
+
+/** Where each offer is told in full: its Platform section or its own page. */
+const OFFER_LINKS: Record<
+  string,
+  { label: string; href: `/${string}`; name?: string }
+> = {
+  'run-your-business': { label: 'See the system', href: '/platform#run' },
+  'sell-online': { label: 'See stores', href: '/platform#sell' },
+  // Short here: the full name is its section's title further down.
+  'senior-help': {
+    name: 'Senior engineers',
+    label: 'See how we join',
+    href: '/platform#senior-help',
+  },
+  'managed-services': {
+    label: 'See managed services',
+    href: '/platform/managed-services',
+  },
+}
+
+/** The four offers at the top of Platform (Dec 21), so every offer is in
+ *  one place: the same names and taglines as this list, each linking on. */
+export const PLATFORM_OFFERS = services
+  .filter(s => s.slug in OFFER_LINKS)
+  .map(s => ({
+    name: OFFER_LINKS[s.slug].name ?? s.title,
+    body: `${s.tagline}.`,
+    link: OFFER_LINKS[s.slug],
+  }))

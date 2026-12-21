@@ -53,8 +53,8 @@ const PROFILES = [
 /**
  * Footer, on four even columns from top to bottom (Dec 20), so every edge
  * lines up:
- * - who we are, in the light reading face under a page that ends in bold,
- *   with phone and address; the newsletter takes the right half;
+ * - who we are, at intro size (smaller since Dec 21), with phone and
+ *   address; the newsletter takes the right half;
  * - the page links, the long list split in two so none runs long;
  * - one line of fine print: copyright, legal links, profiles.
  *
@@ -65,11 +65,11 @@ export async function Footer() {
   const year = await currentYear()
   return (
     <footer className='bg-bg-card text-text-muted'>
-      <div className='mx-auto flex w-full max-w-content flex-col gap-grid-3 px-grid-1 pt-grid-3 pb-grid-2 lg:px-grid-2 lg:pt-grid-4'>
+      <div className='mx-auto flex w-full max-w-content flex-col gap-grid-3 px-grid-1 pt-grid-3 pb-grid-2 lg:px-grid-2'>
         <div className='grid gap-x-grid-1 gap-y-grid-2 md:grid-cols-2'>
           <div className='flex flex-col gap-grid-1'>
             <LogoLockup className='w-fit' />
-            <p className='max-w-lg type-voice text-balance text-text'>
+            <p className='max-w-md type-intro text-balance text-text'>
               A founder-led software agency in Austin and Brooklyn. Senior
               engineers who build software you own.
             </p>
