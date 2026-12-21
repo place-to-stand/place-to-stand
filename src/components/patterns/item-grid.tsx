@@ -58,9 +58,12 @@ export function ItemGrid({
             <p className='text-sm text-pretty text-text-muted'>{item.note}</p>
           )}
           {item.link && (
-            <ArrowLink href={item.link.href as Route} className='mt-grid-half'>
-              {item.link.label}
-            </ArrowLink>
+            // Pushed to the bottom, so links in one row line up.
+            <span className='mt-auto pt-grid-half'>
+              <ArrowLink href={item.link.href as Route}>
+                {item.link.label}
+              </ArrowLink>
+            </span>
           )}
         </RuledRow>
       ))}

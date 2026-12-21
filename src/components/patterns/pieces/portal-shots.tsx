@@ -92,6 +92,16 @@ export const PORTAL_SCREEN_SHOTS = [
     src: '/portal/s-managed.webp',
     alt: 'Managed services: each client’s contract with its last report, next run and findings to review.',
   },
+  {
+    caption: 'Keyboard shortcuts',
+    src: '/portal/s-keys.webp',
+    alt: 'The keyboard shortcuts: search and go anywhere, save, undo, move between rows, cards and projects, and format text, all from the keyboard.',
+  },
+  {
+    caption: 'On a phone',
+    src: '/portal/s-phone.webp',
+    alt: 'The portal on three phones: the companies list, a company with its hours and billing, and a lead with its follow-up and contacts.',
+  },
 ] as const
 
 /** The stage carries the description, so the image itself is decorative. */

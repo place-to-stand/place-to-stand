@@ -8,7 +8,7 @@ import { PortalCarousel } from '@/src/components/sections/portal-carousel'
 import { PORTAL_SCREENS } from '@/src/lib/portal'
 
 /**
- * Portal, "See it whole": six full screens from the portal redesign in a
+ * Portal, "See it whole": the portal redesign's full screens in a
  * carousel, the same app the module pictures are cropped from. Tone: dark.
  */
 export function PortalScreensSection() {
