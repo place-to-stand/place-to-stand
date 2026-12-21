@@ -383,7 +383,7 @@ Approved Nov 10:
 
 Approved Nov 13:
 
-6. **Lifted-out pieces.** Client work and the portal are shown as lifted-out pieces of real UI (UiPiece): one piece of the screen, enlarged and layered on the blueprint, built as HTML, sample data only. No full-page screenshots or lifestyle photos in new sections.
+6. **Lifted-out pieces.** Client work is shown as lifted-out pieces of real UI (UiPiece): one piece of the screen, enlarged and layered on the blueprint, sample data only. The portal uses dark crops of its redesign (Dec 21, `pieces/portal-shots.tsx`, files in `public/portal/`), made-up data, no dollar amounts. No lifestyle photos in new sections.
 
 Every photo, screenshot and video sits in `MediaFrame` (`patterns/media-frame.tsx`): `shape='work'` (16:10), `'person'` (1:1), `'portrait'` (4:5) or `'wide'` (21:9), with `wideFrom` to switch to 21:9 from a breakpoint up. `design/no-raw-aspect` fails any other aspect ratio; drawings that need their own box say so in a disable comment.
 

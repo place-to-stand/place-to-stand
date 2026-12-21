@@ -6,9 +6,9 @@ import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { ItemGrid, type Item } from '@/src/components/patterns/item-grid'
 import {
   CodeReviewPiece,
-  CrmPiece,
   OrderIntakePiece,
 } from '@/src/components/patterns/pieces/platform'
+import { PortalModuleShot } from '@/src/components/patterns/pieces/portal-shots'
 import { RuledList, RuledRow } from '@/src/components/boxes'
 import {
   DATA_HOME,
@@ -115,7 +115,7 @@ export function OfferDetail({ offer }: { offer: Offer }) {
       title={offer.name}
       intro={offer.summary}
       quotes={offer.quotes}
-      piece={run ? <CrmPiece /> : <OrderIntakePiece />}
+      piece={run ? <PortalModuleShot id='crm' /> : <OrderIntakePiece />}
       modules={offer.modules}
       columns={run ? 4 : 3}
       after={
