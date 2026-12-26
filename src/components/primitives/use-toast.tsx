@@ -28,6 +28,9 @@ export function toast({ title, description, variant }: ToastData) {
     title,
     description,
     type: variant ?? 'default',
+    // An error is the visitor's only way to learn the send failed: keep it
+    // up long enough to read and copy the address.
+    timeout: variant === 'destructive' ? 30000 : undefined,
   })
   return {
     id,

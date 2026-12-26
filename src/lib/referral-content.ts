@@ -114,8 +114,8 @@ export const referralContent = {
     note: 'Payouts require referrers to be accepted into the program and set up as 1099 contractors.',
     noteCta: 'Contact us to join.',
     pdfCta: 'Join at placetostandagency.com/contact.',
-    href: '/contact?subject=Referral%20program',
-    url: 'https://placetostandagency.com/contact?subject=Referral%20program',
+    href: '/contact?subject=Referral%20program#message',
+    url: 'https://placetostandagency.com/contact?subject=Referral%20program#message',
   },
 
   audit: {

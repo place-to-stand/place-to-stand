@@ -212,6 +212,7 @@ export function ContactSection() {
             isSuccess ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
           aria-hidden={isSuccess}
+          inert={isSuccess}
         >
           {/* Trap for form-filling bots: visually hidden and out of the tab
               order. Screen readers still reach it, so its label tells

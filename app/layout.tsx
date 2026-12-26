@@ -99,6 +99,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <LogoFilters />
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={webSiteJsonLd} />
+        {/* Without JavaScript nothing reveals the sections: show them. */}
+        <noscript>
+          <style>
+            {
+              '[data-animated-section],[data-reveal]{opacity:1!important;transform:none!important}'
+            }
+          </style>
+        </noscript>
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}

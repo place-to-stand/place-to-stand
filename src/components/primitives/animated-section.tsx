@@ -183,6 +183,7 @@ export function Reveal({
 
   return (
     <div
+      data-reveal
       style={{
         transitionProperty: 'opacity, transform',
         transitionTimingFunction: 'var(--ease-enter)',

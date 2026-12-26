@@ -43,6 +43,17 @@ const nextConfig = {
       { source: '/how-we-work', destination: '/process', permanent: true },
       { source: '/team', destination: '/about', permanent: true },
       { source: '/field-notes', destination: '/blog', permanent: true },
+      // The founder photos' old file names (Dec 26), still in image search.
+      {
+        source: '/1652631488914.jpeg',
+        destination: '/team-jason.jpg',
+        permanent: true,
+      },
+      {
+        source: '/259858081_219018533698595_237774923102850579_n.jpg',
+        destination: '/team-kris.jpg',
+        permanent: true,
+      },
     ]
   },
   async headers() {
