@@ -117,11 +117,11 @@ export async function Footer() {
           ))}
         </div>
 
-        <div className='grid gap-x-grid-1 gap-y-grid-half border-t border-border pt-grid-1 text-sm md:grid-cols-4 md:items-center'>
-          <p className='md:col-span-2'>
+        <div className='grid gap-x-grid-1 gap-y-grid-half border-t border-border pt-grid-1 text-sm md:grid-cols-[1fr_auto_1fr] md:items-center'>
+          <p>
             &copy; {FOUNDING_YEAR}&ndash;{year} Place To Stand Agency LLC
           </p>
-          <ul className='flex gap-grid-1'>
+          <ul className='flex gap-grid-1 md:justify-center'>
             {LEGAL.map(link => (
               <li key={link.label}>
                 <Link href={link.href} className={cn(LINK, 'text-sm')}>
@@ -130,7 +130,7 @@ export async function Footer() {
               </li>
             ))}
           </ul>
-          <ul className='-ml-1 flex items-center gap-grid-half max-md:order-first'>
+          <ul className='flex items-center gap-grid-half max-md:order-first max-md:-ml-1 md:-mr-1 md:justify-end'>
             {PROFILES.map(profile => (
               <li key={profile.name}>
                 <SocialIcon
