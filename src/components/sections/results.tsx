@@ -4,7 +4,7 @@ import { SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { StatTile } from '@/src/components/boxes'
 import { heatonistCaseStudy } from '@/src/lib/case-study-heatonist'
-import { LineupPiece } from '@/src/components/patterns/pieces/heatonist'
+import { HotOnesCardsPiece } from '@/src/components/patterns/pieces/heatonist-live'
 
 /** The three Heatonist numbers in a row (Clients, and Home's Client
  *  Results). One copy of the words, from the case study. */
@@ -45,7 +45,7 @@ export function ResultsSection() {
           </ArrowLink>
         </Reveal>
         <Reveal index={1} className='lg:col-span-6'>
-          <LineupPiece />
+          <HotOnesCardsPiece />
         </Reveal>
       </div>
       <Reveal index={2}>

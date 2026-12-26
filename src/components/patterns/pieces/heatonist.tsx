@@ -90,33 +90,6 @@ export function ProductCardPiece({ className, compact }: PieceProps) {
   )
 }
 
-export function LineupPiece({ className, compact }: PieceProps) {
-  return (
-    <UiPiece
-      alt='The Hot Ones lineup on hotones.com: ten sauces in a row, numbered 1 to 10 by heat.'
-      caption='The lineup · hotones.com'
-      width='lg'
-      compact={compact}
-      className={className}
-    >
-      <div className='flex flex-col gap-grid-half p-grid-1'>
-        <span className='flex items-baseline justify-between gap-grid-half'>
-          <span className='type-card-title'>The lineup</span>
-          <span className='type-fine'>Season 31</span>
-        </span>
-        <ol className='grid grid-cols-10 items-end gap-1 border-t border-border pt-grid-half'>
-          {Array.from({ length: 10 }, (_, i) => (
-            <li key={i} className='flex flex-col items-center gap-1'>
-              <Bottle accent={i === 9} className='h-16 w-auto sm:h-20' />
-              <span className='font-mono text-xs text-text-muted'>{i + 1}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </UiPiece>
-  )
-}
-
 /** Real kinds of change from the case study, in the order we shipped them. */
 const CHANGES = [
   { tag: 'Search', text: 'Filters on every collection and search page' },

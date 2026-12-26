@@ -5,9 +5,9 @@ import {
 } from '@/src/components/patterns/section'
 import { RuledList, RuledRow, StatTile } from '@/src/components/boxes'
 import {
-  LineupPiece,
-  ProductCardPiece,
-} from '@/src/components/patterns/pieces/heatonist'
+  HeatonistSearchPiece,
+  HotOnesCardsPiece,
+} from '@/src/components/patterns/pieces/heatonist-live'
 import { ItemGrid } from '@/src/components/patterns/item-grid'
 import { Quote } from '@/src/components/patterns/quote'
 import { CtaBand } from '@/src/components/sections/cta-band'
@@ -119,7 +119,7 @@ export function CaseStudyTemplate() {
                 </RuledRow>
               ))}
             </RuledList>
-            <ProductCardPiece className='lg:col-span-5' />
+            <HeatonistSearchPiece className='lg:col-span-5' />
           </div>
         </Section>
       </Band>
@@ -146,7 +146,7 @@ export function CaseStudyTemplate() {
               intro={cs.hotOnes}
             />
           </div>
-          <LineupPiece className='lg:col-span-7' />
+          <HotOnesCardsPiece className='lg:col-span-7' />
         </Section>
       </Band>
 
