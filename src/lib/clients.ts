@@ -206,8 +206,8 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       {
         name: 'Blake Brown Beauty',
         photo: {
-          src: '/work-blake-brown-beauty-photo.jpg',
-          alt: 'A model with full, tousled hair in a metallic jacket, from a Blake Brown Beauty campaign.',
+          src: '/work-blake-brown-beauty-shot.webp',
+          alt: 'Blake Brown Beauty bottles lined up on gold hexagon stands.',
         },
         who: 'Haircare founded by Blake Lively.',
         built: 'We built and maintain its Shopify store.',
@@ -216,8 +216,8 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       {
         name: 'Florence by Mills',
         photo: {
-          src: '/work-florence-by-mills-beauty-photo.jpg',
-          alt: 'Millie Bobby Brown among purple flowers in a Florence by Mills campaign photo.',
+          src: '/work-florence-by-mills-shot.webp',
+          alt: 'Two Florence by Mills products: a pink body wash and a jar of mint under-eye pads.',
         },
         who: 'Clean beauty and skincare founded by Millie Bobby Brown.',
         built: 'We built and maintained its Shopify store.',
@@ -247,8 +247,8 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       {
         name: 'Up the Wall',
         photo: {
-          src: '/work-up-the-wall-photo.jpg',
-          alt: 'A customer holding a Park & Hang movie poster printed by Up the Wall.',
+          src: '/work-up-the-wall-shot.webp',
+          alt: 'The Up the Wall app inside Shopify, with its getting-started steps.',
         },
         who: 'Print on demand for the highest-quality prints: “Design it, publish it, sell it. We’ll print it, pack it, and ship it.”',
         built:
@@ -270,7 +270,10 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       },
       {
         name: 'The Rounds',
-        logos: ['The Rounds'],
+        photo: {
+          src: '/work-the-rounds-shot.webp',
+          alt: 'A gold tray of round shortbread biscuits from The Rounds.',
+        },
         who: 'A bakery in Brooklyn.',
         built: 'We look after its Shopify store and keep adding to it.',
         sites: [site('The Rounds')],
@@ -290,8 +293,8 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       {
         name: '9 Point Studios',
         photo: {
-          src: '/work-9-point-studios-photo.jpg',
-          alt: 'Two musicians playing acoustic guitars in a 9 Point Studios control room.',
+          src: '/work-9-point-studios-shot.webp',
+          alt: 'The control room at 9 Point Studios: console, monitors and racks of gear.',
         },
         who: 'A recording and video studio for artists.',
         built: 'They run on their own copy of our portal.',
@@ -315,8 +318,8 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       {
         name: 'Jeremy Turner',
         photo: {
-          src: '/work-jeremy-turner-photo.jpg',
-          alt: 'Jeremy Turner in headphones, recording in the studio.',
+          src: '/work-jeremy-turner-shot.webp',
+          alt: 'A glowing sculpture floating on a dark lake at night, from Jeremy Turner’s portfolio.',
         },
         who: 'A composer for film and stage.',
         built:
@@ -325,14 +328,20 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       },
       {
         name: 'Lifepacks',
-        logos: ['Lifepacks'],
+        photo: {
+          src: '/work-lifepacks-shot.webp',
+          alt: 'A Lifepacks product card: a stand mixer with a link to buy it and a line from the writer.',
+        },
         who: 'Product guides that earn their writers a commission.',
         built: 'We built all of it.',
         sites: [site('Lifepacks')],
       },
       {
         name: 'so many cults',
-        logos: ['so many cults'],
+        photo: {
+          src: '/work-so-many-cults-shot.webp',
+          alt: 'The latest release on the so many cults site: EP cover art beside the track list.',
+        },
         who: 'A band.',
         built: 'We built its website.',
         sites: [site('so many cults')],
