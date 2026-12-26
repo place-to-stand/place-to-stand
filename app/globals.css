@@ -174,6 +174,10 @@
   @media (width >= 48rem) {
     font-size: 3.75rem; /* 60 */
   }
+  /* Wide screens: the page's point outweighs everything under it. */
+  @media (width >= 80rem) {
+    font-size: 4.5rem; /* 72 */
+  }
 }
 @utility type-section-title {
   font-family: var(--font-space-grotesk);

@@ -115,10 +115,14 @@ function PortalFrame({
   shot,
   sizes,
   className,
+  width = 1280,
+  height = 800,
 }: {
   shot: Shot
   sizes: string
   className?: string
+  width?: number
+  height?: number
 }) {
   return (
     <figure
@@ -131,8 +135,8 @@ function PortalFrame({
       <Image
         src={shot.src}
         alt={shot.alt}
-        width={1280}
-        height={800}
+        width={width}
+        height={height}
         sizes={sizes}
         className='relative block h-auto w-full border border-border'
       />
@@ -152,6 +156,37 @@ export function PortalModuleShot({
     <PortalFrame
       shot={MODULE_SHOTS[id]}
       sizes='(min-width: 1024px) 640px, 100vw'
+      className={className}
+    />
+  )
+}
+
+/** Home's Managed services picture: the contracts list, cropped tight. */
+export function PortalManagedShot({ className }: { className?: string }) {
+  return (
+    <PortalFrame
+      shot={{
+        src: '/portal/m-managed.webp',
+        alt: 'Managed services in the portal: one card per client with its last report, next run and findings to review.',
+      }}
+      sizes='(min-width: 1280px) 800px, 100vw'
+      className={className}
+    />
+  )
+}
+
+/** Home's set piece: the project board, full width, cut off below its
+ *  cards so no empty board shows. */
+export function PortalBoardWide({ className }: { className?: string }) {
+  return (
+    <PortalFrame
+      shot={{
+        src: '/portal/w-board.webp',
+        alt: PORTAL_SCREEN_SHOTS[3].alt,
+      }}
+      width={1600}
+      height={620}
+      sizes='(min-width: 1440px) 1344px, 100vw'
       className={className}
     />
   )

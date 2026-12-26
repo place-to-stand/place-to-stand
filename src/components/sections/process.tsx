@@ -3,6 +3,10 @@ import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { RuledRow } from '@/src/components/boxes'
+import {
+  PortalModuleShot,
+  PortalBoardWide,
+} from '@/src/components/patterns/pieces/portal-shots'
 import { BILLING, STEPS } from '@/src/lib/offers'
 import { cn } from '@/src/lib/utils'
 
@@ -76,6 +80,12 @@ function StepsTimeline({
           ))}
         </ol>
       </Reveal>
+      {/* Home: the project board the steps run on, full width. */}
+      {showBilling && (
+        <Reveal index={2}>
+          <PortalBoardWide />
+        </Reveal>
+      )}
       {(showBilling || showLink) && (
         <Reveal
           index={2}
@@ -122,31 +132,40 @@ function TimelineMark({ first, last }: { first: boolean; last: boolean }) {
 
 function StepsRows() {
   return (
-    <Section className='flex flex-col gap-stack'>
-      <Reveal index={0}>
-        <SectionHeading
-          label='The Steps'
-          title='Five steps, each with a time.'
-        />
-      </Reveal>
-      <Reveal index={1}>
-        <ol className='flex flex-col'>
-          {STEPS.map(step => (
-            <RuledRow
-              key={step.number}
-              className='grid gap-grid-1 py-grid-1 last:pb-0 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-x-grid-2 md:py-grid-2 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]'
-            >
-              {/* The time leads, as on Home. */}
-              <span className='type-time'>{step.time}</span>
-              <div className='grid gap-grid-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,5fr)] lg:gap-x-grid-2'>
-                <h3 className='type-card-title'>{step.name}</h3>
-                <p className='text-base text-pretty text-text-muted'>
-                  {step.detail}
-                </p>
-              </div>
-            </RuledRow>
-          ))}
-        </ol>
+    <Section className='grid gap-stack xl:grid-cols-12 xl:gap-x-grid-2'>
+      <div className='flex flex-col gap-stack xl:col-span-6'>
+        <Reveal index={0}>
+          <SectionHeading
+            label='The Steps'
+            title='Five steps, each with a time.'
+          />
+        </Reveal>
+        <Reveal index={1}>
+          <ol className='flex flex-col'>
+            {STEPS.map(step => (
+              <RuledRow
+                key={step.number}
+                className='grid gap-grid-half py-grid-1 last:pb-0 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-grid-1'
+              >
+                {/* The time leads, as on Home. */}
+                <span className='type-time'>{step.time}</span>
+                <div className='flex flex-col gap-grid-half'>
+                  <h3 className='type-card-title'>{step.name}</h3>
+                  <p className='text-base text-pretty text-text-muted'>
+                    {step.detail}
+                  </p>
+                </div>
+              </RuledRow>
+            ))}
+          </ol>
+        </Reveal>
+      </div>
+      {/* What the client sees from the first release on: their own page in
+          the portal. It stays in view while the steps scroll past. */}
+      <Reveal index={2} className='xl:col-span-6'>
+        <div className='xl:sticky xl:top-grid-5'>
+          <PortalModuleShot id='client' />
+        </div>
       </Reveal>
     </Section>
   )

@@ -3,7 +3,8 @@ import { Reveal } from '@/src/components/primitives/animated-section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { TrackedLink } from '@/src/components/primitives/tracked-link'
-import { ItemGrid } from '@/src/components/patterns/item-grid'
+import { RuledList, RuledRow } from '@/src/components/boxes'
+import { PortalModuleShot } from '@/src/components/patterns/pieces/portal-shots'
 
 const REPO_URL = 'https://github.com/place-to-stand/place-to-stand-portal'
 
@@ -30,15 +31,27 @@ const BEATS = [
 
 export function PortalSection() {
   return (
-    <Section id='portal' className='flex scroll-mt-24 flex-col'>
-      <Reveal index={0} className='flex flex-col gap-stack'>
+    <Section
+      id='portal'
+      className='grid scroll-mt-24 gap-stack xl:grid-cols-12 xl:items-center xl:gap-x-grid-2'
+    >
+      <Reveal index={0} className='flex flex-col gap-stack xl:col-span-5'>
         <SectionHeading
           label='How We Build'
           title='Humans decide. Agents build. We check.'
           intro='Working this way, we ship up to 5x faster than a traditional team. Sign in any time to see the work, your hours left and your invoices.'
-          beside
         />
-        <ItemGrid items={BEATS} columns={3} />
+        <RuledList>
+          {BEATS.map(beat => (
+            <RuledRow
+              key={beat.name}
+              className='flex flex-col gap-grid-half py-grid-half'
+            >
+              <h3 className='type-card-title'>{beat.name}</h3>
+              <p className='text-base text-text-muted'>{beat.body}</p>
+            </RuledRow>
+          ))}
+        </RuledList>
         <div className='flex flex-wrap gap-x-grid-2 gap-y-grid-1'>
           <ArrowLink href={'/services/portal' as Route}>
             See the portal
@@ -57,6 +70,10 @@ export function PortalSection() {
             <span className='sr-only'> (opens in a new tab)</span>
           </TrackedLink>
         </div>
+      </Reveal>
+      {/* Every change starts as a task on this board. */}
+      <Reveal index={1} className='xl:col-span-7'>
+        <PortalModuleShot id='tasks' />
       </Reveal>
     </Section>
   )

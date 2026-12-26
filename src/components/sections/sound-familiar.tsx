@@ -41,8 +41,13 @@ export function SoundFamiliarSection() {
               index={i + 1}
               className='grid gap-grid-1 xl:grid-cols-12 xl:items-center'
             >
-              <h3 className='type-card-title xl:col-span-2'>{group.name}</h3>
-              <ul className='grid gap-grid-1 max-md:-mx-grid-1 max-md:-mb-grid-half max-md:snap-x max-md:snap-mandatory max-md:scroll-px-grid-1 max-md:[scrollbar-width:none] max-md:auto-cols-[72%] max-md:grid-flow-col max-md:gap-grid-half max-md:overflow-x-auto max-md:px-grid-1 max-md:pb-grid-half md:grid-cols-3 xl:col-span-7'>
+              <div className='flex items-baseline justify-between gap-grid-1 xl:col-span-3 xl:flex-col xl:justify-start'>
+                <h3 className='type-card-title'>{group.name}</h3>
+                <ArrowLink href={group.link.href as Route} className='shrink-0'>
+                  {group.link.label}
+                </ArrowLink>
+              </div>
+              <ul className='grid gap-grid-1 max-md:-mx-grid-1 max-md:-mb-grid-half max-md:snap-x max-md:snap-mandatory max-md:scroll-px-grid-1 max-md:[scrollbar-width:none] max-md:auto-cols-[72%] max-md:grid-flow-col max-md:gap-grid-half max-md:overflow-x-auto max-md:px-grid-1 max-md:pb-grid-half md:grid-cols-3 xl:col-span-9'>
                 {group.messages.map(message => (
                   <MessageCard
                     key={message.name}
@@ -51,14 +56,6 @@ export function SoundFamiliarSection() {
                   />
                 ))}
               </ul>
-              <div className='flex flex-col items-start gap-grid-1 pt-grid-half md:flex-row md:items-end md:justify-between md:gap-grid-2 xl:col-span-3 xl:flex-col xl:items-start xl:gap-grid-1 xl:pt-0 xl:pl-grid-1'>
-                <p className='max-w-2xl text-base text-pretty text-text'>
-                  {group.build}
-                </p>
-                <ArrowLink href={group.link.href as Route} className='shrink-0'>
-                  {group.link.label}
-                </ArrowLink>
-              </div>
             </Reveal>
           </li>
         ))}
