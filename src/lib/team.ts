@@ -20,7 +20,7 @@ export const team: TeamMember[] = [
     title: 'Co-founder, engineer',
     city: { name: 'Austin', region: 'TX' },
     bio: 'Spent almost six years at Squarespace, rising from senior engineer to group engineering manager, on systems used by millions of people. Outside client work he runs The Good for Nothings Club, a creators club in Austin, and plays and records music.',
-    image: '/1652631488914.jpeg',
+    image: '/team-jason.jpg',
     socials: {
       linkedin: 'https://www.linkedin.com/in/jmdesiderio/',
       x: 'https://x.com/JasonDesiderio',
@@ -33,7 +33,7 @@ export const team: TeamMember[] = [
     title: 'Co-founder, engineer',
     city: { name: 'Brooklyn', region: 'NY' },
     bio: 'Designed physical systems meant to last decades before he turned to software. He has also run his own businesses for ten years, so he builds the way an owner thinks.',
-    image: '/259858081_219018533698595_237774923102850579_n.jpg',
+    image: '/team-kris.jpg',
     socials: {
       linkedin: 'https://www.linkedin.com/in/kristopher-crawford-1177439a/',
       x: 'https://x.com/kris_craw',

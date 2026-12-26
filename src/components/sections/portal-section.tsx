@@ -15,16 +15,16 @@ const REPO_URL = 'https://github.com/place-to-stand/place-to-stand-portal'
  */
 const BEATS = [
   {
-    name: 'Humans decide.',
-    body: 'You and an engineer agree on what to build and why.',
+    name: 'You and an engineer',
+    body: 'Agree on what to build and why.',
   },
   {
-    name: 'Agents build.',
-    body: 'AI writes much of the code, in a workspace sealed off from your live system.',
+    name: 'AI agents',
+    body: 'Write much of the code, in a workspace sealed off from your live system.',
   },
   {
-    name: 'We check.',
-    body: 'An engineer reviews every change before it ships.',
+    name: 'An engineer, again',
+    body: 'Reviews every change before it ships.',
   },
 ]
 
@@ -35,7 +35,7 @@ export function PortalSection() {
         <SectionHeading
           label='How We Build'
           title='Humans decide. Agents build. We check.'
-          intro='That’s how we work up to 5x faster than a traditional team. Sign in any time to see the work, your hours left and your invoices.'
+          intro='Working this way, we ship up to 5x faster than a traditional team. Sign in any time to see the work, your hours left and your invoices.'
           beside
         />
         <ItemGrid items={BEATS} columns={3} />

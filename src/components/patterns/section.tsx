@@ -49,62 +49,65 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        // Tablets: half a cell more, clear of the big title's tails.
-        'flex flex-col gap-intro md:max-lg:gap-label',
-        // From wide screens a left-set header fills its width: the title on the
-        // left, the intro and button on the right with their last line level
-        // with the title's, as SectionHeading's `beside` does.
-        !centered &&
-          side &&
-          'xl:grid xl:grid-cols-12 xl:items-end xl:gap-x-grid-2',
+        'flex flex-col gap-eyebrow',
         dots && 'dots-hero',
         centered && 'items-center text-center',
         className
       )}
     >
+      <span className='bp-label font-mono'>{label}</span>
       <div
         className={cn(
-          'flex flex-col gap-eyebrow',
-          centered ? 'items-center' : 'xl:col-span-7'
+          // Tablets: half a cell more, clear of the big title's tails.
+          'flex flex-col gap-intro md:max-lg:gap-label',
+          // From wide screens a left-set header fills its width: the title on
+          // the left, the intro and button on the right, their first line
+          // level with the title's first line on every page.
+          !centered &&
+            side &&
+            'xl:grid xl:grid-cols-12 xl:items-start xl:gap-x-grid-2',
+          centered && 'items-center'
         )}
       >
-        <span className='bp-label font-mono'>{label}</span>
         <h1
           className={cn(
             'max-w-4xl type-page-title text-balance',
+            !centered && 'xl:col-span-7',
             titleClassName
           )}
         >
           {title}
         </h1>
+        {side && (
+          <div
+            className={cn(
+              'flex flex-col gap-stack',
+              // Half a cell down: the intro's first line sits on the title's
+              // x-height, not above its caps.
+              centered ? 'items-center' : 'xl:col-span-5 xl:pt-grid-half'
+            )}
+          >
+            {(intro || meta) && (
+              <div className='flex flex-col gap-intro'>
+                {intro && (
+                  <p
+                    className={cn(
+                      'max-w-2xl type-intro',
+                      centered ? 'text-balance' : 'text-pretty'
+                    )}
+                  >
+                    {intro}
+                  </p>
+                )}
+                {meta && (
+                  <p className='font-mono text-sm text-text-muted'>{meta}</p>
+                )}
+              </div>
+            )}
+            {action}
+          </div>
+        )}
       </div>
-      {side && (
-        <div
-          className={cn(
-            'flex flex-col gap-stack',
-            centered ? 'items-center' : 'xl:col-span-5'
-          )}
-        >
-          {(intro || meta) && (
-            <div className='flex flex-col gap-intro'>
-              {intro && (
-                <p
-                  className={cn(
-                    'max-w-2xl type-intro',
-                    centered ? 'text-balance' : 'text-pretty'
-                  )}
-                >
-                  {intro}
-                </p>
-              )}
-              {meta && (
-                <p className='font-mono text-sm text-text-muted'>{meta}</p>
-              )}
-            </div>
-          )}
-          {action}
-        </div>
-      )}
     </div>
   )
 }

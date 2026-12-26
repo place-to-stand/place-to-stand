@@ -4,10 +4,8 @@ import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { ItemGrid, type Item } from '@/src/components/patterns/item-grid'
-import {
-  CodeReviewPiece,
-  OrderIntakePiece,
-} from '@/src/components/patterns/pieces/platform'
+import { ChangeLogPiece } from '@/src/components/patterns/pieces/heatonist'
+import { HeatonistSearchPiece } from '@/src/components/patterns/pieces/heatonist-live'
 import { PortalModuleShot } from '@/src/components/patterns/pieces/portal-shots'
 import { RuledList, RuledRow } from '@/src/components/boxes'
 import {
@@ -115,7 +113,7 @@ export function OfferDetail({ offer }: { offer: Offer }) {
       title={offer.name}
       intro={offer.summary}
       quotes={offer.quotes}
-      piece={run ? <PortalModuleShot id='crm' /> : <OrderIntakePiece />}
+      piece={run ? <PortalModuleShot id='crm' /> : <HeatonistSearchPiece />}
       modules={offer.modules}
       columns={run ? 4 : 3}
       after={
@@ -137,7 +135,7 @@ export function SeniorHelpSection() {
       title={SENIOR_HELP.name}
       intro={SENIOR_HELP.summary}
       quotes={SENIOR_HELP.quotes}
-      piece={<CodeReviewPiece />}
+      piece={<ChangeLogPiece />}
       modules={SENIOR_HELP.items}
       columns={4}
     />
@@ -147,14 +145,19 @@ export function SeniorHelpSection() {
 /** One home for your data: the shared source under all three. */
 export function DataHomeSection() {
   return (
-    <Section id='data' className='scroll-mt-24'>
-      <Reveal index={0}>
+    <Section
+      id='data'
+      className='grid scroll-mt-24 grid-cols-1 gap-stack lg:grid-cols-12 lg:items-center lg:gap-x-grid-2'
+    >
+      <Reveal index={0} className='lg:col-span-6'>
         <SectionHeading
           label={DATA_HOME.label}
           title={DATA_HOME.title}
           intro={DATA_HOME.body}
-          beside
         />
+      </Reveal>
+      <Reveal index={1} className='lg:col-span-6'>
+        <PortalModuleShot id='ai' />
       </Reveal>
     </Section>
   )

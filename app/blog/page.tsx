@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { pageMetadata } from '@/src/lib/page-metadata'
-import { Band, Section } from '@/src/components/patterns/section'
+import { Band, PageHeader, Section } from '@/src/components/patterns/section'
 import { CtaBand } from '@/src/components/sections/cta-band'
 import { RuledList, RuledRow } from '@/src/components/boxes'
 import {
@@ -24,24 +24,11 @@ export default function BlogPage() {
   return (
     <main id='main' className='flex-1 pt-page-start'>
       <Section priority className='pb-grid-2'>
-        {/* What the blog covers on the left, why it exists on the right */}
-        <div className='dots-hero grid gap-grid-1 lg:grid-cols-12 lg:gap-x-grid-1'>
-          <div className='flex flex-col gap-intro lg:col-span-7'>
-            <div className='flex flex-col gap-eyebrow'>
-              <span className='bp-label font-mono'>Blog</span>
-              <h1 className='max-w-4xl type-page-title text-balance'>
-                Thinking out loud
-              </h1>
-            </div>
-            <p className='max-w-2xl type-intro text-balance'>
-              Notes on AI, software and how technology changes the way we work.
-            </p>
-          </div>
-          <p className='type-lead text-pretty lg:col-span-4 lg:col-start-9 lg:self-end'>
-            AI can produce an answer to anything now. What it can’t give you is
-            a point of view. These are ours.
-          </p>
-        </div>
+        <PageHeader
+          label='Blog'
+          title='Thinking out loud.'
+          intro='Notes on AI, software and how technology changes the way we work. AI can produce an answer to anything now. What it can’t give you is a point of view. These are ours.'
+        />
       </Section>
       <Band tone='light'>
         <Section>
