@@ -111,7 +111,7 @@ export const PORTAL_SCREENS = {
 export const PORTAL_BUILD = {
   label: 'How We Build With It',
   title: 'Humans decide. Agents build. We check.',
-  body: 'Every change starts as a task in the portal. AI agents write the code in a sealed-off cloud workspace, and nothing ships until one of us has checked it. It’s how we work up to 5x faster than a traditional team, and your system gets the same setup.',
+  body: 'Every change starts as a task in the portal. AI agents write much of the code, in a workspace sealed off from your live system, and nothing ships until an engineer has checked it. It’s how we work up to 5x faster than a traditional team, and your system gets the same setup.',
 }
 
 export const PORTAL_OWNERSHIP = {

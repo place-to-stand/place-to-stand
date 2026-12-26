@@ -275,7 +275,7 @@ Other patterns:
 - **`UiPiece`** (`patterns/ui-piece.tsx`): one piece of real UI lifted out of a screen, enlarged and layered on the
   blueprint (Guidelines > Imagery). Takes `alt`, `caption`, `width` (`sm`, `md`, `lg`, `full`) and `compact`; the
   children are the piece's HTML. The pieces themselves live in `patterns/pieces/`, one file per source
-  (`heatonist.tsx`, `platform.tsx`, `portal.tsx`): plain HTML made of site tokens, sample data only, no links,
+  (`heatonist.tsx`, `heatonist-live.tsx`): plain HTML made of site tokens, sample data only, no links,
   buttons or headings inside. Lime only on the app's own button; what to look at is solid ink.
 - **`ItemGrid`**, **`NamedRows`**, **`BulletRows`** (`patterns/item-grid.tsx`): lists with no boxes. `ItemGrid` sets
   short, even items side by side, each open on a rule, with at most one quiet note ("Instead of HubSpot or Pipedrive")
