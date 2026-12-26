@@ -36,17 +36,18 @@ export default function ProcessPage() {
     <main id='main' className='flex-1 pt-page-start'>
       <Hero
         variant='page'
-        sectionClassName='flex flex-col gap-stack pb-grid-2'
+        sectionClassName='pb-grid-2'
         label='Process'
         title='We start with the people, not a feature list.'
         intro='Most software fails because no one asked the people who use it. So we meet them first, ship what matters most, and build from there.'
-      >
-        <BookCallGroup
-          location='process-hero'
-          className='w-full self-start sm:w-auto'
-          buttonClassName='w-full'
-        />
-      </Hero>
+        action={
+          <BookCallGroup
+            location='process-hero'
+            className='w-full self-start sm:w-auto'
+            buttonClassName='w-full'
+          />
+        }
+      />
 
       <Band tone='light'>
         <StepsSection variant='rows' />

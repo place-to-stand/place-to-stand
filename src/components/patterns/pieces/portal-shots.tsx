@@ -1,61 +1,63 @@
 import Image from 'next/image'
 import { UiPiece } from '@/src/components/patterns/ui-piece'
+import { cn } from '@/src/lib/utils'
 import type { PortalModuleId } from '@/src/lib/portal'
 
 /**
  * Portal pictures, cropped from the portal redesign artboard in dark mode
  * (Jason, Dec 21): made-up data, every dollar amount scrubbed. All files in
- * public/portal are 16:10.
+ * public/portal are 16:10; module crops are tight, so the text in them reads
+ * at card size.
  */
 type Shot = { src: string; alt: string }
 
 const MODULE_SHOTS: Record<PortalModuleId, Shot> = {
   crm: {
-    src: '/portal/crm.webp',
-    alt: 'The leads board: cards for Copperline Bikes, Quarry Bakery and Meridian Fitness in their stages, with the next step, days in stage and an overdue follow-up in red.',
+    src: '/portal/m-crm.webp',
+    alt: 'The leads board: cards for Copperline Bikes and Quarry Bakery in their stages, with the next step, days in stage and an overdue follow-up in red.',
   },
   tasks: {
-    src: '/portal/tasks.webp',
-    alt: 'A project’s task board filtered to one person: tasks On deck, In progress and Blocked, with due dates, comments and hours logged.',
+    src: '/portal/m-tasks.webp',
+    alt: 'A project’s task board filtered to one person: tasks On deck and In progress, with due dates, comments and hours logged.',
   },
   time: {
-    src: '/portal/time.webp',
+    src: '/portal/m-time.webp',
     alt: 'The time log: hours logged and billable this week at the top, then today’s entries by person, client and project.',
   },
   invoices: {
-    src: '/portal/invoices.webp',
+    src: '/portal/m-invoices.webp',
     alt: 'A client’s invoices in the client portal: one sent, two paid, each with the date it was issued and paid.',
   },
   reports: {
-    src: '/portal/reports.webp',
-    alt: 'The week’s numbers: tasks due, hours logged and managed services to review, then what needs you today.',
+    src: '/portal/m-reports.webp',
+    alt: 'The week’s numbers: tasks due and hours logged, then what needs you today.',
   },
   client: {
-    src: '/portal/client.webp',
-    alt: 'The client portal dashboard for Harbor & Pine Coffee: 62 of 100 prepaid hours left, open tasks and their projects.',
+    src: '/portal/m-client.webp',
+    alt: 'The client portal dashboard for Harbor & Pine Coffee: 62 of 100 prepaid hours left, one unpaid invoice and open tasks.',
   },
   forms: {
-    src: '/portal/forms.webp',
+    src: '/portal/m-forms.webp',
     alt: 'Website form submissions: each visitor, the form they used and their message, with one flagged as possible spam.',
   },
   ai: {
-    src: '/portal/ai.webp',
+    src: '/portal/m-ai.webp',
     alt: 'A person’s integrations: Google Workspace and GitHub connected, and Claude approved as a connected app.',
   },
   roles: {
-    src: '/portal/roles.webp',
-    alt: 'Roles and permissions: what Admin, Sales and Client can each see, from leads to hours and invoices.',
+    src: '/portal/m-roles.webp',
+    alt: 'Roles and permissions: what each role can see, from leads to hours and invoices.',
   },
   activity: {
-    src: '/portal/activity.webp',
+    src: '/portal/m-activity.webp',
     alt: 'The activity log: one line per change, naming who moved, updated, turned or archived which lead, and when.',
   },
   search: {
-    src: '/portal/search.webp',
-    alt: 'Search with “harbor” typed in, finding a company, a project, a person, two invoices and a task.',
+    src: '/portal/m-search.webp',
+    alt: 'Search with “harbor” typed in, finding a company, a project, a person and invoices.',
   },
   undo: {
-    src: '/portal/undo.webp',
+    src: '/portal/m-undo.webp',
     alt: 'A task with two unsaved changes marked, and Undo, Redo, Save and Save and close at the bottom.',
   },
 }
@@ -104,9 +106,38 @@ export const PORTAL_SCREEN_SHOTS = [
   },
 ] as const
 
-/** The stage carries the description, so the image itself is decorative. */
-function Picture({ src, sizes }: { src: string; sizes: string }) {
-  return <Image src={src} alt='' width={1600} height={1000} sizes={sizes} />
+/**
+ * A portal picture's frame: the dark crop sits straight on the band with a
+ * 1px edge, over the dashed outline of the layer it was lifted from. No card
+ * around it: a dark screen in a white mat read as a raw screenshot (Dec 26).
+ */
+function PortalFrame({
+  shot,
+  sizes,
+  className,
+}: {
+  shot: Shot
+  sizes: string
+  className?: string
+}) {
+  return (
+    <figure
+      className={cn('relative mr-grid-half mb-grid-half min-w-0', className)}
+    >
+      <div
+        aria-hidden
+        className='absolute inset-0 translate-x-grid-half translate-y-grid-half border border-dashed border-line'
+      />
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        width={1280}
+        height={800}
+        sizes={sizes}
+        className='relative block h-auto w-full border border-border'
+      />
+    </figure>
+  )
 }
 
 /** One module's picture on the Portal page (and Services' CRM). */
@@ -117,11 +148,12 @@ export function PortalModuleShot({
   id: PortalModuleId
   className?: string
 }) {
-  const shot = MODULE_SHOTS[id]
   return (
-    <UiPiece alt={shot.alt} width='full' screenshot tight className={className}>
-      <Picture src={shot.src} sizes='(min-width: 1024px) 640px, 100vw' />
-    </UiPiece>
+    <PortalFrame
+      shot={MODULE_SHOTS[id]}
+      sizes='(min-width: 1024px) 640px, 100vw'
+      className={className}
+    />
   )
 }
 
@@ -130,7 +162,13 @@ export function PortalScreenShot({ index }: { index: number }) {
   const shot = PORTAL_SCREEN_SHOTS[index]
   return (
     <UiPiece alt={shot.alt} width='full' screenshot tight>
-      <Picture src={shot.src} sizes='(min-width: 1440px) 1344px, 100vw' />
+      <Image
+        src={shot.src}
+        alt=''
+        width={1600}
+        height={1000}
+        sizes='(min-width: 1440px) 1344px, 100vw'
+      />
     </UiPiece>
   )
 }

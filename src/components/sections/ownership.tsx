@@ -1,15 +1,14 @@
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { Card } from '@/src/components/boxes'
-import { OwnershipArtifact } from '@/src/components/patterns/ownership-artifact'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { OWNERSHIP, OWNERSHIP_SHORT, OWNERSHIP_TITLE } from '@/src/lib/offers'
 import { cn } from '@/src/lib/utils'
 
 /**
  * The ownership promise as a set piece. Variants:
- * - full: six cards, each topped by the thing you end up holding
- *   (Services #own, and Home).
+ * - full: six plain cards, a promise each (Services #own, and Home). The
+ *   made-up status strips on top were cut Dec 26: fake UI, not proof.
  * - short: the title, one line and a link to the full list (unused since Nov 16).
  */
 export function OwnershipSection({
@@ -49,14 +48,15 @@ export function OwnershipSection({
           )}
         >
           {items.map(item => (
-            <Card as='li' key={item.title} className='flex flex-col p-0'>
-              <OwnershipArtifact title={item.title} />
-              <div className='flex flex-col gap-grid-1 p-grid-1 xl:p-card'>
-                <h3 className='type-item-title'>{item.title}</h3>
-                <p className='text-base text-pretty text-text-muted'>
-                  {item.body}
-                </p>
-              </div>
+            <Card
+              as='li'
+              key={item.title}
+              className='flex flex-col gap-grid-1 p-grid-1 xl:p-card'
+            >
+              <h3 className='type-item-title'>{item.title}</h3>
+              <p className='text-base text-pretty text-text-muted'>
+                {item.body}
+              </p>
             </Card>
           ))}
         </ul>

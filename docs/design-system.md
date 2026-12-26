@@ -296,9 +296,6 @@ Other patterns:
   portrait (`block-avatars.tsx`), name and role, the words, and optional reactions on the card's bottom edge that a
   visitor can add to. Set cards side by side (a sideways row on phones), one person each, with no window, times or
   order, so they never read as a conversation. Used by Home's warning signs.
-- **`OwnershipArtifact`** (`patterns/ownership-artifact.tsx`): the strip across the top of an ownership card showing what
-  the client ends up holding, a different thing on each: the repository and its owner, the database with AI training
-  off, the hosting bill, seats, an included feature, the export. Sample names only, hidden from screen readers.
 - **`SplitSection`** (`patterns/split-section.tsx`, shown on /design): the asymmetric
   split. The aside (usually a `SectionHeading`) takes columns 1-5 and sticks under the nav; the content takes columns
   7-12, with column 6 left as air (at 1440: 546px, a 138px gap, 636px). Below `lg` they stack and nothing sticks.
@@ -343,7 +340,7 @@ raw pieces. The tone is exported on the component (`StepsSection.tone`).
 | `ResultsSection`        | one layout: the Heatonist case study, featured at the top of Clients                                                | dark                                      |
 | `StepsSection`          | `timeline` (Home, with `showBilling`): steps on one line, down the left or across the top from xl; `rows` (Process) | dark on Home, light on Process            |
 | `AfterLaunchSection`    | one layout (Platform, `#after-launch`)                                                                              | light                                     |
-| `OwnershipSection`      | `full` (six cards, each topped by an `OwnershipArtifact`; Home and Platform `#own`), `short` (unused)               | light on Home, dark on Platform           |
+| `OwnershipSection`      | `full` (six plain cards, a promise each; Home and Services `#own`), `short` (unused)                                | light on Home, dark on Platform           |
 | `ClientsSection`        | one layout (Clients): grouped ruled rows, the group title in the left third                                         | light                                     |
 | `CtaBand`               | `call` (Book a call + note line, or a `secondary` button), `audit` (audit link only)                                | dark                                      |
 

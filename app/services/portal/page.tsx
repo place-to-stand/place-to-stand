@@ -30,31 +30,35 @@ export default function PortalPage() {
     <main id='main' className='flex-1 pt-page-start'>
       <Hero
         variant='page'
-        sectionClassName='flex flex-col gap-stack pb-grid-2'
+        sectionClassName='pb-grid-2'
         label={PORTAL_HEADER.label}
         title={PORTAL_HEADER.title}
         intro={PORTAL_HEADER.intro}
-      >
-        <div className='flex flex-col gap-grid-1 sm:flex-row sm:items-start sm:gap-grid-half'>
-          <BookCallButton location='portal-hero' className='w-full sm:w-auto' />
-          {/* Matches the Home hero's "See our work" button. */}
-          <Button
-            asChild
-            size='lg'
-            variant='outline'
-            className='w-full sm:w-auto'
-          >
-            <TrackedLink
-              href={PORTAL_REPO_URL}
+        action={
+          <div className='flex flex-col gap-grid-1 sm:flex-row sm:flex-wrap sm:items-start sm:gap-grid-half'>
+            <BookCallButton
               location='portal-hero'
-              target='_blank'
-              rel='noopener noreferrer'
+              className='w-full sm:w-auto'
+            />
+            {/* Matches the Home hero's "See our work" button. */}
+            <Button
+              asChild
+              size='lg'
+              variant='outline'
+              className='w-full sm:w-auto'
             >
-              {PORTAL_HEADER.codeLabel}
-            </TrackedLink>
-          </Button>
-        </div>
-      </Hero>
+              <TrackedLink
+                href={PORTAL_REPO_URL}
+                location='portal-hero'
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                {PORTAL_HEADER.codeLabel}
+              </TrackedLink>
+            </Button>
+          </div>
+        }
+      />
 
       <Band tone='light'>
         <PortalModulesSection />

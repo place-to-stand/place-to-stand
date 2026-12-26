@@ -75,7 +75,6 @@ const config = [
       'src/components/sections/footer.tsx',
       'src/components/primitives/logo-mark.tsx',
       'src/components/sections/hero-section.tsx',
-      'src/components/sections/portal-flow.tsx',
       'src/components/patterns/ui-piece.tsx',
       'src/components/patterns/pieces/**/*.tsx',
       'src/components/primitives/heard-from-field.tsx',

@@ -67,7 +67,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? 'page' : undefined}
-              className='link-nav py-1.5 whitespace-nowrap'
+              className='link-nav py-1.5 whitespace-nowrap after:bottom-0.5'
             >
               {item.label}
             </Link>
@@ -81,7 +81,7 @@ export function Header() {
             href={CLIENT_PORTAL_URL}
             rel='nofollow'
             location='header-portal'
-            className='link-nav hidden py-1.5 whitespace-nowrap lg:inline'
+            className='link-nav hidden py-1.5 whitespace-nowrap after:bottom-0.5 lg:inline'
           >
             Login
           </TrackedLink>

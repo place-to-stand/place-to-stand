@@ -6,8 +6,8 @@ import { FieldError } from '@/src/components/primitives/field-error'
 import { Button } from '@/src/components/primitives/button'
 import { Input } from '@/src/components/primitives/input'
 
-/** The mailing-list signup in the footer, on every page: one field with a
- *  quiet button joined to it. Never lime: the page's closing band, right
+/** The mailing-list signup in the footer, on every page: one field and the
+ *  outline button beside it, both from the system. Never lime: the page's closing band, right
  *  above, holds the main action. */
 export function FooterSubscribe() {
   const { state, onSubmit, isPending } = useSubscribe('footer')
@@ -24,7 +24,7 @@ export function FooterSubscribe() {
           <label htmlFor='footer-subscribe-email' className='sr-only'>
             Email address
           </label>
-          <div className='flex'>
+          <div className='flex gap-grid-half'>
             <Input
               id='footer-subscribe-email'
               name='email'
@@ -34,15 +34,14 @@ export function FooterSubscribe() {
               placeholder='you@company.com'
               aria-invalid={state.status === 'error'}
               aria-describedby='footer-subscribe-consent'
-              className='min-w-0 border-r-0 bg-bg'
+              className='min-w-0 bg-bg'
             />
             <Button
               type='submit'
-              variant='secondary'
+              variant='outline'
               loading={isPending}
               loadingLabel='Subscribing…'
-              // oxlint-disable-next-line design/no-raw-border -- one control with the input, so it takes the input's edge
-              className='h-12 shrink-0 border-control px-grid-1 tracking-normal normal-case'
+              className='h-12 shrink-0'
             >
               Subscribe
             </Button>
@@ -52,10 +51,12 @@ export function FooterSubscribe() {
             id='footer-subscribe-consent'
             className='text-sm text-balance text-text-muted'
           >
-            New posts and occasional marketing email. Unsubscribe any time.{' '}
+            New posts and occasional marketing email. Unsubscribe any time. See
+            our{' '}
             <Link href='/privacy' className='link-inline'>
-              Privacy
+              privacy policy
             </Link>
+            .
           </p>
         </form>
       )}

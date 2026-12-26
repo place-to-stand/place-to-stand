@@ -24,6 +24,7 @@ export function PageHeader({
   title,
   intro,
   meta,
+  action,
   align = 'left',
   dots = true,
   className,
@@ -34,6 +35,8 @@ export function PageHeader({
   intro?: ReactNode
   /** A small line under the intro, e.g. "Last updated: …". */
   meta?: ReactNode
+  /** The header's button or links, under the intro. */
+  action?: ReactNode
   align?: 'left' | 'center'
   /** The blueprint dots behind the block. Off when the hero around it draws
    *  them. */
@@ -42,18 +45,28 @@ export function PageHeader({
   titleClassName?: string
 }) {
   const centered = align === 'center'
+  const side = Boolean(intro || meta || action)
   return (
     <div
       className={cn(
         // Tablets: half a cell more, clear of the big title's tails.
         'flex flex-col gap-intro md:max-lg:gap-label',
+        // From wide screens a left-set header fills its width: the title on the
+        // left, the intro and button on the right with their last line level
+        // with the title's, as SectionHeading's `beside` does.
+        !centered &&
+          side &&
+          'xl:grid xl:grid-cols-12 xl:items-end xl:gap-x-grid-2',
         dots && 'dots-hero',
         centered && 'items-center text-center',
         className
       )}
     >
       <div
-        className={cn('flex flex-col gap-eyebrow', centered && 'items-center')}
+        className={cn(
+          'flex flex-col gap-eyebrow',
+          centered ? 'items-center' : 'xl:col-span-7'
+        )}
       >
         <span className='bp-label font-mono'>{label}</span>
         <h1
@@ -65,8 +78,33 @@ export function PageHeader({
           {title}
         </h1>
       </div>
-      {intro && <p className='max-w-2xl type-intro text-balance'>{intro}</p>}
-      {meta && <p className='font-mono text-sm text-text-muted'>{meta}</p>}
+      {side && (
+        <div
+          className={cn(
+            'flex flex-col gap-stack',
+            centered ? 'items-center' : 'xl:col-span-5'
+          )}
+        >
+          {(intro || meta) && (
+            <div className='flex flex-col gap-intro'>
+              {intro && (
+                <p
+                  className={cn(
+                    'max-w-2xl type-intro',
+                    centered ? 'text-balance' : 'text-pretty'
+                  )}
+                >
+                  {intro}
+                </p>
+              )}
+              {meta && (
+                <p className='font-mono text-sm text-text-muted'>{meta}</p>
+              )}
+            </div>
+          )}
+          {action}
+        </div>
+      )}
     </div>
   )
 }

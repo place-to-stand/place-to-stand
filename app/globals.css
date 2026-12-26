@@ -828,87 +828,6 @@ main {
   opacity: 1;
 }
 
-/* Ongoing loops — start only once visible, and after the draw-in has finished. */
-@keyframes bp-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(0.8);
-  }
-}
-.bp-loop-pulse[data-visible='true'] .bp-node {
-  animation: bp-pulse 4.5s ease-in-out infinite;
-  animation-delay: calc(var(--bp-draw-base, 0ms) + 1000ms);
-}
-
-@keyframes bp-breathe {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 0 rgba(181, 245, 66, 0));
-  }
-  50% {
-    filter: drop-shadow(0 0 5px rgba(181, 245, 66, 0.5));
-  }
-}
-.bp-loop-breathe[data-visible='true'] .bp-node {
-  animation: bp-breathe 4s ease-in-out infinite;
-  animation-delay: calc(var(--bp-draw-base, 0ms) + 1000ms);
-}
-
-/* Marching dashes along an accent guide line (element sets its own dasharray). */
-@keyframes bp-flow {
-  to {
-    stroke-dashoffset: -32;
-  }
-}
-.bp-loop-travel[data-visible='true'] .bp-flow {
-  animation: bp-flow 1.6s linear infinite;
-  animation-delay: calc(var(--bp-draw-base, 0ms) + 1200ms);
-}
-/* Portal pipeline: a calmer, slower march than the homepage schematics. */
-.bp-loop-travel.bp-loop-slow[data-visible='true'] .bp-flow {
-  animation-duration: 3.4s;
-}
-/* Hover / lightbox pause: freeze the ongoing motion (marching lines, spinning
-   gear) so it reads clearly that the autoplay has stopped. The selectors are
-   scoped tightly (loop class + [data-visible]) so they outrank the base
-   animation rules, whose `animation` shorthand would otherwise reset
-   play-state back to running. */
-.bp-loop-travel.bp-paused[data-visible='true'] .bp-flow,
-.bp-loop-gear.bp-paused[data-visible='true'] .bp-gear {
-  animation-play-state: paused;
-}
-
-@keyframes bp-scan {
-  0% {
-    transform: translateY(-6px);
-    opacity: 0;
-  }
-  20%,
-  80% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(30px);
-    opacity: 0;
-  }
-}
-.bp-loop-scan[data-visible='true'] .bp-scan {
-  animation: bp-scan 6s ease-in-out infinite;
-  animation-delay: calc(var(--bp-draw-base, 0ms) + 1200ms);
-}
-
-.bp-loop-gear[data-visible='true'] .bp-gear {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: icon-spin-slow 16s linear infinite;
-  animation-delay: calc(var(--bp-draw-base, 0ms) + 1200ms);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .bp-draw .bp-line,
   .bp-draw .bp-node,
@@ -917,13 +836,6 @@ main {
     stroke-dashoffset: 0;
     opacity: 1;
     transform: none;
-  }
-  .bp-loop-pulse .bp-node,
-  .bp-loop-breathe .bp-node,
-  .bp-loop-travel .bp-flow,
-  .bp-loop-scan .bp-scan,
-  .bp-loop-gear .bp-gear {
-    animation: none;
   }
 }
 

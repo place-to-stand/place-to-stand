@@ -14,21 +14,22 @@ export default function NotFound() {
     <main id='main' className='flex-1 pt-page-start'>
       <Hero
         variant='page'
-        sectionClassName='flex flex-col gap-stack pb-edge'
+        sectionClassName='pb-edge'
         label='404'
         title='Nothing stands here'
         intro='The page you were looking for has moved or never existed.'
-      >
-        <div className='flex flex-wrap items-center gap-grid-1'>
-          <Button asChild size='lg'>
-            <Link href='/'>Back to home</Link>
-          </Button>
-          <Link href='/contact' className='link-action'>
-            <span className='link-label'>Get in touch</span>{' '}
-            <span aria-hidden>→</span>
-          </Link>
-        </div>
-      </Hero>
+        action={
+          <div className='flex flex-wrap items-center gap-grid-1'>
+            <Button asChild size='lg'>
+              <Link href='/'>Back to home</Link>
+            </Button>
+            <Link href='/contact' className='link-action'>
+              <span className='link-label'>Get in touch</span>{' '}
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
+        }
+      />
     </main>
   )
 }

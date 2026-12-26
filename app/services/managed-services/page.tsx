@@ -34,17 +34,18 @@ export default function ManagedServicesPage() {
       <JsonLd data={managedServicesJsonLd} />
       <Hero
         variant='page'
-        sectionClassName='flex flex-col gap-stack pb-grid-2'
+        sectionClassName='pb-grid-2'
         label={MANAGED_HEADER.label}
         title={MANAGED_HEADER.title}
         intro={MANAGED_HEADER.intro}
-      >
-        <BookCallGroup
-          location='managed-hero'
-          className='w-full self-start sm:w-auto'
-          buttonClassName='w-full'
-        />
-      </Hero>
+        action={
+          <BookCallGroup
+            location='managed-hero'
+            className='w-full self-start sm:w-auto'
+            buttonClassName='w-full'
+          />
+        }
+      />
       <Band tone='light'>
         <ManagedFitSection />
         <ManagedGetSection />
