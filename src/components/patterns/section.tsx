@@ -94,9 +94,7 @@ export function PageHeader({
                   // Half a cell down: the intro's first line sits on the
                   // title's x-height, not above its caps.
                   !centered &&
-                    (action
-                      ? 'xl:col-span-7 xl:self-center'
-                      : 'xl:col-span-5 xl:pt-grid-half')
+                    (action ? 'xl:col-span-7' : 'xl:col-span-5 xl:pt-grid-half')
                 )}
               >
                 {intro && (
@@ -120,7 +118,7 @@ export function PageHeader({
                   'flex flex-col',
                   centered && 'items-center',
                   !centered &&
-                    'xl:col-span-5 xl:col-start-8 xl:self-center xl:justify-self-start'
+                    'xl:col-span-5 xl:col-start-8 xl:justify-self-start'
                 )}
               >
                 {action}
