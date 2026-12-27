@@ -60,10 +60,11 @@ export function PageHeader({
         className={cn(
           // Tablets: half a cell more, clear of the big title's tails.
           'flex flex-col gap-intro md:max-lg:gap-label',
-          // From wide screens a left-set header fills its width: the title on
-          // the left with the button under it, the intro on the right, its
-          // first line level with the title's. The heavy things (title,
-          // button) stack on one edge; nothing hangs under the intro.
+          // From wide screens a left-set header fills its width. With no
+          // button: the title on the left, the intro on the right, their
+          // first lines level. With a button: the title across the top, then
+          // the intro and the button side by side, so neither column runs
+          // on under a hole (Dec 26: both one-sided versions left one).
           !centered &&
             side &&
             'xl:grid xl:grid-cols-12 xl:items-start xl:gap-x-grid-2 xl:gap-y-grid-2',
@@ -73,7 +74,7 @@ export function PageHeader({
         <h1
           className={cn(
             'max-w-4xl type-page-title text-balance',
-            !centered && 'xl:col-span-7',
+            !centered && (action ? 'xl:col-span-12' : 'xl:col-span-7'),
             titleClassName
           )}
         >
@@ -92,7 +93,10 @@ export function PageHeader({
                   'flex flex-col gap-intro',
                   // Half a cell down: the intro's first line sits on the
                   // title's x-height, not above its caps.
-                  !centered && 'xl:col-span-5 xl:pt-grid-half'
+                  !centered &&
+                    (action
+                      ? 'xl:col-span-7 xl:self-center'
+                      : 'xl:col-span-5 xl:pt-grid-half')
                 )}
               >
                 {intro && (
@@ -116,7 +120,7 @@ export function PageHeader({
                   'flex flex-col',
                   centered && 'items-center',
                   !centered &&
-                    'xl:col-span-7 xl:col-start-1 xl:row-start-2 xl:justify-self-start'
+                    'xl:col-span-5 xl:col-start-8 xl:self-center xl:justify-self-start'
                 )}
               >
                 {action}
