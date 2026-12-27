@@ -61,11 +61,12 @@ export function PageHeader({
           // Tablets: half a cell more, clear of the big title's tails.
           'flex flex-col gap-intro md:max-lg:gap-label',
           // From wide screens a left-set header fills its width: the title on
-          // the left, the intro and button on the right, their first line
-          // level with the title's first line on every page.
+          // the left with the button under it, the intro on the right, its
+          // first line level with the title's. The heavy things (title,
+          // button) stack on one edge; nothing hangs under the intro.
           !centered &&
             side &&
-            'xl:grid xl:grid-cols-12 xl:items-start xl:gap-x-grid-2',
+            'xl:grid xl:grid-cols-12 xl:items-start xl:gap-x-grid-2 xl:gap-y-grid-2',
           centered && 'items-center'
         )}
       >
@@ -82,13 +83,18 @@ export function PageHeader({
           <div
             className={cn(
               'flex flex-col gap-stack',
-              // Half a cell down: the intro's first line sits on the title's
-              // x-height, not above its caps.
-              centered ? 'items-center' : 'xl:col-span-5 xl:pt-grid-half'
+              centered ? 'items-center' : 'xl:contents'
             )}
           >
             {(intro || meta) && (
-              <div className='flex flex-col gap-intro'>
+              <div
+                className={cn(
+                  'flex flex-col gap-intro',
+                  // Half a cell down: the intro's first line sits on the
+                  // title's x-height, not above its caps.
+                  !centered && 'xl:col-span-5 xl:pt-grid-half'
+                )}
+              >
                 {intro && (
                   <p
                     className={cn(
@@ -104,7 +110,18 @@ export function PageHeader({
                 )}
               </div>
             )}
-            {action}
+            {action && (
+              <div
+                className={cn(
+                  'flex flex-col',
+                  centered && 'items-center',
+                  !centered &&
+                    'xl:col-span-7 xl:col-start-1 xl:row-start-2 xl:justify-self-start'
+                )}
+              >
+                {action}
+              </div>
+            )}
           </div>
         )}
       </div>
