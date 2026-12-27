@@ -4,10 +4,16 @@
  */
 export async function install(page) {
   await page.evaluate(() => {
+    // A display: contents wrapper has no box of its own (checkVisibility
+    // says false), but its children still show.
     const shows = el =>
-      el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
-      // Screen-reader-only text is clipped to a pixel.
-      !(el.offsetWidth <= 1 && el.offsetHeight <= 1)
+      getComputedStyle(el).display === 'contents' ||
+      (el.checkVisibility({
+        opacityProperty: true,
+        visibilityProperty: true,
+      }) &&
+        // Screen-reader-only text is clipped to a pixel.
+        !(el.offsetWidth <= 1 && el.offsetHeight <= 1))
 
     const rgba = value => (value.match(/[\d.]+/g) ?? []).map(Number)
     const isDark = ([r, g, b]) => 0.3 * r + 0.6 * g + 0.1 * b < 128
