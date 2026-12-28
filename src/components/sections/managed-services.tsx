@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section } from '@/src/components/patterns/section'
-import { FoldRow, RuledList, RuledRow } from '@/src/components/boxes'
+import { RuledList, RuledRow } from '@/src/components/boxes'
 import { BulletRows, ItemGrid } from '@/src/components/patterns/item-grid'
 import { PortalManagedWorkShot } from '@/src/components/patterns/pieces/portal-shots'
 import { cn } from '@/src/lib/utils'
@@ -154,41 +154,64 @@ function PlanRowName({ children }: { children: ReactNode }) {
   )
 }
 
-/** What the fee covers, beside what we quote first. Stacked on phones. */
+/** What the fee covers, beside what we quote first: the one comparison a
+ *  buyer needs whole, so it stays open. Plain lists, no lines inside lines. */
 export function ManagedCoversSection() {
   return (
     <Section className='flex flex-col gap-stack'>
       <Reveal index={0}>
         <Title>{MANAGED_COVERS.title}</Title>
       </Reveal>
-      <Reveal index={1}>
-        <RuledList as='div'>
-          {MANAGED_COVERS.lists.map(list => (
-            <FoldRow key={list.title} title={list.title}>
-              <BulletRows items={list.items} />
-            </FoldRow>
-          ))}
-        </RuledList>
+      <Reveal
+        index={1}
+        className='grid grid-cols-1 gap-grid-2 md:grid-cols-2 md:gap-x-grid-4'
+      >
+        {MANAGED_COVERS.lists.map(list => (
+          <RuledRow as='div' key={list.title} className='pt-grid-1'>
+            <h3 className='type-card-title'>{list.title}</h3>
+            <ul className='mt-grid-1 flex flex-col gap-grid-half'>
+              {list.items.map(item => (
+                <li
+                  key={item}
+                  className='flex gap-grid-half text-base text-pretty text-text-muted'
+                >
+                  <span
+                    aria-hidden
+                    className='mt-2 h-1.5 w-1.5 shrink-0 bg-text-muted'
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </RuledRow>
+        ))}
       </Reveal>
     </Section>
   )
 }
 
-/** Good to know: four claims that stand on their own, the detail folded. */
+/** Good to know: four reassurances, shown, two by two. */
 export function ManagedKnowSection() {
   return (
     <Section className='grid gap-stack lg:grid-cols-12 lg:gap-x-grid-2'>
       <Reveal index={0} className='lg:col-span-4'>
         <Title>{MANAGED_KNOW.title}</Title>
       </Reveal>
-      <Reveal index={1} className='lg:col-span-8'>
-        <RuledList as='div'>
-          {MANAGED_KNOW.items.map(item => (
-            <FoldRow key={item.title} title={item.title}>
-              {item.body}
-            </FoldRow>
-          ))}
-        </RuledList>
+      <Reveal
+        index={1}
+        className='grid grid-cols-1 gap-x-grid-2 sm:grid-cols-2 lg:col-span-8'
+      >
+        {MANAGED_KNOW.items.map(item => (
+          <RuledList
+            as='div'
+            key={item.title}
+            top
+            className='-mt-px flex flex-col gap-grid-half py-grid-1'
+          >
+            <h3 className='type-card-title'>{item.title}</h3>
+            <p className='text-base text-pretty text-text-muted'>{item.body}</p>
+          </RuledList>
+        ))}
       </Reveal>
     </Section>
   )
