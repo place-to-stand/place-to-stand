@@ -4,7 +4,7 @@ import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { TrackedLink } from '@/src/components/primitives/tracked-link'
 import { RuledList, RuledRow } from '@/src/components/boxes'
-import { PortalModuleShot } from '@/src/components/patterns/pieces/portal-shots'
+import { PortalManagedWorkShot } from '@/src/components/patterns/pieces/portal-shots'
 
 const REPO_URL = 'https://github.com/place-to-stand/place-to-stand-portal'
 
@@ -71,9 +71,9 @@ export function PortalSection() {
           </TrackedLink>
         </div>
       </Reveal>
-      {/* Every change starts as a task on this board. */}
+      {/* Every change starts as a task: here is one, open. */}
       <Reveal index={1} className='xl:col-span-7'>
-        <PortalModuleShot id='tasks' />
+        <PortalManagedWorkShot id='task' />
       </Reveal>
     </Section>
   )

@@ -247,9 +247,13 @@ const MANAGED_SHOTS = {
     src: '/portal/p-finding.webp',
     alt: 'One finding open: what is wrong, the line of code as evidence, a suggested fix, and the decision to record.',
   },
+  task: {
+    src: '/portal/p-task.webp',
+    alt: 'One task open in the portal: what to fix, who has it, the hours logged, and two engineers agreeing to check the fix on staging.',
+  },
 } as const
 
-/** Managed services at work: a scan's report, or one finding. */
+/** One record open: a scan's report, a finding, or a task. */
 export function PortalManagedWorkShot({
   id,
   className,
