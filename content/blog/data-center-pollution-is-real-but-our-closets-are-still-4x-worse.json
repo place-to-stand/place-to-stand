@@ -6,7 +6,7 @@
   "body": [
     {
       "type": "paragraph",
-      "text": "I wrote previously about developers owning their AI footprint [LINK], and the data center numbers behind that piece are very real and rightly deserve mainstream attention. US data center emissions tripled from 31 Mt CO2e in 2018 to 100 Mt in 2023 [1][2], and projections have data centers reaching up to 12% of US electricity demand by 2030 [3]. The buildout is fast, it’s loud, and it deserves the alarm it’s getting. But while we’re feeling virtuous about calling out AI, we’re standing on a much larger problem. The garment industry. We’ve been talking about it for 25 years, and it’s still getting worse."
+      "text": "I wrote previously about [developers owning their AI footprint](https://placetostandagency.com/blog/ai-slop-is-pollution-literally), and the data center numbers behind that piece are very real and rightly deserve mainstream attention. US data center emissions tripled from 31 Mt CO2e in 2018 to 100 Mt in 2023 [1][2], and projections have data centers reaching up to 12% of US electricity demand by 2030 [3]. The buildout is fast, it’s loud, and it deserves the alarm it’s getting. But while we’re feeling virtuous about calling out AI, we’re standing on a much larger problem. The garment industry. We’ve been talking about it for 25 years, and it’s still getting worse."
     },
     {
       "type": "paragraph",
