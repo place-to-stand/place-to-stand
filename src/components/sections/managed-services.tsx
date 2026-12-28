@@ -2,11 +2,9 @@ import type { ReactNode } from 'react'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section } from '@/src/components/patterns/section'
 import { FoldRow, RuledList, RuledRow } from '@/src/components/boxes'
-import {
-  BulletRows,
-  ItemGrid,
-  NamedRows,
-} from '@/src/components/patterns/item-grid'
+import { BulletRows, ItemGrid } from '@/src/components/patterns/item-grid'
+import { PortalManagedWorkShot } from '@/src/components/patterns/pieces/portal-shots'
+import { cn } from '@/src/lib/utils'
 import {
   MANAGED_COVERS,
   MANAGED_FIT,
@@ -27,16 +25,44 @@ function Title({ children }: { children: ReactNode }) {
   return <h2 className='type-section-title text-balance'>{children}</h2>
 }
 
-/** What you get: four ruled rows, the name beside its line from tablets up. */
+/** What you get: two real screens, each beside the two things it shows.
+ *  Scans and reporting sit by a weekly report; triage and fixes by a finding. */
 export function ManagedGetSection() {
+  const [scans, triage, fixes, reporting] = MANAGED_GET.items
+  const rows = [
+    { shot: 'run' as const, items: [scans, reporting] },
+    { shot: 'finding' as const, items: [triage, fixes] },
+  ]
   return (
     <Section className='flex flex-col gap-stack'>
       <Reveal index={0}>
         <Title>{MANAGED_GET.title}</Title>
       </Reveal>
-      <Reveal index={1}>
-        <NamedRows items={MANAGED_GET.items} />
-      </Reveal>
+      {rows.map((row, i) => (
+        <Reveal
+          key={row.shot}
+          index={i + 1}
+          className='grid grid-cols-1 gap-grid-2 lg:grid-cols-12 lg:items-center'
+        >
+          <div className={cn('lg:col-span-7', i % 2 === 1 && 'lg:order-2')}>
+            <PortalManagedWorkShot id={row.shot} />
+          </div>
+          <RuledList as='div' className='lg:col-span-5'>
+            {row.items.map(item => (
+              <RuledRow
+                as='div'
+                key={item.name}
+                className='flex flex-col gap-grid-half py-grid-1'
+              >
+                <h3 className='type-card-title'>{item.name}</h3>
+                <p className='text-base text-pretty text-text-muted'>
+                  {item.body}
+                </p>
+              </RuledRow>
+            ))}
+          </RuledList>
+        </Reveal>
+      ))}
     </Section>
   )
 }
@@ -148,28 +174,21 @@ export function ManagedCoversSection() {
   )
 }
 
-/** Good to know, in the ownership block's 2px ruled rows. */
+/** Good to know: four claims that stand on their own, the detail folded. */
 export function ManagedKnowSection() {
   return (
-    <Section className='flex flex-col gap-stack'>
-      <Reveal index={0}>
+    <Section className='grid gap-stack lg:grid-cols-12 lg:gap-x-grid-2'>
+      <Reveal index={0} className='lg:col-span-4'>
         <Title>{MANAGED_KNOW.title}</Title>
       </Reveal>
-      <Reveal index={1}>
-        <ul className='grid gap-x-grid-2 gap-y-grid-1 sm:grid-cols-2 sm:gap-y-grid-2 xl:grid-cols-4'>
+      <Reveal index={1} className='lg:col-span-8'>
+        <RuledList as='div'>
           {MANAGED_KNOW.items.map(item => (
-            <RuledRow
-              key={item.title}
-              strong
-              className='pt-grid-1 text-base text-text-muted'
-            >
-              <strong className='block pb-grid-half type-card-title'>
-                {item.title}
-              </strong>
+            <FoldRow key={item.title} title={item.title}>
               {item.body}
-            </RuledRow>
+            </FoldRow>
           ))}
-        </ul>
+        </RuledList>
       </Reveal>
     </Section>
   )

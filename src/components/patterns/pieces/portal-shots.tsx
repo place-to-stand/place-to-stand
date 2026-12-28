@@ -237,3 +237,33 @@ export function PortalHeroShot({
     />
   )
 }
+
+const MANAGED_SHOTS = {
+  run: {
+    src: '/portal/p-run.webp',
+    alt: 'A weekly report in the portal: 11 findings, three new ones to review by severity, two resolved, and which services were checked.',
+  },
+  finding: {
+    src: '/portal/p-finding.webp',
+    alt: 'One finding open: what is wrong, the line of code as evidence, a suggested fix, and the decision to record.',
+  },
+} as const
+
+/** Managed services at work: a scan's report, or one finding. */
+export function PortalManagedWorkShot({
+  id,
+  className,
+}: {
+  id: keyof typeof MANAGED_SHOTS
+  className?: string
+}) {
+  return (
+    <PortalFrame
+      shot={MANAGED_SHOTS[id]}
+      width={1600}
+      height={1000}
+      sizes='(min-width: 1024px) 780px, 100vw'
+      className={className}
+    />
+  )
+}
