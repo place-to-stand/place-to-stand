@@ -3,7 +3,11 @@ import type { ReactNode } from 'react'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
-import { ItemGrid, type Item } from '@/src/components/patterns/item-grid'
+import {
+  FactRows,
+  ItemGrid,
+  type Item,
+} from '@/src/components/patterns/item-grid'
 import { HeatonistSearchPiece } from '@/src/components/patterns/pieces/heatonist-live'
 import { PortalModuleShot } from '@/src/components/patterns/pieces/portal-shots'
 import {
@@ -50,7 +54,6 @@ function KindSection({
   intro,
   piece,
   modules,
-  columns,
   after,
 }: {
   id: string
@@ -60,7 +63,6 @@ function KindSection({
    *  heading: no drawn stand-in (Dec 28). */
   piece?: ReactNode
   modules: Module[]
-  columns: 3 | 4
   after?: ReactNode
 }) {
   if (!piece)
@@ -88,11 +90,7 @@ function KindSection({
         </Reveal>
       </div>
       <Reveal index={2}>
-        <ItemGrid
-          items={modules.map(moduleItem)}
-          columns={columns}
-          after={after}
-        />
+        <FactRows items={modules.map(moduleItem)} after={after} />
       </Reveal>
     </Section>
   )
@@ -108,7 +106,6 @@ export function OfferDetail({ offer }: { offer: Offer }) {
       intro={offer.summary}
       piece={run ? <PortalModuleShot id='reports' /> : <HeatonistSearchPiece />}
       modules={offer.modules}
-      columns={run ? 4 : 3}
       after={
         run ? (
           <ArrowLink href={'/services/portal' as Route}>
@@ -128,7 +125,6 @@ export function SeniorHelpSection() {
       title={SENIOR_HELP.name}
       intro={SENIOR_HELP.summary}
       modules={SENIOR_HELP.items}
-      columns={4}
     />
   )
 }

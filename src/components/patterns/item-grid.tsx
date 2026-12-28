@@ -117,3 +117,36 @@ export function BulletRows({ items }: { items: string[] }) {
     </RuledList>
   )
 }
+
+/** One ruled row per item, read across: its name, what it does, and the fact
+ *  that places it (what it replaces, who it was built for). For lists where
+ *  that last fact is the point. Stacks on phones. */
+export function FactRows({
+  items,
+  after,
+}: {
+  items: Item[]
+  after?: ReactNode
+}) {
+  return (
+    <RuledList>
+      {items.map(item => (
+        <RuledRow
+          key={item.name}
+          className='grid gap-x-grid-2 gap-y-grid-half py-grid-1 md:grid-cols-12 md:items-baseline'
+        >
+          <h3 className='type-card-title md:col-span-3'>{item.name}</h3>
+          <p className='text-base text-pretty text-text-muted md:col-span-5'>
+            {item.body}
+          </p>
+          {item.note && (
+            <p className='text-base text-pretty text-text md:col-span-4'>
+              {item.note}
+            </p>
+          )}
+        </RuledRow>
+      ))}
+      {after && <RuledRow className='py-grid-1'>{after}</RuledRow>}
+    </RuledList>
+  )
+}
