@@ -25,6 +25,7 @@ export function PageHeader({
   intro,
   meta,
   action,
+  media,
   align = 'left',
   dots = true,
   className,
@@ -37,6 +38,9 @@ export function PageHeader({
   meta?: ReactNode
   /** The header's button or links, under the intro. */
   action?: ReactNode
+  /** A picture beside the block from wide screens, under it below: the
+   *  page's product screen, so an inner page does not open on type alone. */
+  media?: ReactNode
   align?: 'left' | 'center'
   /** The blueprint dots behind the block. Off when the hero around it draws
    *  them. */
@@ -46,6 +50,35 @@ export function PageHeader({
 }) {
   const centered = align === 'center'
   const side = Boolean(intro || meta || action)
+  if (media && !centered)
+    return (
+      <div
+        className={cn(
+          'flex flex-col gap-grid-2 xl:grid xl:grid-cols-12 xl:items-center xl:gap-x-grid-2',
+          dots && 'dots-hero',
+          className
+        )}
+      >
+        <div className='flex flex-col gap-eyebrow xl:col-span-6'>
+          <span className='bp-label font-mono'>{label}</span>
+          <div className='flex flex-col gap-intro md:max-lg:gap-label'>
+            <h1 className={cn('type-page-title text-balance', titleClassName)}>
+              {title}
+            </h1>
+            {intro && (
+              <p className='max-w-2xl type-intro text-pretty'>{intro}</p>
+            )}
+            {meta && (
+              <p className='font-mono text-sm text-text-muted'>{meta}</p>
+            )}
+            {action && (
+              <div className='flex flex-col pt-grid-half'>{action}</div>
+            )}
+          </div>
+        </div>
+        <div className='min-w-0 xl:col-span-6'>{media}</div>
+      </div>
+    )
   return (
     <div
       className={cn(

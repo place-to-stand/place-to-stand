@@ -1,7 +1,7 @@
 import type { Metadata, Route } from 'next'
 import Link from 'next/link'
 import { pageMetadata } from '@/src/lib/page-metadata'
-import { RuledRow } from '@/src/components/boxes'
+import { FoldRow, RuledList } from '@/src/components/boxes'
 import {
   Band,
   Section,
@@ -15,6 +15,7 @@ import { StepsSection } from '@/src/components/sections/process'
 import { vendors } from '@/src/lib/vendors'
 import { vendorIcons } from '@/src/components/primitives/vendor-icons'
 import { AFTER_LAUNCH, PAYMENT, FAQ } from '@/src/lib/offers'
+import { PortalHeroShot } from '@/src/components/patterns/pieces/portal-shots'
 import { Hero } from '@/src/components/sections/hero'
 import { BookCallGroup } from '@/src/components/primitives/cta'
 
@@ -40,6 +41,7 @@ export default function ProcessPage() {
         label='Process'
         title='We start with the people, not a feature list.'
         intro='Most software fails because no one asked the people who use it. So we meet them first, ship what matters most, and build from there.'
+        media={<PortalHeroShot caption='Project board' />}
         action={
           <BookCallGroup
             location='process-hero'
@@ -126,31 +128,24 @@ export default function ProcessPage() {
             />
           </Reveal>
           <Reveal index={1}>
-            <dl className='grid gap-x-grid-3 md:grid-cols-2'>
+            <RuledList as='div'>
               {FAQ.map(item => (
-                <RuledRow
-                  as='div'
-                  key={item.q}
-                  className='flex flex-col gap-grid-half py-grid-1'
-                >
-                  <dt className='type-card-title'>{item.q}</dt>
-                  <dd className='text-base text-text-muted'>
-                    {item.a}
-                    {item.link && (
-                      <>
-                        {' '}
-                        <Link
-                          href={item.link.href as Route}
-                          className='link-inline'
-                        >
-                          {item.link.label}
-                        </Link>
-                      </>
-                    )}
-                  </dd>
-                </RuledRow>
+                <FoldRow key={item.q} title={item.q}>
+                  {item.a}
+                  {item.link && (
+                    <>
+                      {' '}
+                      <Link
+                        href={item.link.href as Route}
+                        className='link-inline'
+                      >
+                        {item.link.label}
+                      </Link>
+                    </>
+                  )}
+                </FoldRow>
               ))}
-            </dl>
+            </RuledList>
           </Reveal>
         </Section>
       </Band>

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section } from '@/src/components/patterns/section'
-import { RuledRow } from '@/src/components/boxes'
+import { FoldRow, RuledList, RuledRow } from '@/src/components/boxes'
 import {
   BulletRows,
   ItemGrid,
@@ -135,16 +135,14 @@ export function ManagedCoversSection() {
       <Reveal index={0}>
         <Title>{MANAGED_COVERS.title}</Title>
       </Reveal>
-      <Reveal
-        index={1}
-        className='grid gap-stack md:grid-cols-2 md:gap-x-grid-2'
-      >
-        {MANAGED_COVERS.lists.map(list => (
-          <div key={list.title} className='flex flex-col gap-grid-1'>
-            <h3 className='type-card-title text-balance'>{list.title}</h3>
-            <BulletRows items={list.items} />
-          </div>
-        ))}
+      <Reveal index={1}>
+        <RuledList as='div'>
+          {MANAGED_COVERS.lists.map(list => (
+            <FoldRow key={list.title} title={list.title}>
+              <BulletRows items={list.items} />
+            </FoldRow>
+          ))}
+        </RuledList>
       </Reveal>
     </Section>
   )

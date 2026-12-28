@@ -25,7 +25,7 @@ export function ItemGrid({
 }: {
   items: Item[]
   /** Across on laptops. Two across on tablets, one on phones. */
-  columns: 3 | 4
+  columns: 2 | 3 | 4
   /** Steps in an order: each opens with its number. */
   numbered?: boolean
   /** A last cell, e.g. a link. */
@@ -35,7 +35,8 @@ export function ItemGrid({
   return (
     <List
       className={cn(
-        'grid gap-x-grid-2 gap-y-grid-1 sm:grid-cols-2 sm:gap-y-grid-2 lg:grid-cols-3',
+        'grid gap-x-grid-2 gap-y-grid-1 sm:grid-cols-2 sm:gap-y-grid-2',
+        columns !== 2 && 'lg:grid-cols-3',
         // Four across only from 1280. Four items stay two by two until then.
         columns === 4 && 'xl:grid-cols-4',
         // Three go one to three across: two would leave a hole.

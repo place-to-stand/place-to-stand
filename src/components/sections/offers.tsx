@@ -4,7 +4,6 @@ import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { ItemGrid, type Item } from '@/src/components/patterns/item-grid'
-import { ChangeLogPiece } from '@/src/components/patterns/pieces/heatonist'
 import { HeatonistSearchPiece } from '@/src/components/patterns/pieces/heatonist-live'
 import { PortalModuleShot } from '@/src/components/patterns/pieces/portal-shots'
 import {
@@ -57,11 +56,27 @@ function KindSection({
   id: string
   title: string
   intro: string
-  piece: ReactNode
+  /** A real screen or photo. Without one, the modules sit beside the
+   *  heading: no drawn stand-in (Dec 28). */
+  piece?: ReactNode
   modules: Module[]
   columns: 3 | 4
   after?: ReactNode
 }) {
+  if (!piece)
+    return (
+      <Section
+        id={id}
+        className='grid scroll-mt-24 grid-cols-1 gap-stack lg:grid-cols-12 lg:gap-x-grid-2'
+      >
+        <Reveal index={0} className='lg:col-span-5'>
+          <KindHeading title={title} intro={intro} />
+        </Reveal>
+        <Reveal index={1} className='lg:col-span-7'>
+          <ItemGrid items={modules.map(moduleItem)} columns={2} after={after} />
+        </Reveal>
+      </Section>
+    )
   return (
     <Section id={id} className='flex scroll-mt-24 flex-col gap-stack'>
       <div className='grid grid-cols-1 gap-stack lg:grid-cols-12 lg:items-center lg:gap-x-grid-2'>
@@ -91,7 +106,7 @@ export function OfferDetail({ offer }: { offer: Offer }) {
       id={offer.slug}
       title={offer.name}
       intro={offer.summary}
-      piece={run ? <PortalModuleShot id='crm' /> : <HeatonistSearchPiece />}
+      piece={run ? <PortalModuleShot id='reports' /> : <HeatonistSearchPiece />}
       modules={offer.modules}
       columns={run ? 4 : 3}
       after={
@@ -112,7 +127,6 @@ export function SeniorHelpSection() {
       id='senior-help'
       title={SENIOR_HELP.name}
       intro={SENIOR_HELP.summary}
-      piece={<ChangeLogPiece />}
       modules={SENIOR_HELP.items}
       columns={4}
     />

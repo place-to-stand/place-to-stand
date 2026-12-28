@@ -285,6 +285,10 @@ export const CLIENT_GROUPS: ReadonlyArray<{
     rows: [
       {
         name: 'Place To Stand',
+        photo: {
+          src: '/portal/p-tasks.webp',
+          alt: 'A project board in our portal: tasks on deck, in progress and blocked.',
+        },
         who: 'Us.',
         built:
           'We run our whole company on our portal: leads, projects, hours and invoices. The code is public.',

@@ -4,6 +4,7 @@ import { Band } from '@/src/components/patterns/section'
 import { BookCallButton } from '@/src/components/primitives/cta'
 import { Button } from '@/src/components/primitives/button'
 import { TrackedLink } from '@/src/components/primitives/tracked-link'
+import { PortalHeroShot } from '@/src/components/patterns/pieces/portal-shots'
 import { Hero } from '@/src/components/sections/hero'
 import { PortalModulesSection } from '@/src/components/sections/portal-modules'
 import { PortalScreensSection } from '@/src/components/sections/portal-screens'
@@ -34,6 +35,7 @@ export default function PortalPage() {
         label={PORTAL_HEADER.label}
         title={PORTAL_HEADER.title}
         intro={PORTAL_HEADER.intro}
+        media={<PortalHeroShot caption='Home' />}
         action={
           <div className='flex flex-col gap-grid-1 sm:flex-row sm:flex-wrap sm:items-start sm:gap-grid-half'>
             <BookCallButton

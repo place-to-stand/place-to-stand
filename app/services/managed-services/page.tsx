@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { pageMetadata } from '@/src/lib/page-metadata'
 import { Band } from '@/src/components/patterns/section'
 import { BookCallGroup } from '@/src/components/primitives/cta'
+import { PortalHeroShot } from '@/src/components/patterns/pieces/portal-shots'
 import { Hero } from '@/src/components/sections/hero'
 import { CtaBand } from '@/src/components/sections/cta-band'
 import {
@@ -38,6 +39,7 @@ export default function ManagedServicesPage() {
         label={MANAGED_HEADER.label}
         title={MANAGED_HEADER.title}
         intro={MANAGED_HEADER.intro}
+        media={<PortalHeroShot caption='Managed services' />}
         action={
           <BookCallGroup
             location='managed-hero'

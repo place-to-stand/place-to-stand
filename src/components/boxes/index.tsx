@@ -192,3 +192,36 @@ export function Chip({
     </span>
   )
 }
+
+/** A ruled row that opens: the heading is always shown, its body on a
+ *  click. A native details element, so it works with no script and the body
+ *  stays in the page for search. For long reference text (questions, terms)
+ *  that most readers skip. */
+export function FoldRow({
+  title,
+  children,
+  className,
+}: {
+  title: ReactNode
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <RuledRow as='div' className={className}>
+      <details className='group'>
+        <summary className='flex cursor-pointer list-none items-center justify-between gap-grid-1 py-grid-1 type-card-title [&::-webkit-details-marker]:hidden'>
+          <span>{title}</span>
+          <span
+            aria-hidden
+            className='font-mono leading-none text-text-muted transition-transform duration-200 group-open:rotate-45'
+          >
+            +
+          </span>
+        </summary>
+        <div className='max-w-3xl pb-grid-1 text-base text-text-muted'>
+          {children}
+        </div>
+      </details>
+    </RuledRow>
+  )
+}

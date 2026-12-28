@@ -5,59 +5,59 @@ import type { PortalModuleId } from '@/src/lib/portal'
 
 /**
  * Portal pictures, cropped from the portal redesign artboard in dark mode
- * (Jason, Dec 21): made-up data, every dollar amount scrubbed. All files in
- * public/portal are 16:10; module crops are tight, so the text in them reads
- * at card size.
+ * (Jason, Dec 21): made-up data, every dollar amount scrubbed. Each p-* file
+ * is one whole screen or panel, drawn at a narrow window so its text reads at
+ * card size: no card, column or row is cut by the picture's edge (Dec 28).
  */
 type Shot = { src: string; alt: string }
 
 const MODULE_SHOTS: Record<PortalModuleId, Shot> = {
   crm: {
-    src: '/portal/m-crm.webp',
+    src: '/portal/p-crm.webp',
     alt: 'The leads board: cards for Copperline Bikes and Quarry Bakery in their stages, with the next step, days in stage and an overdue follow-up in red.',
   },
   tasks: {
-    src: '/portal/m-tasks.webp',
+    src: '/portal/p-tasks.webp',
     alt: 'A project’s task board filtered to one person: tasks On deck and In progress, with due dates, comments and hours logged.',
   },
   time: {
-    src: '/portal/m-time.webp',
+    src: '/portal/p-time.webp',
     alt: 'The time log: hours logged and billable this week at the top, then today’s entries by person, client and project.',
   },
   invoices: {
-    src: '/portal/m-invoices.webp',
+    src: '/portal/p-invoices.webp',
     alt: 'A client’s invoices in the client portal: one sent, two paid, each with the date it was issued and paid.',
   },
   reports: {
-    src: '/portal/m-reports.webp',
+    src: '/portal/p-reports.webp',
     alt: 'The week’s numbers: tasks due and hours logged, then what needs you today.',
   },
   client: {
-    src: '/portal/m-client.webp',
+    src: '/portal/p-client.webp',
     alt: 'The client portal dashboard for Harbor & Pine Coffee: 62 of 100 prepaid hours left, one unpaid invoice and open tasks.',
   },
   forms: {
-    src: '/portal/m-forms.webp',
+    src: '/portal/p-forms.webp',
     alt: 'Website form submissions: each visitor, the form they used and their message, with one flagged as possible spam.',
   },
   ai: {
-    src: '/portal/m-ai.webp',
+    src: '/portal/p-ai.webp',
     alt: 'A person’s integrations: Google Workspace and GitHub connected, and Claude approved as a connected app.',
   },
   roles: {
-    src: '/portal/m-roles.webp',
+    src: '/portal/p-roles.webp',
     alt: 'Roles and permissions: what each role can see, from leads to hours and invoices.',
   },
   activity: {
-    src: '/portal/m-activity.webp',
+    src: '/portal/p-activity.webp',
     alt: 'The activity log: one line per change, naming who moved, updated, turned or archived which lead, and when.',
   },
   search: {
-    src: '/portal/m-search.webp',
+    src: '/portal/p-search.webp',
     alt: 'Search with “harbor” typed in, finding a company, a project, a person and invoices.',
   },
   undo: {
-    src: '/portal/m-undo.webp',
+    src: '/portal/p-undo.webp',
     alt: 'A task with two unsaved changes marked, and Undo, Redo, Save and Save and close at the bottom.',
   },
 }
@@ -117,12 +117,15 @@ function PortalFrame({
   className,
   width = 1280,
   height = 800,
+  priority,
 }: {
   shot: Shot
   sizes: string
   className?: string
   width?: number
   height?: number
+  /** At the top of a page: load it at once. */
+  priority?: boolean
 }) {
   return (
     <figure
@@ -138,6 +141,7 @@ function PortalFrame({
         width={width}
         height={height}
         sizes={sizes}
+        priority={priority}
         className='relative block h-auto w-full border border-border'
       />
     </figure>
@@ -161,12 +165,12 @@ export function PortalModuleShot({
   )
 }
 
-/** Home's Managed services picture: the contracts list, cropped tight. */
+/** The Managed services screen: one card per contract. */
 export function PortalManagedShot({ className }: { className?: string }) {
   return (
     <PortalFrame
       shot={{
-        src: '/portal/m-managed.webp',
+        src: '/portal/p-managed.webp',
         alt: 'Managed services in the portal: one card per client with its last report, next run and findings to review.',
       }}
       sizes='(min-width: 1280px) 800px, 100vw'
@@ -175,17 +179,16 @@ export function PortalManagedShot({ className }: { className?: string }) {
   )
 }
 
-/** Home's set piece: the project board, full width, cut off below its
- *  cards so no empty board shows. */
+/** Home's set piece: the project board, full width, two cards to a lane. */
 export function PortalBoardWide({ className }: { className?: string }) {
   return (
     <PortalFrame
       shot={{
-        src: '/portal/w-board.webp',
+        src: '/portal/p-board-wide.webp',
         alt: PORTAL_SCREEN_SHOTS[3].alt,
       }}
       width={1600}
-      height={620}
+      height={662}
       sizes='(min-width: 1440px) 1344px, 100vw'
       className={className}
     />
@@ -205,5 +208,32 @@ export function PortalScreenShot({ index }: { index: number }) {
         sizes='(min-width: 1440px) 1344px, 100vw'
       />
     </UiPiece>
+  )
+}
+
+const HERO_SHOTS = {
+  'Managed services': '/portal/p-managed.webp',
+  'Project board': '/portal/p-tasks.webp',
+  Home: '/portal/p-home.webp',
+} as const
+
+/** One whole portal screen, for the top of an inner page. */
+export function PortalHeroShot({
+  caption,
+  className,
+}: {
+  caption: keyof typeof HERO_SHOTS
+  className?: string
+}) {
+  const found = PORTAL_SCREEN_SHOTS.find(s => s.caption === caption)!
+  return (
+    <PortalFrame
+      shot={{ src: HERO_SHOTS[caption], alt: found.alt }}
+      width={1600}
+      height={1000}
+      priority
+      sizes='(min-width: 1280px) 660px, 100vw'
+      className={className}
+    />
   )
 }
