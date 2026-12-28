@@ -106,6 +106,23 @@ function RowPicture({ row }: { row: ClientRow }) {
       </MediaFrame>
     )
   }
+  if (row.photos) {
+    return (
+      <MediaFrame shape='work' className={`${frame} flex gap-px`}>
+        {row.photos.map(photo => (
+          <div key={photo.src} className='relative min-w-0 flex-1'>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes='(min-width: 768px) 110px, 33vw'
+              className='object-cover'
+            />
+          </div>
+        ))}
+      </MediaFrame>
+    )
+  }
   const marks = clients.filter(c => row.logos?.includes(c.title))
   return (
     <MediaFrame

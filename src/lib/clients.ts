@@ -188,6 +188,8 @@ export type ClientRow = {
   page?: { href: string; label: string }
   /** A photo from their own site, cut to the 16:10 work frame. */
   photo?: { src: string; alt: string }
+  /** Several brands in one row: one photo each, side by side in the frame. */
+  photos?: readonly { src: string; alt: string }[]
   /** No photo: their logos on a dark tile, by `clients` title. A row with
    * neither (our own) shows our mark. */
   logos?: readonly string[]
@@ -225,7 +227,20 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       },
       {
         name: 'Betsy & Adam, Blondie Nites and Xscape Evenings',
-        logos: ['Betsy & Adam', 'Blondie Nites', 'Xscape Evenings'],
+        photos: [
+          {
+            src: '/work-betsy-adam-shot.webp',
+            alt: 'Gold floral embroidery with crystals on a navy Betsy & Adam dress.',
+          },
+          {
+            src: '/work-blondie-nites-shot.webp',
+            alt: 'Pink glitter blossom branches on a navy Blondie Nites dress.',
+          },
+          {
+            src: '/work-xscape-evenings-shot.webp',
+            alt: 'Slate-blue rose brocade from an Xscape Evenings dress.',
+          },
+        ],
         who: 'Three eveningwear brands under one owner.',
         built: 'We’re the engineering team for all three Shopify stores.',
         sites: [
@@ -247,8 +262,8 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       {
         name: 'Up the Wall',
         photo: {
-          src: '/work-up-the-wall-shot.webp',
-          alt: 'The Up the Wall app inside Shopify, with its getting-started steps.',
+          src: '/work-up-the-wall-shot-2.webp',
+          alt: 'The Up the Wall app inside Shopify on a tablet, with its getting-started steps.',
         },
         who: 'Print on demand for the highest-quality prints: “Design it, publish it, sell it. We’ll print it, pack it, and ship it.”',
         built:
@@ -333,7 +348,7 @@ export const CLIENT_GROUPS: ReadonlyArray<{
       {
         name: 'Lifepacks',
         photo: {
-          src: '/work-lifepacks-shot.webp',
+          src: '/work-lifepacks-shot-2.webp',
           alt: 'A Lifepacks product card: a stand mixer with a link to buy it and a line from the writer.',
         },
         who: 'Product guides that earn their writers a commission.',
