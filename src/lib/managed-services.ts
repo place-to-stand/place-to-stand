@@ -45,7 +45,7 @@ export const MANAGED_PLANS = [
   {
     name: 'Essentials',
     price: 500,
-    setup: 500,
+    setup: 1000,
     scans: 'Weekly',
     hours: '3',
     response: '3 business days',
@@ -53,7 +53,7 @@ export const MANAGED_PLANS = [
   {
     name: 'Standard',
     price: 1000,
-    setup: 500,
+    setup: 1000,
     scans: 'Daily',
     hours: '6',
     response: '1 business day',
