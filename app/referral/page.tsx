@@ -118,7 +118,6 @@ export default function ReferralPage() {
         {/* Who we are: what we build, the items on one line each */}
         <Section className='flex flex-col gap-stack'>
           <SectionHeading
-            beside
             label={c.whoWeAre.label}
             title={c.whoWeAre.headline}
             intro={c.whoWeAre.body}

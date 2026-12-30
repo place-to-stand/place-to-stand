@@ -127,7 +127,6 @@ export function CaseStudyTemplate() {
         {/* Beyond Shopify: the four custom builds */}
         <Section className='flex flex-col gap-stack'>
           <SectionHeading
-            beside
             title='Beyond what Shopify offers'
             intro={cs.beyondShopifyIntro}
           />

@@ -18,10 +18,8 @@ import { WHO_YOU_WORK_WITH_HOME as WHO } from '@/src/lib/home'
 export function WhoYouWorkWithSection() {
   return (
     <Section className='flex flex-col gap-stack'>
-      {/* From lg the intro sits beside the title, as in How it works. */}
-      <Reveal index={0} className='grid gap-intro lg:grid-cols-2 lg:items-end'>
-        <SectionHeading label={WHO.label} title={WHO.title} />
-        <p className='max-w-xl type-intro text-pretty'>{WHO.body}</p>
+      <Reveal index={0}>
+        <SectionHeading label={WHO.label} title={WHO.title} intro={WHO.body} />
       </Reveal>
       <Reveal index={1} className='flex flex-col gap-grid-2'>
         <ul className='grid gap-x-grid-1 gap-y-grid-2 md:grid-cols-2'>

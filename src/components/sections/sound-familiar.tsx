@@ -12,10 +12,10 @@ import { SOUND_FAMILIAR } from '@/src/lib/home'
  * link. The messages stand alone, each from its own person, so nobody reads
  * them as a conversation (Dec 20; they were three chat windows before).
  *
- * Laptops (from 1280px): place, messages, answer, left to right. Tablets and
- * small laptops: the place above its three messages and the answer below,
- * its link at the right edge. Phones: each place's messages are a sideways
- * row with the next one peeking in, so they never stack into a thread.
+ * Laptops (from 1280px): the answer column, then the messages, tops level.
+ * Tablets and small laptops: the answer above its three messages. Phones:
+ * each place's messages are a sideways row with the next one peeking in, so
+ * they never stack into a thread.
  *
  * Tone: dark.
  */
@@ -39,11 +39,17 @@ export function SoundFamiliarSection() {
           <li key={group.name}>
             <Reveal
               index={i + 1}
-              className='grid gap-grid-1 xl:grid-cols-12 xl:items-center'
+              className='grid gap-grid-1 xl:grid-cols-12 xl:items-start'
             >
-              <div className='flex items-baseline justify-between gap-grid-1 xl:col-span-3 xl:flex-col xl:justify-start'>
-                <h3 className='type-card-title'>{group.name}</h3>
-                <ArrowLink href={group.link.href as Route} className='shrink-0'>
+              {/* The answer to the row's complaints: the place, what we
+                  build for it, and where to read more. Level with the card
+                  tops, so it reads as the row's first column. */}
+              <div className='flex flex-col items-start gap-grid-half xl:col-span-3 xl:pr-grid-1'>
+                <h3 className='type-item-title'>{group.name}</h3>
+                <p className='max-w-xl text-base text-pretty text-text-muted'>
+                  {group.build}
+                </p>
+                <ArrowLink href={group.link.href as Route}>
                   {group.link.label}
                 </ArrowLink>
               </div>

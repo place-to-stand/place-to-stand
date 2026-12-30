@@ -13,10 +13,12 @@ import { HOME_MANAGED } from '@/src/lib/home'
 export function ManagedHomeSection() {
   return (
     <Section id='managed' className='flex scroll-mt-24 flex-col gap-stack'>
-      {/* From lg the intro sits beside the title, as in How it works. */}
-      <Reveal index={0} className='grid gap-intro lg:grid-cols-2 lg:items-end'>
-        <SectionHeading label={HOME_MANAGED.label} title={HOME_MANAGED.title} />
-        <p className='max-w-xl type-intro text-pretty'>{HOME_MANAGED.intro}</p>
+      <Reveal index={0}>
+        <SectionHeading
+          label={HOME_MANAGED.label}
+          title={HOME_MANAGED.title}
+          intro={HOME_MANAGED.intro}
+        />
       </Reveal>
       {/* The plans and one finding, tops level. */}
       <div className='grid gap-stack xl:grid-cols-12 xl:items-start xl:gap-x-grid-2'>

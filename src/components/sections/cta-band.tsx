@@ -89,8 +89,8 @@ export function CtaBand({
         <div className='flex flex-col gap-grid-1 sm:flex-row sm:gap-grid-half'>
           <BookCallGroup
             location={location}
-            beside
             secondary={secondary ? 'none' : quiet}
+            beside
             buttonClassName='w-full sm:w-auto'
           />
           {secondary && (

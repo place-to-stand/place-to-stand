@@ -1,9 +1,10 @@
 /* oxlint-disable design/no-raw-border -- the timeline's own line */
+import Image from 'next/image'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { RuledRow } from '@/src/components/boxes'
-import { PortalModuleShot } from '@/src/components/patterns/pieces/portal-shots'
+import { MediaFrame } from '@/src/components/patterns/media-frame'
 import { BILLING, STEPS } from '@/src/lib/offers'
 import { cn } from '@/src/lib/utils'
 
@@ -53,14 +54,12 @@ function StepsTimeline({
 }) {
   return (
     <Section className='flex flex-col gap-stack'>
-      {/* From lg the intro sits beside the title, its last line level with
-          the title's, so the steps start higher. */}
-      <Reveal index={0} className='grid gap-intro lg:grid-cols-2 lg:items-end'>
+      <Reveal index={0}>
         <SectionHeading
           label='How It Works'
           title='From first call to first release.'
+          intro={intro}
         />
-        {intro && <p className='max-w-xl type-intro text-pretty'>{intro}</p>}
       </Reveal>
       <Reveal index={1}>
         <ol className='grid xl:grid-cols-5'>
@@ -127,6 +126,11 @@ function TimelineMark({ first, last }: { first: boolean; last: boolean }) {
   )
 }
 
+const SESSION = {
+  src: '/process-working-session-2026.jpg',
+  alt: 'Jason, Kris and Dave at a desk, one pointing at something on the screen in front of them',
+}
+
 function StepsRows() {
   return (
     <Section className='grid gap-stack xl:grid-cols-12 xl:gap-x-grid-2'>
@@ -157,12 +161,32 @@ function StepsRows() {
           </ol>
         </Reveal>
       </div>
-      {/* What the client sees from the first release on: their own page in
-          the portal. It stays in view while the steps scroll past. */}
-      <Reveal index={2} className='xl:col-span-6'>
-        <div className='xl:sticky xl:top-grid-5'>
-          <PortalModuleShot id='client' />
-        </div>
+      {/* The work the steps describe: the three of us at one screen, working
+          a problem through. A photo as tall as the steps, so the column
+          beside them is never empty (Dec 30: a small dashboard sat here,
+          with half the column blank under it). */}
+      <Reveal index={2} className='xl:col-span-5 xl:col-start-8'>
+        {/* Cut to the three of us (4:5, less ceiling) beside the steps on
+            laptops; a 16:10 cut of
+            the three faces above them on smaller screens. */}
+        <MediaFrame shape='portrait' className='max-xl:hidden'>
+          <Image
+            src={SESSION.src}
+            alt={SESSION.alt}
+            fill
+            sizes='540px'
+            className='object-cover object-bottom'
+          />
+        </MediaFrame>
+        <MediaFrame shape='work' className='xl:hidden'>
+          <Image
+            src={SESSION.src}
+            alt={SESSION.alt}
+            fill
+            sizes='100vw'
+            className='object-cover [object-position:50%_62%]'
+          />
+        </MediaFrame>
       </Reveal>
     </Section>
   )

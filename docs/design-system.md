@@ -261,7 +261,7 @@ The page scaffolding in `patterns/section.tsx`:
   (a `Hero` with a button or anything else under the intro draws the dots to its own end instead).
   Put it first in the page's first section, followed by `gap-header`.
 - **`Band`** and **`SectionHeading`** (`section.tsx`): a full-width light or dark band of sections, and a
-  section's label + h2 + intro group. `beside` puts a long intro next to the title from laptops, so no half sits empty.
+  section's label + h2 + intro group. The intro's place follows one rule, by the room the heading has: in a slot 56rem or wider (a heading that runs the width of its section on a laptop) it sits in the right half, level with the title's last line, so no half sits empty; in a narrower slot (a column beside a picture) it sits under the title. No section sets this by hand.
 - **`ClosingBand`** (`sections/cta-band.tsx`): how every page ends. A full-width band of blueprint dots under a thin
   rule, one line in `type-closing-title` (the largest type on the page) and the action right under it. No box, no corner
   marks. Referral and the audit pass it their own action.

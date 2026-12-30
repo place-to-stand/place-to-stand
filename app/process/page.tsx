@@ -47,8 +47,9 @@ export default function ProcessPage() {
         action={
           <BookCallGroup
             location='process-hero'
+            beside
             className='w-full self-start sm:w-auto'
-            buttonClassName='w-full'
+            buttonClassName='w-full sm:w-auto'
           />
         }
       />

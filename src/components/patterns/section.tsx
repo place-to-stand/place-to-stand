@@ -94,13 +94,17 @@ export function PageHeader({
           // Tablets: half a cell more, clear of the big title's tails.
           'flex flex-col gap-intro md:max-lg:gap-label',
           // From wide screens a left-set header fills its width. With no
-          // button: the title on the left, the intro on the right, their
-          // first lines level. With a button: the title across the top, then
+          // button: the title on the left, the intro on the right, its last
+          // line level with the title's last line, so it leads into what
+          // comes next (Dec 30; it hung from the top before). With a button: the title across the top, then
           // the intro and the button side by side, so neither column runs
           // on under a hole (Dec 26: both one-sided versions left one).
           !centered &&
             side &&
-            'xl:grid xl:grid-cols-12 xl:items-start xl:gap-x-grid-2 xl:gap-y-grid-2',
+            'xl:grid xl:grid-cols-12 xl:gap-x-grid-2 xl:gap-y-grid-2',
+          !centered &&
+            side &&
+            (action ? 'xl:items-start' : 'xl:items-baseline-last'),
           centered && 'items-center'
         )}
       >
@@ -124,10 +128,7 @@ export function PageHeader({
               <div
                 className={cn(
                   'flex flex-col gap-intro',
-                  // Half a cell down: the intro's first line sits on the
-                  // title's x-height, not above its caps.
-                  !centered &&
-                    (action ? 'xl:col-span-7' : 'xl:col-span-5 xl:pt-grid-half')
+                  !centered && (action ? 'xl:col-span-7' : 'xl:col-span-5')
                 )}
               >
                 {intro && (
@@ -207,45 +208,40 @@ export function Band({
  * A section's heading group: label, h2 and an optional intro, with the
  * eyebrow and intro roles between them. The space below is the section's
  * job (usually gap-stack).
+ *
+ * One rule decides where the intro sits, by the room the heading has, not
+ * by a switch each section flips (Dec 30): in a wide slot (56rem and up,
+ * which is a heading that runs the width of its section on a laptop) the
+ * intro sits in the right half, its last line level with the title's, so
+ * no half is left empty. In a narrower slot, such as a column beside a
+ * picture, it sits under the title.
  */
 export function SectionHeading({
   label,
   title,
   intro,
-  beside = false,
   className,
 }: {
   /** Leave out when it would only say the title again. */
   label?: ReactNode
   title: ReactNode
   intro?: ReactNode
-  /** From laptops the intro sits beside the title, its last line level with
-   *  the title's, so a long one leaves no empty half. */
-  beside?: boolean
   className?: string
 }) {
   return (
-    <div
-      className={cn(
-        'flex flex-col gap-intro',
-        beside && 'lg:grid lg:grid-cols-2 lg:items-end',
-        className
-      )}
-    >
-      <div className='flex flex-col items-start gap-eyebrow'>
-        {label && <span className='bp-label font-mono'>{label}</span>}
-        <h2 className='max-w-3xl type-section-title text-balance'>{title}</h2>
+    <div className={cn('@container w-full', className)}>
+      <div
+        className={cn(
+          'flex flex-col gap-intro',
+          intro && '@4xl:grid @4xl:grid-cols-2 @4xl:items-baseline-last'
+        )}
+      >
+        <div className='flex flex-col items-start gap-eyebrow'>
+          {label && <span className='bp-label font-mono'>{label}</span>}
+          <h2 className='max-w-3xl type-section-title text-balance'>{title}</h2>
+        </div>
+        {intro && <p className='max-w-xl type-intro text-pretty'>{intro}</p>}
       </div>
-      {intro && (
-        <p
-          className={cn(
-            'max-w-2xl type-intro',
-            beside ? 'text-pretty' : 'text-balance'
-          )}
-        >
-          {intro}
-        </p>
-      )}
     </div>
   )
 }

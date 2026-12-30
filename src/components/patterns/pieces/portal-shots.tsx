@@ -9,7 +9,9 @@ import type { PortalModuleId } from '@/src/lib/portal'
  * is one whole screen or panel, drawn at a narrow window so its text reads at
  * card size: no card, column or row is cut by the picture's edge (Dec 28).
  */
-type Shot = { src: string; alt: string }
+/** `width` and `height` are the file's own, for a picture that is not
+ *  16:10 (a dialog or a strip cut close, with no empty backdrop). */
+type Shot = { src: string; alt: string; width?: number; height?: number }
 
 const MODULE_SHOTS: Record<PortalModuleId, Shot> = {
   crm: {
@@ -41,7 +43,9 @@ const MODULE_SHOTS: Record<PortalModuleId, Shot> = {
     alt: 'Website form submissions: each visitor, the form they used and their message, with one flagged as possible spam.',
   },
   ai: {
-    src: '/portal/p-ai.webp',
+    src: '/portal/p-ai-tight.webp',
+    width: 1317,
+    height: 1021,
     alt: 'A person’s integrations: Google Workspace and GitHub connected, and Claude approved as a connected app.',
   },
   roles: {
@@ -49,11 +53,15 @@ const MODULE_SHOTS: Record<PortalModuleId, Shot> = {
     alt: 'Roles and permissions: what each role can see, from leads to hours and invoices.',
   },
   activity: {
-    src: '/portal/p-activity.webp',
+    src: '/portal/p-activity-tight.webp',
+    width: 1168,
+    height: 357,
     alt: 'The activity log: one line per change, naming who moved, updated, turned or archived which lead, and when.',
   },
   search: {
-    src: '/portal/p-search.webp',
+    src: '/portal/p-search-tight.webp',
+    width: 1206,
+    height: 1026,
     alt: 'Search with “harbor” typed in, finding a company, a project, a person and invoices.',
   },
   undo: {
@@ -138,8 +146,8 @@ function PortalFrame({
       <Image
         src={shot.src}
         alt={shot.alt}
-        width={width}
-        height={height}
+        width={shot.width ?? width}
+        height={shot.height ?? height}
         sizes={sizes}
         priority={priority}
         className='relative block h-auto w-full border border-border'

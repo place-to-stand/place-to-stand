@@ -83,15 +83,18 @@ function KindSection({
   return (
     <Section id={id} className='flex scroll-mt-24 flex-col gap-stack'>
       <div className='grid grid-cols-1 gap-stack lg:grid-cols-12 lg:items-center lg:gap-x-grid-2'>
-        <Reveal index={0} className='lg:col-span-5'>
+        {/* The link sits under the intro, beside the picture it is about:
+            as a last row of the facts it picked up their lines (Dec 30). */}
+        <Reveal index={0} className='flex flex-col gap-stack lg:col-span-5'>
           <KindHeading title={title} intro={intro} />
+          {after}
         </Reveal>
         <Reveal index={1} className='lg:col-span-7'>
           {piece}
         </Reveal>
       </div>
       <Reveal index={2}>
-        <FactRows items={modules.map(moduleItem)} after={after} />
+        <FactRows items={modules.map(moduleItem)} />
       </Reveal>
     </Section>
   )
@@ -137,57 +140,59 @@ export function DataHomeSection() {
       id='data'
       className='grid scroll-mt-24 grid-cols-1 gap-stack lg:grid-cols-12 lg:items-center lg:gap-x-grid-2'
     >
-      <Reveal index={0} className='lg:col-span-6'>
+      <Reveal index={0} className='lg:col-span-7'>
         <SectionHeading
           label={DATA_HOME.label}
           title={DATA_HOME.title}
           intro={DATA_HOME.body}
         />
       </Reveal>
-      <Reveal index={1} className='lg:col-span-6'>
+      {/* A dialog cut close, so a narrower column: at half the width it
+          stood far taller than the words beside it. */}
+      <Reveal index={1} className='lg:col-span-5'>
         <PortalModuleShot id='ai' />
       </Reveal>
     </Section>
   )
 }
 
-/** Sell online's picture: product shots from stores we built, edge to edge
- *  in one frame (Dec 30: a collage of interface pieces read as amateur). */
+/** Sell online's picture: photos from stores we built, edge to edge. The
+ *  main one keeps its own 16:10 shape so nothing is cut at the sides, and
+ *  all three are warm, lit photos: packshots on white read cold beside it
+ *  (Dec 30). */
 function StoreMosaic() {
   return (
-    <MediaFrame
-      as='figure'
-      shape='work'
-      aria-label='Product photos from client stores: Blake Brown Beauty, Florence by Mills and the Hot Ones 10 Pack on Heatonist.'
-      className='grid grid-cols-4 grid-rows-2 gap-0.5 bg-transparent'
+    <figure
+      aria-label='Photos from client stores: Blake Brown Beauty, Officina del Bere 1397 and Betsy & Adam.'
+      className='grid grid-cols-2 gap-0.5'
     >
-      <MediaFrame shape='fill' className='col-span-3 row-span-2'>
+      <MediaFrame shape='work' className='col-span-2'>
         <Image
           src='/work-blake-brown-beauty-shot.webp'
           alt=''
           fill
-          sizes='(min-width: 1024px) 540px, 66vw'
+          sizes='(min-width: 1024px) 780px, 100vw'
           className='object-cover'
         />
       </MediaFrame>
-      <MediaFrame shape='fill'>
+      <MediaFrame shape='wide'>
         <Image
-          src='/work-florence-by-mills-shot.webp'
+          src='/work-officina-del-bere-1397-photo.jpg'
           alt=''
           fill
-          sizes='(min-width: 1024px) 270px, 33vw'
-          className='object-cover object-left'
+          sizes='(min-width: 1024px) 390px, 50vw'
+          className='object-cover'
         />
       </MediaFrame>
-      <MediaFrame shape='fill'>
+      <MediaFrame shape='wide'>
         <Image
-          src='/work/heatonist-ten-pack-photo.webp'
+          src='/work-betsy-adam-shot.webp'
           alt=''
           fill
-          sizes='(min-width: 1024px) 270px, 33vw'
-          className='origin-bottom scale-150 object-cover object-bottom'
+          sizes='(min-width: 1024px) 390px, 50vw'
+          className='object-cover'
         />
       </MediaFrame>
-    </MediaFrame>
+    </figure>
   )
 }
