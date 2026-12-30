@@ -109,7 +109,7 @@ export default function AboutPage() {
       <Band tone='lime'>
         <Section className='grid gap-grid-2 lg:grid-cols-12 lg:items-center lg:gap-x-grid-2'>
           <Reveal index={0} className='flex flex-col gap-stack lg:col-span-5'>
-            <div className='flex flex-col gap-1'>
+            <div className='flex flex-col gap-label'>
               <p className='bp-label font-mono'>How We Work</p>
               <h2 className='type-page-title text-balance'>
                 No middlemen. Just engineers.
