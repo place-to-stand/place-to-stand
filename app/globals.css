@@ -1149,6 +1149,27 @@ main {
     360ms ease-out 100ms both pts-page-rise;
 }
 
+/* The header keeps its own layer during a page change. Without one it sits
+   in the root snapshot, under the incoming page, whose hero dots run up
+   behind the header and so showed over the logo, links and button. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+/* The header comes before <main> in the page, so its layer would still
+   paint under the page's without this. */
+::view-transition-group(site-header) {
+  z-index: 1;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
 /* The transition overlay would otherwise swallow clicks while it runs. */
 ::view-transition {
   pointer-events: none;

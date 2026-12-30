@@ -49,7 +49,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-(--z-overlay) transition-all duration-200',
+        'site-header fixed inset-x-0 top-0 z-(--z-overlay) transition-all duration-200',
         scrolled
           ? 'border-b border-border bg-bg/90 backdrop-blur-md'
           : 'border-b border-transparent bg-transparent'
