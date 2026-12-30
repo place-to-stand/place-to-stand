@@ -17,6 +17,8 @@ import { vendorIcons } from '@/src/components/primitives/vendor-icons'
 import { AFTER_LAUNCH, PAYMENT, FAQ } from '@/src/lib/offers'
 import { PortalHeroShot } from '@/src/components/patterns/pieces/portal-shots'
 import { Hero } from '@/src/components/sections/hero'
+import { OwnershipSection } from '@/src/components/sections/ownership'
+import { PhotoBand } from '@/src/components/patterns/stock-photo'
 import { BookCallGroup } from '@/src/components/primitives/cta'
 
 export const metadata: Metadata = pageMetadata({
@@ -60,26 +62,29 @@ export default function ProcessPage() {
       </Band>
 
       <Band tone='light'>
-        <Section className='grid gap-stack lg:grid-cols-2 lg:gap-grid-4'>
-          <div className='flex flex-col gap-stack'>
-            <Reveal index={0}>
-              <SectionHeading
-                label='Once It Works'
-                title='You choose what happens next.'
-              />
-            </Reveal>
-            <Reveal index={1}>
-              <BulletRows items={ONCE_IT_WORKS} />
-            </Reveal>
-          </div>
-          <Reveal index={2} className='flex flex-col gap-stack'>
-            <SectionHeading label='How You Pay' title={PAYMENT.title} />
-            <BulletRows items={PAYMENT.lines} />
+        <Section className='grid gap-stack lg:grid-cols-12 lg:gap-x-grid-2'>
+          <Reveal index={0} className='lg:col-span-5'>
+            <SectionHeading
+              label='Once It Works'
+              title='You choose what happens next.'
+            />
+          </Reveal>
+          <Reveal index={1} className='lg:col-span-7'>
+            <BulletRows items={ONCE_IT_WORKS} />
           </Reveal>
         </Section>
       </Band>
 
-      <Band tone='dark'>
+      <Band tone='lime'>
+        <OwnershipSection
+          variant='statement'
+          label='How You Pay'
+          title={PAYMENT.title}
+          items={PAYMENT.lines.map(body => ({ body }))}
+        />
+      </Band>
+
+      <PhotoBand src='/stock/tech-1.jpg'>
         <Section className='flex flex-col gap-stack'>
           <Reveal index={0}>
             <SectionHeading
@@ -117,7 +122,7 @@ export default function ProcessPage() {
             </p>
           </Reveal>
         </Section>
-      </Band>
+      </PhotoBand>
 
       <Band tone='light'>
         <Section id='faq' className='flex scroll-mt-24 flex-col gap-stack'>

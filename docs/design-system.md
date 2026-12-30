@@ -15,23 +15,23 @@ fails on its own, or a person looking (`npm run review:shots`).
 1. **Don't repeat.** Each fact appears once per page, where it does the most work, and each sentence is written once
    in the code. (guard: scripts/design/repeats.mjs, scripts/copy-check.mjs)
 2. **Lead with the answer.** A section opens with the number, the name or the result, then explains. (guard: review)
-3. **Hierarchy by type, not boxes.** Size and weight say what matters; a box only holds things being compared.
-   Nobody should meet a wall of text: intros aim for 45 words and card text for 25, and fail at 60 and 50.
+3. **Hierarchy by type first.** Size and weight say what matters. Boxes, picture tiles and color blocks are for
+   set pieces (a mosaic, a photo band, a lime band), not for wrapping every paragraph. Nobody should meet a wall of text: intros aim for 45 words and card text for 25, and fail at 60 and 50.
    (guard: scripts/design/word-walls.mjs, scripts/copy-check.mjs, review)
-4. **Color by job.** Lime is the main action plus one strong anchor per screen.
-   (guard: lint `design/lime-budget`, scripts/design/lime.mjs)
+4. **Color by job.** Lime is the main action, and it may fill a whole band or block for a page's biggest point.
+   Small lime text on a light ground stays out because it can't be read. (guard: scripts/design/lime.mjs, test:contrast)
 5. **Empty is silent.** No dead space, no dead columns, no label or helper text that only fills a gap.
    (guard: scripts/design/dead-space.mjs, review)
 6. **Nothing moves.** Hover, focus and reveal change color, opacity or transform, never layout or text.
    (guard: lint `design/no-moving-states`, scripts/design/shift.mjs)
 7. **One way per job.** One label style per background, one card style, three link styles.
    (guard: lint `design/link-role`, `design/no-raw-border`)
-8. **Keep what works.** The lime marker on light, the Book a call button, the hero's choreography and the Heatonist
-   panel stay as approved in November. (guard: test:visual, review)
+8. **Keep what works, change what doesn't.** The Book a call button and the Home hero's choreography stay. Nothing
+   else is frozen: a section that reads flat next to the sites we are trying to beat gets rebuilt. (guard: review)
 
 Standing rules:
 
-- On light sections lime appears only as the marker behind black label text and as the lime button. (guard: review)
+- Lime never carries small text on a light ground (it fails contrast). Lime fills with ink text are fine at any size. (guard: test:contrast)
 - Never a colored bar down the left of a block. (guard: lint `design/no-left-accent`)
 - No more than two dark sections in a row, and only one before the footer, which is dark too. (guard: scripts/design/dark-runs.mjs)
 - Everything that frames the page sits on the 24px grid. (guard: lint `design/no-raw-spacing`)
@@ -138,7 +138,7 @@ Type floor (from `CLAUDE.md`): reading text is 16px, never below 14px; 12px only
 | `border-light`     | `#3a3b40`                                            | Lighter dividers                                               |
 | `line`             | `#6e7078`                                            | Schematic line-work in drawings                                |
 
-No gradients; solid colors only.
+Fills are solid. A fade is allowed in two places only: over a photo so text on it can be read, and at the edge of a screenshot that runs off its frame. No gradient as decoration.
 
 #### Light bands
 
@@ -150,11 +150,11 @@ band pads itself by the `band-pad` role top and bottom.
 
 #### Accent on light bands
 
-Lime only appears on light bands as a fill behind dark text: the label marker and the primary button. Link bars and underlines use `accent-line`, which is lime on dark bands and ink on light ones, so a component never needs a light variant.
+Lime appears on light bands as a fill behind dark text: the label marker, the primary button, and whole lime bands or blocks (Imagery, 8). Link bars and underlines use `accent-line`, which is lime on dark bands and ink on light ones, so a component never needs a light variant.
 
 #### Accent on dark bands
 
-Lime is kept for the main action (the primary button) and one highlight per screen: the first step of a timeline, the result in a drawing. The small section labels stay lime too. Bullets, numerals, tags, step times, stat numbers and links at rest are `text` or `text-muted`.
+Lime is for the main action (the primary button), section labels, and the thing a section wants seen first: a result number, the active step. Body text, bullets and links at rest are `text` or `text-muted`.
 
 #### Mono caps
 
@@ -372,20 +372,20 @@ Voice and Imagery are agreed. The others are not yet defined: each lists what th
 
 Approved Nov 10:
 
-1. **Color.** Natural. No filters on photos or screenshots; logos keep their one-color treatment.
-2. **Shapes.** Four only, through MediaFrame: 16:10 for work, 1:1 for people, 4:5 for people shown large (Home's founders), 21:9 for full-width moments.
-3. **What goes where.** Photos show the client’s world. Screenshots show software we built, always in a frame. Drawings explain how something works, never decoration.
+1. **Color.** Client work, screenshots and founder photos keep natural color. Stock photos are treated (rule 7). Logos keep their one-color treatment.
+2. **Shapes.** Through MediaFrame: 16:10 for work, 1:1 for people, 4:5 for people shown large, 21:9 for full-width moments, and `fill` for a tile in a mosaic or a photo behind a band, which takes its size from the layout.
+3. **What goes where.** Every screen of a page has one big thing on it: a product screen, a photo, a large number or a block of color. Photos show the client’s world or the kind of place they work. Screenshots show software we built. Drawings and illustration may set a mood as well as explain, as long as they say something about the section they sit in.
 4. **Founder photos.** Matching light and background.
 5. **Alt text.** Describe what the work shows; alt="" only for pure texture.
 
 Approved Nov 13:
 
-6. **Lifted-out pieces.** Client work is shown as lifted-out pieces of real UI (UiPiece): one piece of the screen, enlarged and layered on the blueprint, sample data only. The portal uses dark crops of its redesign (Dec 21, `pieces/portal-shots.tsx`, files in `public/portal/`), made-up data, no dollar amounts. No lifestyle photos in new sections.
+6. **Lifted-out pieces.** Client work is shown as lifted-out pieces of real UI (UiPiece): one piece of the screen, enlarged and layered on the blueprint, sample data only. The portal uses dark crops of its redesign (Dec 21, `pieces/portal-shots.tsx`, files in `public/portal/`), made-up data, no dollar amounts.
 
-Dec 30 (Jason asked for imagery and variety; these replace "no filters" in rule 1 and "no lifestyle photos" in rule 6 for stock photos only):
+Dec 30 (rules audit against Runpoint and Realm; rules 1 to 3 and 6 were rewritten the same day):
 
-7. **Stock photos.** Documentary photos of the places clients work (offices, stockrooms, warehouses), always through `StockPhoto` or `PhotoBand` (`patterns/stock-photo.tsx`): black and white with a touch more contrast, so lime stays the only color. No recognizable faces, no logos. Files and credits in `public/stock/`. Client and founder photos keep their natural color.
-8. **The lime band.** `<Band tone='lime'>` fills one band with the accent, ink text on it, for a page's biggest promise. One per page at most (Home's ownership statement). Small lime text, lines and bullets on light bands are still out: they are hard to read.
+7. **Stock photos.** Documentary photos of the places clients work (offices, stockrooms, warehouses), always through `StockPhoto` or `PhotoBand` (`patterns/stock-photo.tsx`): black and white with a touch more contrast, so lime stays the only color. People at work are fine as part of a scene; never a stock person beside a client's name or quote, or passed off as us. No other company's logo. Files and credits in `public/stock/`. Client and founder photos keep their natural color.
+8. **The lime band.** `<Band tone='lime'>` fills one band with the accent, ink text on it, for a page's biggest promise. One per page at most, so it stays loud. Small lime text, lines and bullets on light bands are still out: they are hard to read.
 
 Every photo, screenshot and video sits in `MediaFrame` (`patterns/media-frame.tsx`): `shape='work'` (16:10), `'person'` (1:1), `'portrait'` (4:5) or `'wide'` (21:9), with `wideFrom` to switch to 21:9 from a breakpoint up. `design/no-raw-aspect` fails any other aspect ratio; drawings that need their own box say so in a disable comment.
 
@@ -396,7 +396,7 @@ Approved Nov 10.
 1. **One set.** Lucide, through the `Icon` primitive (`primitives/icon.tsx`). Lint (`no-restricted-imports`) keeps `lucide-react` inside it.
 2. **Sizes.** 16 beside text, 24 for a button that is only an icon (the menu). 48 for a rare feature spot. `<Icon icon={ArrowRight} size={24} />`; the default is 16.
 3. **Lines.** A fixed width at every size (Lucide's `absoluteStrokeWidth`): 2px at 16 and 24 so small icons stay legible, 1px at 48 to match the drawings' structure lines.
-4. **Where.** Only in working parts: forms, the audit, arrows, the menu. No icons as section decoration.
+4. **Where.** Working parts (forms, the audit, arrows, the menu), and large in a set piece when the icon says what the section is about.
 5. **Brand and social marks.** Their real shapes, in one color (`currentColor`): `SocialIcon` at 16px, `vendorIcons` in the stack. Vendor marks in the stack row are logos, not icons, and keep their 36px size.
 
 Icons are `aria-hidden` by default; a button that is only an icon carries an `sr-only` label.

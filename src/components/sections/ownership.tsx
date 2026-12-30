@@ -15,10 +15,13 @@ export function OwnershipSection({
   variant = 'full',
   title = OWNERSHIP_TITLE,
   items = OWNERSHIP,
+  label = 'What You Own',
 }: {
   variant?: 'full' | 'short' | 'statement'
   title?: string
-  items?: { title: string; body: string }[]
+  /** `statement` rows may be one plain line each, with no title. */
+  items?: { title?: string; body: string }[]
+  label?: string
 }) {
   if (variant === 'short')
     return (
@@ -39,18 +42,29 @@ export function OwnershipSection({
     return (
       <Section className='grid gap-stack lg:grid-cols-12 lg:gap-x-grid-2'>
         <Reveal index={0} className='flex flex-col gap-label lg:col-span-5'>
-          <p className='bp-label font-mono'>What You Own</p>
+          <p className='bp-label font-mono'>{label}</p>
           <h2 className='type-page-title text-balance'>{title}</h2>
         </Reveal>
         <Reveal index={1} className='lg:col-span-7'>
           <RuledList>
             {items.map(item => (
               <RuledRow
-                key={item.title}
+                key={item.body}
                 className='grid gap-x-grid-1 gap-y-grid-half py-grid-1 md:grid-cols-12 md:items-baseline'
               >
-                <h3 className='type-card-title md:col-span-5'>{item.title}</h3>
-                <p className='text-base text-pretty md:col-span-7'>
+                {item.title && (
+                  <h3 className='type-card-title md:col-span-5'>
+                    {item.title}
+                  </h3>
+                )}
+                <p
+                  className={cn(
+                    'text-pretty',
+                    item.title
+                      ? 'text-base md:col-span-7'
+                      : 'type-intro text-text md:col-span-12'
+                  )}
+                >
                   {item.body}
                 </p>
               </RuledRow>

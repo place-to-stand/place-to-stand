@@ -169,21 +169,30 @@ export function PageHeader({
  * sections; dark bands hold proof and set pieces. A band pads itself by half
  * the section role (band-pad) at top and bottom, so two bands meeting put
  * exactly one section gap between their content, the same as two sections
- * inside one band, with the tone change halfway.
+ * inside one band, with the tone change halfway. `size` breaks the even
+ * rhythm on purpose: 'short' for a strip, 'tall' for a set piece.
  */
+const BAND_SIZE = {
+  short: 'py-grid-2',
+  regular: 'py-band-pad',
+  tall: 'py-section',
+} as const
 export function Band({
   tone,
+  size = 'regular',
   className,
   children,
 }: {
   tone: 'light' | 'dark' | 'lime'
+  size?: keyof typeof BAND_SIZE
   className?: string
   children: ReactNode
 }) {
   return (
     <div
       className={cn(
-        'flex flex-col gap-section py-band-pad',
+        'flex flex-col gap-section',
+        BAND_SIZE[size],
         tone !== 'dark' && 'theme-light',
         tone === 'lime' && 'theme-lime',
         className

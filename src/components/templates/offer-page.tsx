@@ -49,8 +49,10 @@ export function OfferPageTemplate() {
       </Band>
       <Band tone='dark'>
         <DataHomeSection />
+      </Band>
+      <Band tone='lime'>
         <div id='own' className='scroll-mt-24'>
-          <OwnershipSection variant='full' />
+          <OwnershipSection variant='statement' />
         </div>
       </Band>
       <Band tone='light'>

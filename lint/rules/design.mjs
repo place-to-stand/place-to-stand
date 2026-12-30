@@ -265,7 +265,7 @@ export const limeBudget = {
     docs: { description: 'One lime highlight per section component' },
     schema: [],
     messages: {
-      over: `${DOC} → Site principles: {{count}} lime highlights in one section component, 1 at most. Keep the strongest; the rest are text or text-muted.`,
+      over: `${DOC} → Site principles: {{count}} lime highlights in one section component, 3 at most. Keep the strongest; the rest are text or text-muted.`,
     },
   },
   create(context) {
@@ -278,9 +278,9 @@ export const limeBudget = {
         if (lime) hits.push(node)
       },
       'Program:exit'() {
-        if (hits.length > 1)
+        if (hits.length > 3)
           context.report({
-            node: hits[1],
+            node: hits[3],
             messageId: 'over',
             data: { count: String(hits.length) },
           })

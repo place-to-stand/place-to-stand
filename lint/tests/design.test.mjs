@@ -174,7 +174,7 @@ run('lime-budget', {
   ],
   invalid: [
     {
-      code: "const A = () => <p><b className='text-accent' /><i className='bg-accent' /></p>",
+      code: "const A = () => <p><b className='text-accent' /><i className='bg-accent' /><u className='text-accent' /><s className='bg-accent' /></p>",
       errors: [{ messageId: 'over' }],
     },
   ],

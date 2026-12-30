@@ -1,9 +1,5 @@
 import type { Metadata } from 'next'
-import {
-  Band,
-  Section,
-  SectionHeading,
-} from '@/src/components/patterns/section'
+import { Band, Section } from '@/src/components/patterns/section'
 import { CtaBand } from '@/src/components/sections/cta-band'
 import { pageMetadata } from '@/src/lib/page-metadata'
 import { JsonLd } from '@/src/components/seo/json-ld'
@@ -36,6 +32,18 @@ export default function AboutPage() {
         title='Founders who build.'
         intro='Senior engineers in Austin and Brooklyn, building for clients since 2023. The people on your first call are the people who build your software.'
       />
+
+      {/* The founders at work, edge to edge: the page's one big picture. */}
+      <MediaFrame shape='work' wideFrom='md'>
+        <Image
+          src='/about-founders-2026.jpg'
+          alt='Jason and Kris laughing at a table with their laptops, a user flow sketched on the whiteboard behind them'
+          fill
+          priority
+          sizes='100vw'
+          className='object-cover [object-position:50%_22%]'
+        />
+      </MediaFrame>
 
       <Band tone='light'>
         {/* One full-width row per founder, the same alternating pattern as
@@ -92,21 +100,24 @@ export default function AboutPage() {
             )
           })}
         </Section>
-        <Section className='flex flex-col gap-stack'>
-          <Reveal index={0}>
-            <SectionHeading
-              beside
-              label='How We Work'
-              title='No middlemen. Just engineers.'
-              intro='We decide what to build with you, AI agents write much of the code, and nothing ships until one of us has checked it.'
-            />
+      </Band>
+      <Band tone='lime'>
+        <Section className='grid gap-stack lg:grid-cols-12 lg:items-end lg:gap-x-grid-2'>
+          <Reveal index={0} className='flex flex-col gap-label lg:col-span-7'>
+            <p className='bp-label font-mono'>How We Work</p>
+            <h2 className='type-page-title text-balance'>
+              No middlemen. Just engineers.
+            </h2>
           </Reveal>
-          <Reveal
-            index={1}
-            className='flex flex-wrap gap-x-grid-2 gap-y-grid-half'
-          >
-            <ArrowLink href='/process'>See how we work</ArrowLink>
-            <ArrowLink href='/services#own'>What you own, in full</ArrowLink>
+          <Reveal index={1} className='flex flex-col gap-stack lg:col-span-5'>
+            <p className='type-intro text-pretty text-text'>
+              We decide what to build with you, AI agents write much of the
+              code, and nothing ships until one of us has checked it.
+            </p>
+            <div className='flex flex-wrap gap-x-grid-2 gap-y-grid-half'>
+              <ArrowLink href='/process'>See how we work</ArrowLink>
+              <ArrowLink href='/services#own'>What you own, in full</ArrowLink>
+            </div>
           </Reveal>
         </Section>
       </Band>

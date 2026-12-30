@@ -1,5 +1,6 @@
 /**
- * Lime budget: one strong lime anchor and one lime button per section at most.
+ * Lime budget: three strong lime anchors and one lime button per section at
+ * most (loosened Dec 30; it was one). Sections on a lime band are skipped.
  * Strong means type of 24px or more, or a filled shape of 40px or more both
  * ways. The small section label (bp-label) is part of every section and
  * doesn't count; neither do drawings and the lifted-out pieces of client and
@@ -37,10 +38,11 @@ export async function run(page) {
         )
           strong.push(el)
       }
-      if (strong.length > 1)
+      if (section.closest('.theme-lime')) continue
+      if (strong.length > 3)
         out.push({
           el: name(section),
-          why: `${strong.length} strong lime anchors (1 at most): ${strong.map(name).join(' / ')}`,
+          why: `${strong.length} strong lime anchors (3 at most): ${strong.map(name).join(' / ')}`,
         })
       if (buttons.length > 1)
         out.push({

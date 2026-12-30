@@ -1,3 +1,4 @@
+import { cn } from '@/src/lib/utils'
 import Image from 'next/image'
 import {
   MediaFrame,
@@ -41,13 +42,21 @@ export function StockPhoto({
  */
 export function PhotoBand({
   src,
+  tall = false,
   children,
 }: {
   src: string
+  /** A set piece: a full section gap above and below, not half. */
+  tall?: boolean
   children: React.ReactNode
 }) {
   return (
-    <div className='relative isolate flex flex-col gap-section overflow-hidden py-band-pad'>
+    <div
+      className={cn(
+        'relative isolate flex flex-col gap-section overflow-hidden',
+        tall ? 'py-section' : 'py-band-pad'
+      )}
+    >
       <Image
         src={src}
         alt=''

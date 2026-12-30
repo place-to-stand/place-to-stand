@@ -55,7 +55,7 @@ labels, dates and badges, used sparingly. Nothing under 12px.
   — colors, grid spacing, `max-w-content`, fonts — live in the `@theme` block in `app/globals.css`. Tailwind
   generates both the utility classes (`text-text-muted`, `bg-bg-card`, `p-grid-2`, …) and the `:root` CSS
   variables from that single block, so a token change there updates everything.
-- No gradients — solid colors only.
+- Fills are solid. A fade is allowed only over a photo (so text on it reads) and at the edge of a screenshot; no gradient as decoration.
 - Mix alignments for visual variety; avoid center-justifying everything.
 
 ## Checks and CI
