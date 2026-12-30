@@ -1,6 +1,6 @@
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
-import { Card } from '@/src/components/boxes'
+import { Card, RuledList, RuledRow } from '@/src/components/boxes'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { OWNERSHIP, OWNERSHIP_SHORT, OWNERSHIP_TITLE } from '@/src/lib/offers'
 import { cn } from '@/src/lib/utils'
@@ -16,7 +16,7 @@ export function OwnershipSection({
   title = OWNERSHIP_TITLE,
   items = OWNERSHIP,
 }: {
-  variant?: 'full' | 'short'
+  variant?: 'full' | 'short' | 'statement'
   title?: string
   items?: { title: string; body: string }[]
 }) {
@@ -32,6 +32,30 @@ export function OwnershipSection({
         </Reveal>
         <Reveal index={1}>
           <ArrowLink href='/services#own'>What you own, in full</ArrowLink>
+        </Reveal>
+      </Section>
+    )
+  if (variant === 'statement')
+    return (
+      <Section className='grid gap-stack lg:grid-cols-12 lg:gap-x-grid-2'>
+        <Reveal index={0} className='flex flex-col gap-label lg:col-span-5'>
+          <p className='bp-label font-mono'>What You Own</p>
+          <h2 className='type-page-title text-balance'>{title}</h2>
+        </Reveal>
+        <Reveal index={1} className='lg:col-span-7'>
+          <RuledList>
+            {items.map(item => (
+              <RuledRow
+                key={item.title}
+                className='grid gap-x-grid-1 gap-y-grid-half py-grid-half md:grid-cols-12 md:items-baseline'
+              >
+                <h3 className='type-item-title md:col-span-5'>{item.title}</h3>
+                <p className='text-base text-pretty md:col-span-7'>
+                  {item.body}
+                </p>
+              </RuledRow>
+            ))}
+          </RuledList>
         </Reveal>
       </Section>
     )

@@ -8,6 +8,7 @@ import { WhoYouWorkWithSection } from '@/src/components/sections/who-you-work-wi
 import { StepsSection } from '@/src/components/sections/process'
 import { OwnershipSection } from '@/src/components/sections/ownership'
 import { Band } from '@/src/components/patterns/section'
+import { PhotoBand } from '@/src/components/patterns/stock-photo'
 import { CtaBand } from '@/src/components/sections/cta-band'
 import { HOW_IT_WORKS_HOME_INTRO } from '@/src/lib/home'
 
@@ -27,12 +28,12 @@ export function HomeTemplate() {
       <Band tone='light'>
         <ProofSection />
       </Band>
-      {/* Our most packaged offer, right after the proof (Dec 21). */}
-      <Band tone='dark'>
-        <ManagedHomeSection />
-      </Band>
-      <Band tone='light'>
+      <PhotoBand src='/stock/wide-1.jpg'>
         <ClientQuotesSection />
+      </PhotoBand>
+      {/* Our most packaged offer, after the proof and the clients' words (Dec 21, 30). */}
+      <Band tone='light'>
+        <ManagedHomeSection />
       </Band>
       <Band tone='dark'>
         <SoundFamiliarSection />
@@ -43,8 +44,8 @@ export function HomeTemplate() {
       <Band tone='dark'>
         <StepsSection showBilling intro={HOW_IT_WORKS_HOME_INTRO} />
       </Band>
-      <Band tone='light'>
-        <OwnershipSection />
+      <Band tone='lime'>
+        <OwnershipSection variant='statement' />
       </Band>
       <CtaBand location='home-cta-block' />
     </main>

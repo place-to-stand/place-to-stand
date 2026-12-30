@@ -1285,6 +1285,25 @@ main {
   background-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
+/* The lime band (Home's ownership statement, Dec 30): the one place the
+   accent fills a whole band. Ink text on lime; labels flip to an ink marker
+   with lime letters; rules and muted text are ink. Wrap in
+   <Band tone='lime'>. */
+.theme-lime {
+  --color-bg: #b5f542;
+  --color-bg-card: #b5f542;
+  --color-text-muted: #2a2c30;
+  --color-accent-secondary: #2a2c30;
+  --color-border: rgba(14, 15, 17, 0.35);
+  --color-border-light: rgba(14, 15, 17, 0.35);
+  --color-rule: rgba(14, 15, 17, 0.35);
+  background-color: var(--color-bg);
+}
+.theme-lime .bp-label {
+  background-color: #0e0f11;
+  color: var(--color-accent);
+}
+
 /* Motion tokens. Durations by role: fast (links), base (hovers), enter (one
    element arriving), slow (a drawing building), spin (the logo). Easings by
    role: standard for hovers, enter for things arriving (fast start, long

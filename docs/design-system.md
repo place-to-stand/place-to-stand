@@ -382,6 +382,11 @@ Approved Nov 13:
 
 6. **Lifted-out pieces.** Client work is shown as lifted-out pieces of real UI (UiPiece): one piece of the screen, enlarged and layered on the blueprint, sample data only. The portal uses dark crops of its redesign (Dec 21, `pieces/portal-shots.tsx`, files in `public/portal/`), made-up data, no dollar amounts. No lifestyle photos in new sections.
 
+On trial Dec 30 (Jason asked for imagery and variety; not yet approved, and it sets aside rules 1 and 6 above where it applies):
+
+7. **Stock photos.** Documentary photos of the places clients work (offices, stockrooms, server shelves), always through `StockPhoto` or `PhotoBand` (`patterns/stock-photo.tsx`): black and white with a touch more contrast, so lime stays the only color. No recognizable faces, no logos. Files and credits in `public/stock/`.
+8. **The lime band.** `<Band tone='lime'>` fills one band with the accent, ink text on it. One per page at most (Home's ownership statement).
+
 Every photo, screenshot and video sits in `MediaFrame` (`patterns/media-frame.tsx`): `shape='work'` (16:10), `'person'` (1:1), `'portrait'` (4:5) or `'wide'` (21:9), with `wideFrom` to switch to 21:9 from a breakpoint up. `design/no-raw-aspect` fails any other aspect ratio; drawings that need their own box say so in a disable comment.
 
 ### Icons

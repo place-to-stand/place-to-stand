@@ -176,7 +176,7 @@ export function Band({
   className,
   children,
 }: {
-  tone: 'light' | 'dark'
+  tone: 'light' | 'dark' | 'lime'
   className?: string
   children: ReactNode
 }) {
@@ -184,7 +184,8 @@ export function Band({
     <div
       className={cn(
         'flex flex-col gap-section py-band-pad',
-        tone === 'light' && 'theme-light',
+        tone !== 'dark' && 'theme-light',
+        tone === 'lime' && 'theme-lime',
         className
       )}
     >

@@ -2,8 +2,22 @@ import type { Route } from 'next'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
-import { MessageCard } from '@/src/components/patterns/message-card'
+import { StockPhoto } from '@/src/components/patterns/stock-photo'
+import { RuledList, RuledRow } from '@/src/components/boxes'
 import { SOUND_FAMILIAR } from '@/src/lib/home'
+
+/** One photo per place, in the order of SOUND_FAMILIAR.groups. */
+const PHOTOS = [
+  {
+    src: '/stock/office-2.jpg',
+    alt: 'Tall stacks of paper files in an office',
+  },
+  {
+    src: '/stock/store-3.jpg',
+    alt: 'A stockroom aisle lined with boxed goods',
+  },
+  { src: '/stock/tech-2.jpg', alt: 'A network switch crowded with cables' },
+]
 
 /**
  * Home's warning signs: "These sound familiar? It’s time to call." One row
@@ -34,28 +48,31 @@ export function SoundFamiliarSection() {
           intro={SOUND_FAMILIAR.intro}
         />
       </Reveal>
-      <ul className='flex flex-col gap-grid-3 xl:gap-grid-2'>
+      <ul className='grid gap-grid-2 lg:grid-cols-3 lg:gap-grid-1'>
         {SOUND_FAMILIAR.groups.map((group, i) => (
           <li key={group.name}>
-            <Reveal
-              index={i + 1}
-              className='grid gap-grid-1 xl:grid-cols-12 xl:items-center'
-            >
-              <div className='flex items-baseline justify-between gap-grid-1 xl:col-span-3 xl:flex-col xl:justify-start'>
+            <Reveal index={i + 1} className='flex flex-col gap-grid-1'>
+              <StockPhoto
+                src={PHOTOS[i].src}
+                alt={PHOTOS[i].alt}
+                sizes='(min-width: 1024px) 440px, 100vw'
+              />
+              <div className='flex items-baseline justify-between gap-grid-1'>
                 <h3 className='type-card-title'>{group.name}</h3>
                 <ArrowLink href={group.link.href as Route} className='shrink-0'>
                   {group.link.label}
                 </ArrowLink>
               </div>
-              <ul className='grid gap-grid-1 max-md:-mx-grid-1 max-md:-mb-grid-half max-md:snap-x max-md:snap-mandatory max-md:scroll-px-grid-1 max-md:[scrollbar-width:none] max-md:auto-cols-[72%] max-md:grid-flow-col max-md:gap-grid-half max-md:overflow-x-auto max-md:px-grid-1 max-md:pb-grid-half md:grid-cols-3 xl:col-span-9'>
+              <RuledList>
                 {group.messages.map(message => (
-                  <MessageCard
+                  <RuledRow
                     key={message.name}
-                    message={message}
-                    className='snap-start'
-                  />
+                    className='py-grid-half text-base text-pretty text-text'
+                  >
+                    &ldquo;{message.text}&rdquo;
+                  </RuledRow>
                 ))}
-              </ul>
+              </RuledList>
             </Reveal>
           </li>
         ))}
