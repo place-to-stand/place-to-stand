@@ -3,7 +3,7 @@ import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { MediaFrame } from '@/src/components/patterns/media-frame'
-import { team } from '@/src/lib/team'
+import { founders } from '@/src/lib/team'
 import { WHO_YOU_WORK_WITH_HOME as WHO } from '@/src/lib/home'
 
 /**
@@ -25,7 +25,7 @@ export function WhoYouWorkWithSection() {
       </Reveal>
       <Reveal index={1} className='flex flex-col gap-grid-2'>
         <ul className='grid gap-x-grid-1 gap-y-grid-2 md:grid-cols-2'>
-          {team.map(member => (
+          {founders.map(member => (
             <li
               key={member.name}
               className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-grid-1 gap-y-grid-1 lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)]'
@@ -39,7 +39,7 @@ export function WhoYouWorkWithSection() {
                   alt={`${member.name}, ${member.title}`}
                   fill
                   sizes='(min-width: 1280px) 240px, (min-width: 1024px) 192px, (min-width: 768px) 144px, 96px'
-                  className='object-cover'
+                  className='object-cover [object-position:50%_20%]'
                 />
               </MediaFrame>
               <div className='flex min-w-0 flex-col gap-grid-half self-center lg:self-end'>

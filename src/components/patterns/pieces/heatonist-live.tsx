@@ -13,6 +13,8 @@ import {
  * real work beside a case study.
  */
 const HO_BLACK = '#0d0d0d'
+// Hot Ones red, as on the hotones.com lineup.
+const HO_RED = '#d92a1c'
 
 const HOUSE_SAUCE = {
   number: 2,
@@ -32,10 +34,14 @@ const LOS_CALIENTES_ROJO = {
 function Stage({
   label,
   className,
+  ground = HO_BLACK,
   children,
 }: {
   label: string
   className?: string
+  /** The stage's fill. On a dark band the stores' black would vanish into
+   *  the page, so that stage takes the brand red. */
+  ground?: string
   children: React.ReactNode
 }) {
   return (
@@ -43,7 +49,7 @@ function Stage({
       <figure
         aria-label={label}
         className='relative aspect-[4/3] overflow-hidden md:aspect-[8/5]'
-        style={{ backgroundColor: HO_BLACK }}
+        style={{ backgroundColor: ground }}
       >
         {children}
       </figure>
@@ -87,6 +93,28 @@ export function HeatonistSearchPiece({ className }: { className?: string }) {
       <HeatFilter
         className='absolute z-10'
         style={{ left: '43%', width: '36%', top: '28%' }}
+      />
+    </Stage>
+  )
+}
+
+/** Services > Sell online: both stores in one filled frame. The bundle card
+ *  and its heat filter from heatonist.com on the left, a hotones.com flip
+ *  card on the right, large enough that the frame is full (Dec 30: the
+ *  search piece alone sat small on a black stage on a dark band and read as
+ *  floating). */
+export function SellOnlinePiece({ className }: { className?: string }) {
+  return (
+    <Stage
+      label='From heatonist.com, the Hot Ones 10 Pack bundle card with the search filter for heat level; from hotones.com, the House Sauce flip card.'
+      className={className}
+      ground={HO_RED}
+    >
+      <BundleCard className='absolute top-[6%] left-[14%] w-[36%] md:left-[5%] md:w-[29%]' />
+      <HeatFilter className='absolute top-[12%] left-[44%] z-10 w-[42%] md:top-[9%] md:left-[29%] md:w-[33%]' />
+      <HotOnesCard
+        {...HOUSE_SAUCE}
+        className='absolute top-[6%] left-[63%] z-20 w-[33%] rotate-[5deg] max-md:hidden'
       />
     </Stage>
   )

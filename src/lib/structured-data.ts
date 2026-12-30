@@ -4,7 +4,7 @@ import {
   MANAGED_PLANS,
   MANAGED_SERVICES_PATH,
 } from '@/src/lib/managed-services'
-import { team, type TeamMember } from '@/src/lib/team'
+import { founders, team, type TeamMember } from '@/src/lib/team'
 import {
   CONTACT_EMAIL,
   FOUNDING_YEAR,
@@ -37,16 +37,18 @@ function personJsonLd(member: TeamMember) {
     '@id': personId(member),
     name: member.name,
     jobTitle: member.title,
-    workLocation: {
-      '@type': 'Place',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: member.city.name,
-        addressRegion: member.city.region,
-        addressCountry: 'US',
+    ...(member.city && {
+      workLocation: {
+        '@type': 'Place',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: member.city.name,
+          addressRegion: member.city.region,
+          addressCountry: 'US',
+        },
       },
-    },
-    description: member.bio,
+    }),
+    ...(member.bio && { description: member.bio }),
     image: absoluteUrl(member.image),
     url: absoluteUrl('/about'),
     worksFor: { '@id': ORGANIZATION_ID },
@@ -106,7 +108,7 @@ export const organizationJsonLd = {
     availableLanguage: 'English',
     areaServed: 'US',
   },
-  founder: team.map(member => ({ '@id': personId(member) })),
+  founder: founders.map(member => ({ '@id': personId(member) })),
   sameAs: SAME_AS,
 }
 
@@ -122,7 +124,7 @@ export const webSiteJsonLd = {
   publisher: { '@id': ORGANIZATION_ID },
 }
 
-/** The founders as Person entries, for the team page. */
+/** Everyone on the About page as Person entries. */
 export const teamJsonLd = {
   '@context': 'https://schema.org',
   '@graph': team.map(personJsonLd),

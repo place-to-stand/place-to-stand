@@ -8,6 +8,7 @@ import { cn } from '@/src/lib/utils'
  * - person: 1:1, people (small).
  * - portrait: 4:5, people shown large (Home's founders).
  * - wide: 21:9, full-width moments.
+ * - tall: 2:3, a studio portrait shown whole, with room around the head.
  * - fill: no ratio of its own; a mosaic tile or a photo behind a band takes
  *   its size from the layout.
  * `wideFrom` switches a frame to 21:9 from a breakpoint up (a full-width
@@ -22,6 +23,7 @@ const SHAPE = {
   person: 'aspect-square',
   portrait: 'aspect-[4/5]',
   wide: 'aspect-[21/9]',
+  tall: 'aspect-[2/3]',
   fill: 'h-full',
 } as const
 const WIDE_FROM = {

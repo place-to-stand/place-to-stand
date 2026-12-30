@@ -8,7 +8,7 @@ import {
   ItemGrid,
   type Item,
 } from '@/src/components/patterns/item-grid'
-import { HeatonistSearchPiece } from '@/src/components/patterns/pieces/heatonist-live'
+import { SellOnlinePiece } from '@/src/components/patterns/pieces/heatonist-live'
 import { PortalModuleShot } from '@/src/components/patterns/pieces/portal-shots'
 import {
   DATA_HOME,
@@ -104,7 +104,7 @@ export function OfferDetail({ offer }: { offer: Offer }) {
       id={offer.slug}
       title={offer.name}
       intro={offer.summary}
-      piece={run ? <PortalModuleShot id='reports' /> : <HeatonistSearchPiece />}
+      piece={run ? <PortalModuleShot id='reports' /> : <SellOnlinePiece />}
       modules={offer.modules}
       after={
         run ? (

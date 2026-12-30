@@ -12,7 +12,7 @@ import { ItemGrid } from '@/src/components/patterns/item-grid'
 import { Band } from '@/src/components/patterns/section'
 import { Button } from '@/src/components/primitives/button'
 import { cn } from '@/src/lib/utils'
-import { team } from '@/src/lib/team'
+import { founders } from '@/src/lib/team'
 import { WHO_YOU_WORK_WITH } from '@/src/lib/offers'
 import { type Service, services } from '@/src/lib/services'
 import { AuditLogoMarquee } from '@/src/components/sections/audit/audit-logo-marquee'
@@ -191,7 +191,7 @@ export function AuditLandingContent({ onStart }: AuditLandingProps) {
               <ItemGrid items={FACETS} columns={3} />
               {/* Team strip */}
               <div className='flex flex-wrap items-center gap-grid-1'>
-                {team.map(member => (
+                {founders.map(member => (
                   <div
                     key={member.name}
                     className='flex items-center gap-grid-half'
