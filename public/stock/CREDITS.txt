@@ -1,0 +1,13 @@
+Stock photo comps for Home. All free under the Unsplash License (https://unsplash.com/license), not Unsplash+.
+Downloaded 2026-12-30 at 2800px wide (originals are larger).
+
+office-1.jpg  Wonderlane                         https://unsplash.com/photos/office-table-with-pile-of-papers-6jA6eVsRJ6Q
+office-2.jpg  Wesley Tingey                      https://unsplash.com/photos/stacks-of-paper-documents-and-file-folders-snNHKZ-mGfE
+office-3.jpg  Will H McMahan                     https://unsplash.com/photos/selective-focus-photography-of-yellow-and-orange-post-it-notes-on-wall-S3JdHNXSfnA
+store-1.jpg   Haberdoedas                        https://unsplash.com/photos/bottles-and-items-on-a-wooden-shelf-Xkd2w5yScjw
+store-2.jpg   Luke Heibert                       https://unsplash.com/photos/a-lot-of-brown-boxes-that-are-open-gthSas4oYC0
+store-3.jpg   Tianlei Wu                         https://unsplash.com/photos/shelves-filled-with-merchandise-in-a-storage-room--_Vml8v1mQo
+tech-1.jpg    Tyler                              https://unsplash.com/photos/a-rack-of-electronic-equipment-in-a-dark-room-OnI_TNcIv9U
+tech-2.jpg    Kirill Sh                          https://unsplash.com/photos/fiber-optic-cables-in-network-switch-eVWWr6nmDf8
+wide-1.jpg    Diosming                           https://unsplash.com/photos/industrial-storage-racks-in-warehouse-aisle-Np2H-wRj1FA
+wide-2.jpg    Point3D Commercial Imaging Ltd.    https://unsplash.com/photos/a-garage-filled-with-lots-of-clutter-and-tools-3uqyjfdWBfE
