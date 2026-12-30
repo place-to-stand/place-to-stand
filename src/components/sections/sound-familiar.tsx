@@ -45,7 +45,7 @@ export function SoundFamiliarSection() {
                   build for it, and where to read more. Level with the card
                   tops, so it reads as the row's first column. */}
               <div className='flex flex-col items-start gap-grid-half xl:col-span-3 xl:pr-grid-1'>
-                <h3 className='type-item-title'>{group.name}</h3>
+                <h3 className='type-card-title'>{group.name}</h3>
                 <p className='max-w-xl text-base text-pretty text-text-muted'>
                   {group.build}
                 </p>
