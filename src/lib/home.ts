@@ -20,9 +20,9 @@ export const HOME_HERO = {
 export const HOME_PROOF = {
   label: 'Client Results',
   // A no-break space keeps "Hot Ones" on one line.
-  title: 'Building for Heatonist since 2023, and Hot\u00a0Ones since 2025.',
+  title: 'Building for Heatonist and Hot\u00a0Ones since 2023.',
   // The last sentence names the offer (Dec 21), in the case study's words.
-  body: 'Online stores and Shopify apps for Heatonist and its long-time partner, Hot Ones. We’re still their engineering team, by the hour.',
+  body: 'Online stores and Shopify apps for Heatonist and its long-time partner, Hot Ones. They hire us by the hour, and we’ve been their engineering team ever since.',
   // The case study's numbers; the first drops its "since April 2023", which
   // the title already says.
   stats: heatonistCaseStudy.stats.map(s => ({
