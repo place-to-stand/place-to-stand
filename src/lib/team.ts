@@ -48,6 +48,8 @@ export const team: TeamMember[] = [
   {
     name: 'Dave Pokk',
     title: 'Head of sales',
+    // PLACEHOLDER (Dec 30): Jason will send Dave's real bio, city and links.
+    bio: 'Helps new clients work out what to build first and whether we are the right team for it. Full bio to come.',
     image: '/team-dave-2026b.jpg',
     socials: {},
   },

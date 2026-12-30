@@ -5,7 +5,7 @@ import { pageMetadata } from '@/src/lib/page-metadata'
 import { JsonLd } from '@/src/components/seo/json-ld'
 import { teamJsonLd } from '@/src/lib/structured-data'
 import Image from 'next/image'
-import { founders, team, type TeamMember } from '@/src/lib/team'
+import { team, type TeamMember } from '@/src/lib/team'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { SocialIcon } from '@/src/components/primitives/social-icon'
@@ -19,8 +19,6 @@ export const metadata: Metadata = pageMetadata({
   path: '/about',
 })
 
-const others = team.filter(member => !member.founder)
-
 export default function AboutPage() {
   return (
     <main id='main' className='flex-1 pt-page-start'>
@@ -32,26 +30,26 @@ export default function AboutPage() {
         intro='Senior engineers in Austin and Brooklyn, building for clients since 2023. The people on your first call are the people who build your software.'
       />
 
-      {/* The founders on the dark ground their portraits were shot on, so
-          the pictures sit in the page and the names lead. */}
+      {/* The team on the dark ground their portraits were shot on: three
+          across from tablets up, the name leading under each picture. */}
       <Band tone='dark'>
         <Section>
-          <Reveal index={0} className='flex flex-col gap-grid-3'>
+          <Reveal index={0}>
             <h2 className='sr-only'>The team</h2>
-            <div className='grid gap-grid-3 lg:grid-cols-2 lg:gap-x-grid-2'>
-              {founders.map(member => (
+            <div className='grid gap-x-grid-2 gap-y-grid-3 md:grid-cols-3'>
+              {team.map(member => (
                 <div
                   key={member.name}
                   id={member.name.toLowerCase().replace(/\s+/g, '-')}
-                  className='grid scroll-mt-24 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-grid-1'
+                  className='grid scroll-mt-24 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-grid-1 md:flex md:flex-col'
                 >
-                  <MediaFrame shape='portrait'>
+                  <MediaFrame shape='portrait' className='md:w-full'>
                     <Image
                       src={member.image}
                       alt={`${member.name}, ${member.title}`}
                       fill
                       loading='eager'
-                      sizes='(min-width: 1024px) 260px, 40vw'
+                      sizes='(min-width: 1440px) 420px, (min-width: 768px) 30vw, 40vw'
                       className='object-cover [object-position:50%_25%]'
                     />
                   </MediaFrame>
@@ -74,35 +72,6 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
-            {others.length > 0 && (
-              <div className='flex flex-col gap-grid-1'>
-                <p className='bp-label font-mono'>Also On The Team</p>
-                <ul className='flex flex-wrap gap-grid-2'>
-                  {others.map(member => (
-                    <li
-                      key={member.name}
-                      className='flex items-center gap-grid-half'
-                    >
-                      <MediaFrame shape='person' className='w-grid-3 shrink-0'>
-                        <Image
-                          src={member.image}
-                          alt=''
-                          fill
-                          sizes='72px'
-                          className='object-cover [object-position:50%_20%]'
-                        />
-                      </MediaFrame>
-                      <div className='flex flex-col gap-1'>
-                        <p className='type-card-title'>{member.name}</p>
-                        <p className='text-base text-text-muted'>
-                          {member.title}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </Reveal>
         </Section>
       </Band>
