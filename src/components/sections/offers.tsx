@@ -1,3 +1,5 @@
+import { MediaFrame } from '@/src/components/patterns/media-frame'
+import Image from 'next/image'
 import type { Route } from 'next'
 import type { ReactNode } from 'react'
 import { Reveal } from '@/src/components/primitives/animated-section'
@@ -8,7 +10,6 @@ import {
   ItemGrid,
   type Item,
 } from '@/src/components/patterns/item-grid'
-import { SellOnlinePiece } from '@/src/components/patterns/pieces/heatonist-live'
 import { PortalModuleShot } from '@/src/components/patterns/pieces/portal-shots'
 import {
   DATA_HOME,
@@ -104,7 +105,7 @@ export function OfferDetail({ offer }: { offer: Offer }) {
       id={offer.slug}
       title={offer.name}
       intro={offer.summary}
-      piece={run ? <PortalModuleShot id='reports' /> : <SellOnlinePiece />}
+      piece={run ? <PortalModuleShot id='reports' /> : <StoreMosaic />}
       modules={offer.modules}
       after={
         run ? (
@@ -147,5 +148,46 @@ export function DataHomeSection() {
         <PortalModuleShot id='ai' />
       </Reveal>
     </Section>
+  )
+}
+
+/** Sell online's picture: product shots from stores we built, edge to edge
+ *  in one frame (Dec 30: a collage of interface pieces read as amateur). */
+function StoreMosaic() {
+  return (
+    <MediaFrame
+      as='figure'
+      shape='work'
+      aria-label='Product photos from client stores: Blake Brown Beauty, Florence by Mills and the Hot Ones 10 Pack on Heatonist.'
+      className='grid grid-cols-4 grid-rows-2 gap-0.5 bg-transparent'
+    >
+      <MediaFrame shape='fill' className='col-span-3 row-span-2'>
+        <Image
+          src='/work-blake-brown-beauty-shot.webp'
+          alt=''
+          fill
+          sizes='(min-width: 1024px) 540px, 66vw'
+          className='object-cover'
+        />
+      </MediaFrame>
+      <MediaFrame shape='fill'>
+        <Image
+          src='/work-florence-by-mills-shot.webp'
+          alt=''
+          fill
+          sizes='(min-width: 1024px) 270px, 33vw'
+          className='object-cover object-left'
+        />
+      </MediaFrame>
+      <MediaFrame shape='fill'>
+        <Image
+          src='/work/heatonist-ten-pack-photo.webp'
+          alt=''
+          fill
+          sizes='(min-width: 1024px) 270px, 33vw'
+          className='origin-bottom scale-150 object-cover object-bottom'
+        />
+      </MediaFrame>
+    </MediaFrame>
   )
 }
