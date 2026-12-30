@@ -28,20 +28,20 @@ export function HomeTemplate() {
       <Band tone='light'>
         <ProofSection />
       </Band>
+      {/* Our most packaged offer, right after the proof (Dec 21). */}
+      <Band tone='dark'>
+        <ManagedHomeSection />
+      </Band>
       <PhotoBand src='/stock/wide-1.jpg'>
         <ClientQuotesSection />
       </PhotoBand>
-      {/* Our most packaged offer, after the proof and the clients' words (Dec 21, 30). */}
       <Band tone='light'>
-        <ManagedHomeSection />
+        <WhoYouWorkWithSection />
       </Band>
       <Band tone='dark'>
         <SoundFamiliarSection />
       </Band>
       <Band tone='light'>
-        <WhoYouWorkWithSection />
-      </Band>
-      <Band tone='dark'>
         <StepsSection showBilling intro={HOW_IT_WORKS_HOME_INTRO} />
       </Band>
       <Band tone='lime'>

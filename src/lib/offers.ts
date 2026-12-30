@@ -221,6 +221,8 @@ export type Step = {
   number: string
   name: string
   time: string
+  /** One line for Home's timeline, cut from `detail`. */
+  short: string
   detail: string
 }
 
@@ -231,6 +233,7 @@ export const STEPS: Step[] = [
     number: '01',
     name: 'Intro call',
     time: '30 min, free',
+    short: 'Tell us what’s wrong, and we’ll say plainly whether we fit.',
     detail:
       'Tell us what’s wrong and roughly how big it is. We’ll say plainly if we’re the right fit.',
   },
@@ -238,6 +241,7 @@ export const STEPS: Step[] = [
     number: '02',
     name: 'Discovery',
     time: '1 hour',
+    short: 'You walk us through what slows the business down.',
     detail:
       'You walk us through what slows the business down, and we ask the questions that shape the plan.',
   },
@@ -245,6 +249,8 @@ export const STEPS: Step[] = [
     number: '03',
     name: 'The plan',
     time: '1 to 2 weeks',
+    short:
+      'A written plan: what we’d fix first, how long it takes and how many hours.',
     detail:
       'We sit with the people who do the work and feel the problem every day. Then you get a written plan: what we’d fix first, how long it takes and how many hours it needs.',
   },
@@ -252,6 +258,8 @@ export const STEPS: Step[] = [
     number: '04',
     name: 'First release',
     time: '2 to 6 weeks',
+    short:
+      'The most important piece, built all the way and in daily use. Not a demo.',
     detail:
       'We build the most important piece all the way, connect it to the tools you keep, and put it into daily use. Not a demo.',
   },
@@ -259,6 +267,7 @@ export const STEPS: Step[] = [
     number: '05',
     name: 'Keep building',
     time: 'Ongoing',
+    short: 'Each release builds on the last, so the work speeds up.',
     detail:
       'Each release builds on the last, and your data already sits in one place, so the work speeds up.',
   },

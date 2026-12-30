@@ -47,9 +47,9 @@ export function OwnershipSection({
             {items.map(item => (
               <RuledRow
                 key={item.title}
-                className='grid gap-x-grid-1 gap-y-grid-half py-grid-half md:grid-cols-12 md:items-baseline'
+                className='grid gap-x-grid-1 gap-y-grid-half py-grid-1 md:grid-cols-12 md:items-baseline'
               >
-                <h3 className='type-item-title md:col-span-5'>{item.title}</h3>
+                <h3 className='type-card-title md:col-span-5'>{item.title}</h3>
                 <p className='text-base text-pretty md:col-span-7'>
                   {item.body}
                 </p>

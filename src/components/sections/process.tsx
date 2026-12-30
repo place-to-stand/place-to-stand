@@ -3,10 +3,7 @@ import { Reveal } from '@/src/components/primitives/animated-section'
 import { Section, SectionHeading } from '@/src/components/patterns/section'
 import { ArrowLink } from '@/src/components/patterns/arrow-link'
 import { RuledRow } from '@/src/components/boxes'
-import {
-  PortalModuleShot,
-  PortalBoardWide,
-} from '@/src/components/patterns/pieces/portal-shots'
+import { PortalModuleShot } from '@/src/components/patterns/pieces/portal-shots'
 import { BILLING, STEPS } from '@/src/lib/offers'
 import { cn } from '@/src/lib/utils'
 
@@ -70,22 +67,22 @@ function StepsTimeline({
           {STEPS.map((step, i) => (
             <li
               key={step.number}
-              className='relative grid gap-grid-1 pb-grid-2 pl-grid-2 last:pb-0 md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[18rem_minmax(0,1fr)] xl:flex xl:flex-col xl:gap-grid-2 xl:pt-grid-2 xl:pr-grid-1 xl:pb-0 xl:pl-0'
+              className='relative flex flex-col gap-grid-half pb-grid-2 pl-grid-2 last:pb-0 xl:gap-grid-1 xl:pt-grid-2 xl:pr-grid-1 xl:pb-0 xl:pl-0'
             >
               <TimelineMark first={i === 0} last={i === STEPS.length - 1} />
               {/* How long it takes is what the eye runs along the line. */}
               <span className='type-time'>{step.time}</span>
               <h3 className='type-card-title'>{step.name}</h3>
+              {/* Home says what happens in each step, in a line (Dec 30). */}
+              {showBilling && (
+                <p className='max-w-xl text-base text-pretty text-text-muted'>
+                  {step.short}
+                </p>
+              )}
             </li>
           ))}
         </ol>
       </Reveal>
-      {/* Home: the project board the steps run on, full width. */}
-      {showBilling && (
-        <Reveal index={2}>
-          <PortalBoardWide />
-        </Reveal>
-      )}
       {(showBilling || showLink) && (
         <Reveal
           index={2}

@@ -183,12 +183,11 @@ const CALLOUTS = [
 export function ProofSection() {
   return (
     <Section id='results' className='flex scroll-mt-24 flex-col gap-stack'>
-      <Reveal index={0}>
-        <SectionHeading
-          label={HOME_PROOF.label}
-          title={HOME_PROOF.title}
-          intro={HOME_PROOF.body}
-        />
+      {/* From lg the intro sits in the right half, level with the title's
+          last line, so the top right is not left empty (Dec 30). */}
+      <Reveal index={0} className='grid gap-intro lg:grid-cols-2 lg:items-end'>
+        <SectionHeading label={HOME_PROOF.label} title={HOME_PROOF.title} />
+        <p className='max-w-xl type-intro text-pretty'>{HOME_PROOF.body}</p>
       </Reveal>
       {/* The numbers come before the work (Dec 20). From lg they keep to the
           left two thirds: the big Hot Ones card rises into the right. */}

@@ -16,7 +16,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
         type='checkbox'
         ref={ref}
         className={cn(
-          'relative mt-0.5 h-5 w-5 shrink-0 appearance-none border border-control bg-bg-card transition-colors',
+          'relative mt-0.5 h-5 w-5 shrink-0 appearance-none border-2 border-control bg-bg-card transition-colors',
           'checked:border-accent checked:bg-accent',
           'disabled:cursor-not-allowed disabled:border-border disabled:bg-bg',
           // Check mark: a rotated L drawn with borders, shown only when checked.
