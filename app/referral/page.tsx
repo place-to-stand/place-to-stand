@@ -45,8 +45,8 @@ export default function ReferralPage() {
         }
         intro={c.hero.body}
       >
-        <div className='flex flex-col gap-grid-half sm:flex-row sm:items-center sm:gap-grid-1'>
-          <Button asChild size='lg' className='w-full sm:w-auto'>
+        <div className='flex flex-col gap-grid-half md:flex-row md:items-center md:gap-grid-1'>
+          <Button asChild size='lg' className='w-full md:w-auto'>
             <TrackedLink href={c.join.href} location='referral-hero'>
               {c.hero.joinLabel}
             </TrackedLink>
@@ -61,7 +61,7 @@ export default function ReferralPage() {
             asChild
             size='lg'
             variant='outline'
-            className='w-full sm:w-auto'
+            className='w-full md:w-auto'
           >
             <a href='/referral/pdf' download>
               {c.hero.downloadLabel}

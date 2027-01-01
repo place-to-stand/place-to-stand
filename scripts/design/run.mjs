@@ -32,7 +32,10 @@ const CHECKS = [
   hitAreas,
   shift,
 ]
-const WIDTHS = [390, 834, 1024, 1440]
+// `WIDTHS=320,360,1920 npm run test:layout` checks other screens.
+const WIDTHS = process.env.WIDTHS?.split(',').map(Number) ?? [
+  390, 834, 1024, 1440,
+]
 
 const args = process.argv.slice(2)
 const paths = args.filter(a => a.startsWith('/'))

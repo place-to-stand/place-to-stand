@@ -31,37 +31,47 @@ export default function AboutPage() {
       />
 
       {/* The team on the dark ground their portraits were shot on: three
-          across from tablets up, the name leading under each picture. */}
+          across from laptops up, the name leading under each picture. */}
       <Band tone='dark'>
-        <Section>
+        {/* On phones the header's rule sits a band's padding below it, so
+            the pictures start one more step down. */}
+        <Section className='max-lg:pt-grid-2'>
           <Reveal index={0}>
             <h2 className='sr-only'>The team</h2>
-            <div className='grid gap-x-grid-2 gap-y-grid-3 md:grid-cols-3'>
+            <div className='grid gap-x-grid-2 gap-y-grid-3 lg:grid-cols-3'>
               {team.map(member => (
                 <div
                   key={member.name}
                   id={member.name.toLowerCase().replace(/\s+/g, '-')}
-                  className='grid scroll-mt-24 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-grid-1 md:flex md:flex-col'
+                  className='grid scroll-mt-24 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-end gap-grid-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:grid-rows-[auto_1fr] sm:items-start lg:flex lg:flex-col lg:items-stretch'
                 >
-                  <MediaFrame shape='portrait' className='md:w-full'>
+                  <MediaFrame
+                    shape='portrait'
+                    className='sm:row-span-2 lg:w-full'
+                  >
                     <Image
                       src={member.image}
                       alt={`${member.name}, ${member.title}`}
                       fill
                       loading='eager'
-                      sizes='(min-width: 1440px) 420px, (min-width: 768px) 30vw, 40vw'
+                      sizes='(min-width: 1440px) 420px, (min-width: 1024px) 30vw, 40vw'
                       className='object-cover [object-position:50%_25%]'
                     />
                   </MediaFrame>
-                  <div className='flex flex-col gap-grid-1'>
-                    <div className='flex flex-col gap-grid-half'>
-                      <h3 className='type-section-title'>{member.name}</h3>
-                      <p className='bp-label font-mono'>
-                        {member.title}
-                        {member.city &&
-                          ` · ${member.city.name}, ${member.city.region}`}
-                      </p>
-                    </div>
+                  {/* Phones: the name beside the picture, the bio full width
+                      under both. Tablets: the picture, then name and bio
+                      beside it. */}
+                  <div className='flex flex-col gap-grid-half'>
+                    <h3 className='max-lg:type-item-title lg:type-section-title'>
+                      {member.name}
+                    </h3>
+                    <p className='bp-label font-mono'>
+                      {member.title}
+                      {member.city &&
+                        ` · ${member.city.name}, ${member.city.region}`}
+                    </p>
+                  </div>
+                  <div className='col-span-2 flex flex-col gap-grid-1 sm:col-span-1 sm:col-start-2'>
                     {member.bio && (
                       <p className='text-base text-pretty text-text-muted'>
                         {member.bio}

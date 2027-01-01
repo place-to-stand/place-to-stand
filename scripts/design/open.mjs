@@ -46,8 +46,8 @@ export async function overPages(jobs, work, workers = 4) {
   }
 }
 
-async function settle(page, { path, width }) {
-  await page.setViewport({ width, height: 900 })
+async function settle(page, { path, width, height = 900 }) {
+  await page.setViewport({ width, height })
   await page.goto(BASE + path, { waitUntil: 'load', timeout: 60000 })
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 600) {

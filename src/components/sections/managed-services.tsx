@@ -103,12 +103,12 @@ export function ManagedPlansTable() {
       </caption>
       <thead>
         <tr className='align-bottom'>
-          <td className='w-[38%] pb-grid-half' />
+          <td className='w-[38%] pb-grid-half max-[22.5rem]:w-[30%]' />
           {MANAGED_PLANS.map(plan => (
             <th
               key={plan.name}
               scope='col'
-              className='pb-grid-half pl-grid-half type-card-title md:pl-grid-1'
+              className='pb-grid-half pl-grid-half type-card-title max-[22.5rem]:text-base md:pl-grid-1'
             >
               {plan.name}
             </th>

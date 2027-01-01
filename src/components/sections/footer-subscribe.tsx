@@ -24,7 +24,7 @@ export function FooterSubscribe() {
           <label htmlFor='footer-subscribe-email' className='sr-only'>
             Email address
           </label>
-          <div className='flex gap-grid-half'>
+          <div className='flex gap-grid-half max-[22.5rem]:flex-col'>
             <Input
               id='footer-subscribe-email'
               name='email'

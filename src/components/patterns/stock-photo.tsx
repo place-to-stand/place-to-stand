@@ -61,7 +61,9 @@ export function PhotoBand({
         src={src}
         alt=''
         fill
-        sizes='100vw'
+        // The band is short and wide, so on phones the picture is drawn far
+        // wider than the screen to cover it.
+        sizes='(max-width: 48rem) 300vw, 100vw'
         className='-z-20 object-cover contrast-110 grayscale'
       />
       <div aria-hidden className='absolute inset-0 -z-10 bg-bg/75' />

@@ -84,7 +84,7 @@ export function StatTile({
   return (
     <RuledRow
       className={cn(
-        'grid grid-cols-[10rem_minmax(0,1fr)] items-baseline gap-grid-1 pt-grid-1 md:flex md:flex-col md:items-start',
+        'grid grid-cols-[10rem_minmax(0,1fr)] items-baseline gap-grid-1 pt-grid-1 max-[22.5rem]:grid-cols-1 max-[22.5rem]:gap-grid-half md:flex md:flex-col md:items-start',
         className
       )}
     >

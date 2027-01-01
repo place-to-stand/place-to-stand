@@ -131,7 +131,7 @@ export function HeroSection({
                           buttonClassName='w-full'
                           data-pts-hero-cta
                         />
-                        <p className='-mr-[0.1em] font-mono text-xs tracking-[0.1em] whitespace-nowrap text-text-muted uppercase sm:w-0'>
+                        <p className='-mr-[0.1em] font-mono text-xs tracking-[0.1em] text-text-muted uppercase max-sm:text-center max-sm:text-balance sm:w-0 sm:whitespace-nowrap'>
                           {HOME_HERO.auditLead} <AuditLink location='hero' />
                         </p>
                       </div>

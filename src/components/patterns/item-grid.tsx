@@ -54,7 +54,9 @@ export function ItemGrid({
             <span className='font-mono text-sm text-text-muted'>{i + 1}</span>
           )}
           <h3 className='pb-grid-half type-card-title'>{item.name}</h3>
-          <p className='text-base text-pretty text-text-muted'>{item.body}</p>
+          <p className='text-base text-pretty wrap-anywhere text-text-muted'>
+            {item.body}
+          </p>
           {item.note && (
             <p className='text-sm text-pretty text-text-muted'>{item.note}</p>
           )}
@@ -89,7 +91,9 @@ export function NamedRows({
         >
           <h3 className='type-card-title md:col-span-4'>{item.name}</h3>
           <div className='flex max-w-2xl flex-col items-start gap-grid-1 md:col-span-8'>
-            <p className='text-base text-pretty text-text-muted'>{item.body}</p>
+            <p className='text-base text-pretty wrap-anywhere text-text-muted'>
+              {item.body}
+            </p>
             {item.after}
           </div>
         </RuledRow>

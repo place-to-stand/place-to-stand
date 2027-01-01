@@ -115,7 +115,7 @@ function RowPicture({ row }: { row: ClientRow }) {
               src={photo.src}
               alt={photo.alt}
               fill
-              sizes='(min-width: 768px) 110px, 33vw'
+              sizes='(min-width: 768px) 300px, 90vw'
               className='object-cover'
             />
           </div>

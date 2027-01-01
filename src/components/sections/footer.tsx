@@ -78,7 +78,7 @@ export async function Footer() {
           <FooterSubscribe />
         </div>
 
-        <div className='grid grid-cols-2 gap-x-grid-1 gap-y-grid-2 md:grid-cols-4'>
+        <div className='grid grid-cols-2 gap-x-grid-1 gap-y-grid-2 max-[22.5rem]:gap-x-grid-half md:grid-cols-4'>
           {FOOTER_GROUPS.map(group => (
             <nav
               key={group.label}
