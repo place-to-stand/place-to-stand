@@ -27,11 +27,11 @@ export function ContactTemplate() {
         }
       />
 
-      <Band tone='light'>
+      <Band tone='dark'>
         <BookingCalendarSection />
       </Band>
 
-      <Band tone='dark' className='pb-edge'>
+      <Band tone='light' className='pb-edge'>
         <ContactSection />
       </Band>
     </main>
