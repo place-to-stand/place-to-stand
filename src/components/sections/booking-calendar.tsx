@@ -5,6 +5,8 @@ import { CTA } from '@/src/components/primitives/cta'
 import { TrackedLink } from '@/src/components/primitives/tracked-link'
 import Image from 'next/image'
 import { Panel, RuledRow } from '@/src/components/boxes'
+import { Quote } from '@/src/components/patterns/quote'
+import { heatonistCaseStudy } from '@/src/lib/case-study-heatonist'
 import { MediaFrame } from '@/src/components/patterns/media-frame'
 
 /**
@@ -77,14 +79,16 @@ export function BookingCalendarSection() {
         className='flex flex-col gap-grid-half md:col-span-12 md:row-start-2 xl:col-span-8 xl:col-start-5 xl:row-span-2 xl:row-start-1'
       >
         <h2 className='pb-grid-half type-section-title'>Pick a time.</h2>
-        {/* Sized to Google's own layout at each width, so the schedule never
-            scrolls inside the frame once a day is picked. */}
+        {/* Sized to Google's own layout, measured with a full day of times
+            picked: about 1,620px while it stacks the month over the times
+            (frame under 600px wide), about 1,095px side by side. Both leave
+            room for a busier day, so the frame never scrolls inside. */}
         <Panel className='overflow-hidden p-0'>
           <iframe
             src={CALENDAR_EMBED_URL}
             title='Book a free 30-minute intro call'
             loading='lazy'
-            className='block h-[98rem] w-full border-0 max-[22.5rem]:h-[104rem] sm:h-[62rem] md:h-[52rem] lg:h-[48rem]'
+            className='block h-[110rem] w-full border-0 min-[41rem]:h-[75rem]'
           />
         </Panel>
         <p className='type-fine'>
@@ -120,6 +124,13 @@ export function BookingCalendarSection() {
             </RuledRow>
           ))}
         </ol>
+        <div className='pt-grid-2 max-xl:hidden'>
+          <Quote
+            size='voice'
+            text={heatonistCaseStudy.quote.text}
+            name={`${heatonistCaseStudy.quote.name}, ${heatonistCaseStudy.quote.company}`}
+          />
+        </div>
       </Reveal>
     </Section>
   )
