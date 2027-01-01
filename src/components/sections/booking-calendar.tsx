@@ -3,8 +3,9 @@ import { Section } from '@/src/components/patterns/section'
 import { Reveal } from '@/src/components/primitives/animated-section'
 import { CTA } from '@/src/components/primitives/cta'
 import { TrackedLink } from '@/src/components/primitives/tracked-link'
-import { Panel } from '@/src/components/boxes'
-import { ItemGrid } from '@/src/components/patterns/item-grid'
+import Image from 'next/image'
+import { Panel, RuledRow } from '@/src/components/boxes'
+import { MediaFrame } from '@/src/components/patterns/media-frame'
 
 /**
  * The embeddable form of CTA.book.calendarUrl: that short link redirects to
@@ -34,25 +35,50 @@ const CALL = [
   },
 ]
 
+const SESSION_SRC = '/process-working-session-2026.jpg'
+const SESSION_ALT =
+  'Jason, Kris and Dave working through a problem together at one screen'
+
 /**
- * Contact's call section (#call, where every Book a call button lands): the
- * Google booking calendar first, with a plain link under it in case the frame
- * is blocked, then what happens on the call.
+ * Contact's call section (#call, where every Book a call button lands), read
+ * in one pass: who is on the call, what happens on it, then the calendar.
+ * Laptops put the people and the three points beside the calendar. Phones
+ * keep the calendar right under the photo, with the points after it.
  */
 export function BookingCalendarSection() {
   return (
     <Section
       id='call'
-      // Phones: just clear the short header, so the calendar's top is in
-      // view on landing. Larger screens keep the site's usual offset.
-      className='flex scroll-mt-grid-3 flex-col gap-stack lg:scroll-mt-24'
+      className='grid scroll-mt-grid-3 gap-grid-2 md:grid-cols-12 md:gap-x-grid-2 lg:scroll-mt-24 xl:grid-rows-[auto_1fr]'
     >
-      {/* The page title already says "Book a call.", and the calendar says the
-          rest, so the heading is for screen readers. */}
-      <h2 className='sr-only'>Pick a time</h2>
-      <Reveal index={0} className='flex flex-col gap-grid-half'>
-        {/* Google's schedule stacks the day picker over the times on narrow
-            screens, so the frame is tallest on phones. */}
+      <Reveal index={0} className='md:col-span-4 md:col-start-1 md:row-start-1'>
+        {/* Wide on phones so the calendar stays close, upright from tablets. */}
+        <MediaFrame shape='work' className='md:hidden'>
+          <Image
+            src={SESSION_SRC}
+            alt={SESSION_ALT}
+            fill
+            sizes='100vw'
+            className='object-cover [object-position:50%_45%]'
+          />
+        </MediaFrame>
+        <MediaFrame shape='portrait' className='max-md:hidden'>
+          <Image
+            src={SESSION_SRC}
+            alt={SESSION_ALT}
+            fill
+            sizes='(min-width: 1280px) 420px, 33vw'
+            className='object-cover [object-position:50%_50%]'
+          />
+        </MediaFrame>
+      </Reveal>
+      <Reveal
+        index={1}
+        className='flex flex-col gap-grid-half md:col-span-12 md:row-start-2 xl:col-span-8 xl:col-start-5 xl:row-span-2 xl:row-start-1'
+      >
+        <h2 className='pb-grid-half type-section-title'>Pick a time.</h2>
+        {/* Sized to Google's own layout at each width, so the schedule never
+            scrolls inside the frame once a day is picked. */}
         <Panel className='overflow-hidden p-0'>
           <iframe
             src={CALENDAR_EMBED_URL}
@@ -74,8 +100,26 @@ export function BookingCalendarSection() {
           </TrackedLink>
         </p>
       </Reveal>
-      <Reveal index={1}>
-        <ItemGrid items={CALL} columns={3} />
+      <Reveal
+        index={2}
+        className='md:col-span-8 md:col-start-5 md:row-start-1 xl:col-span-4 xl:col-start-1 xl:row-start-2'
+      >
+        <ol className='flex flex-col'>
+          {CALL.map((item, i) => (
+            <RuledRow
+              key={item.name}
+              className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-grid-1 gap-y-grid-half py-grid-1 last:pb-0'
+            >
+              <span className='font-mono text-sm text-text-muted'>{i + 1}</span>
+              <div className='flex flex-col gap-grid-half'>
+                <h3 className='type-card-title'>{item.name}</h3>
+                <p className='text-base text-pretty text-text-muted'>
+                  {item.body}
+                </p>
+              </div>
+            </RuledRow>
+          ))}
+        </ol>
       </Reveal>
     </Section>
   )

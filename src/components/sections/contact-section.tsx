@@ -15,7 +15,9 @@ import { usePostHog } from 'posthog-js/react'
 
 import { SectionHeading, Section } from '@/src/components/patterns/section'
 import { ContactDetails } from '@/src/components/patterns/contact-details'
-import { Panel } from '@/src/components/boxes'
+import { Callout, Panel } from '@/src/components/boxes'
+import { CTA } from '@/src/components/primitives/cta'
+import { TrackedLink } from '@/src/components/primitives/tracked-link'
 import { FieldError } from '@/src/components/primitives/field-error'
 import { Button } from '@/src/components/primitives/button'
 import { HeardFromField } from '@/src/components/primitives/heard-from-field'
@@ -194,12 +196,32 @@ export function ContactSection() {
       className='grid scroll-mt-24 gap-stack lg:grid-cols-12 lg:gap-x-grid-2'
     >
       {/* The heading, then email, phone and address in fine print. */}
-      <div className='flex flex-col gap-grid-1 lg:col-span-4'>
-        <SectionHeading
-          title='Prefer to write?'
-          intro='Send a note and we’ll get back to you within one business day.'
-        />
-        <ContactDetails email stacked />
+      <div className='flex flex-col gap-grid-2 max-lg:contents lg:col-span-4 lg:justify-between'>
+        <div className='flex flex-col gap-grid-1'>
+          <SectionHeading
+            title='Prefer to write?'
+            intro='Send a note and we’ll get back to you within one business day.'
+          />
+          <ContactDetails email stacked />
+        </div>
+        {/* The third way in, for someone not ready for either. */}
+        <Callout
+          id='audit'
+          className='flex scroll-mt-24 flex-col items-start gap-grid-1 p-grid-1 max-lg:order-last'
+        >
+          <div className='flex flex-col gap-grid-half'>
+            <h3 className='type-card-title'>Not ready to talk?</h3>
+            <p className='text-base text-pretty text-text-muted'>
+              Answer a few questions and see where software would help most. It
+              takes two minutes.
+            </p>
+          </div>
+          <Button asChild variant='outline' className='w-full sm:w-auto'>
+            <TrackedLink href={CTA.audit.href} location='contact-audit'>
+              {CTA.audit.label}
+            </TrackedLink>
+          </Button>
+        </Callout>
       </div>
       <Suspense fallback={null}>
         <SubjectPrefill onSubject={applySubjectFromQuery} />
