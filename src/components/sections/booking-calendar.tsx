@@ -88,7 +88,7 @@ export function BookingCalendarSection() {
             src={CALENDAR_EMBED_URL}
             title='Book a free 30-minute intro call'
             loading='lazy'
-            className='block h-[110rem] w-full border-0 min-[41rem]:h-[75rem]'
+            className='block h-[110rem] w-full border-0 max-[22.5rem]:h-[116rem] min-[41rem]:h-[75rem]'
           />
         </Panel>
         <p className='type-fine'>
