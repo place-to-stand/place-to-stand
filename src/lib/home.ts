@@ -70,7 +70,7 @@ export const SOUND_FAMILIAR = {
           text: 'I have all this data and still can’t answer one simple question about my business.',
         },
       ],
-      build: 'One system, built around how you work.',
+      build: 'Spreadsheets and tools that no longer fit how you work.',
       link: { label: 'Run your business', href: '/services#run' },
     },
     {
@@ -97,7 +97,7 @@ export const SOUND_FAMILIAR = {
           text: 'Off-the-shelf store tools weren’t built to sell what we sell.',
         },
       ],
-      build: 'A store built around what you sell.',
+      build: 'A store that can’t keep up with what you sell.',
       link: { label: 'Sell online', href: '/services#sell' },
     },
     {
@@ -121,7 +121,7 @@ export const SOUND_FAMILIAR = {
           text: 'We built it with AI and now it keeps breaking.',
         },
       ],
-      build: 'Senior engineers who stick around.',
+      build: 'Software with nobody senior to look after it.',
       link: { label: 'Senior engineers', href: '/services#senior-help' },
     },
   ] as {
