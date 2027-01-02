@@ -447,6 +447,8 @@ Five more checks run against a production build (`npm run build && npm start`), 
 
 - `npm run test:layout`: every page at 390, 834, 1024 and 1440 against the Site principles, about half a minute. Each
   failure prints the check, page, element, reason and widths. One check per file in `scripts/design/`.
+  It ends with `scripts/design/transitions.mjs`, which clicks from page to page through every page and fails on a
+  move with no cross-fade. A new page goes in its `WALK`.
 - `npm run test:contrast`: WCAG AA for text on every background, dark and light bands, plus the focus ring and
   control edges (3:1). Decorative lines are reported as advisory.
 - `npm run test:a11y`: axe-core on 15 pages at 390 and 1440, plus headings, repeated ids and the skip link

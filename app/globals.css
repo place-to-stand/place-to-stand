@@ -1116,7 +1116,7 @@ main {
 }
 
 /* ── Page transitions ──────────────────────────────────────────────
-   Driven by <ViewTransition> in app/template.tsx on client-side navigation.
+   Driven by PageTransition (app/template.tsx) on client-side navigation.
    The old page leaves fast so it never competes with the new one; the new
    page waits for it, then fades in with a short rise (the same upward motion
    AnimatedSection uses). Browsers without the View Transitions API just swap

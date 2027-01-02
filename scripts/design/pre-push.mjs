@@ -32,11 +32,18 @@ const changed = readFileSync(0, 'utf8')
   })
 if (!changed.some(file => LAYOUT.test(file))) process.exit(0)
 
+// The layout checks on every page, then the walk that clicks between pages
+// and fails on a move with no cross-fade.
 const check = url =>
-  spawnSync('node', ['scripts/design/run.mjs'], {
-    stdio: 'inherit',
-    env: { ...process.env, DESIGN_URL: url },
-  }).status
+  ['scripts/design/run.mjs', 'scripts/design/transitions.mjs'].reduce(
+    (status, script) =>
+      status ||
+      spawnSync('node', [script], {
+        stdio: 'inherit',
+        env: { ...process.env, DESIGN_URL: url },
+      }).status,
+    0
+  )
 
 let status
 if (process.env.DESIGN_URL) status = check(process.env.DESIGN_URL)
