@@ -14,18 +14,24 @@ import { cn } from '@/src/lib/utils'
  * Heights are measured (Jan 1 2027, busiest day 21 slots), by frame width:
  * under 600px Google stacks the picker over the times (up to 1,286 before,
  * 1,729 after); 600 to 930px it sets them side by side (up to 759 before,
- * 1,112 after); from 1,024px it shows the week's times at once (1,067).
+ * 1,112 after); from 1,024px it shows the week's times at once (1,067), a width the page
+ * never gives it.
  */
 export function BookingFrame({ src, title }: { src: string; title: string }) {
   const frame = useRef<HTMLIFrameElement>(null)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onBlur = () => {
+    const check = () => {
       if (document.activeElement === frame.current) setOpen(true)
     }
-    window.addEventListener('blur', onBlur)
-    return () => window.removeEventListener('blur', onBlur)
+    window.addEventListener('blur', check)
+    // Some browsers move focus into the frame without a blur on the window.
+    const poll = window.setInterval(check, 400)
+    return () => {
+      window.removeEventListener('blur', check)
+      window.clearInterval(poll)
+    }
   }, [])
 
   return (
@@ -38,7 +44,7 @@ export function BookingFrame({ src, title }: { src: string; title: string }) {
         'block w-full border-0 transition-[height] duration-300 ease-out motion-reduce:transition-none',
         open
           ? 'h-[104rem] max-[22.5rem]:h-[110rem] min-[41rem]:h-[70rem]'
-          : 'h-[82rem] min-[41rem]:h-[49rem] lg:h-[70rem] xl:h-[49rem]'
+          : 'h-[82rem] min-[41rem]:h-[49rem]'
       )}
     />
   )
