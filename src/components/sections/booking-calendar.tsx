@@ -1,15 +1,23 @@
-import Image from 'next/image'
 import { STEPS } from '@/src/lib/offers'
-import { team } from '@/src/lib/team'
-import { RuledRow } from '@/src/components/boxes'
-import { MediaFrame } from '@/src/components/patterns/media-frame'
-import { Section, SectionHeading } from '@/src/components/patterns/section'
+import { Section } from '@/src/components/patterns/section'
 import { Reveal } from '@/src/components/primitives/animated-section'
-import { BookingDialog } from '@/src/components/sections/booking-dialog'
+import { CTA } from '@/src/components/primitives/cta'
+import { TrackedLink } from '@/src/components/primitives/tracked-link'
+import { Panel } from '@/src/components/boxes'
+import { ItemGrid } from '@/src/components/patterns/item-grid'
 
 /**
- * What the intro call (a short fit check) is. What it costs is in the page's
- * intro. Copy approved by Jason on Nov 10.
+ * The embeddable form of CTA.book.calendarUrl: that short link redirects to
+ * this appointment schedule, and `gv=true` asks Google for the framed view.
+ * If the schedule is ever recreated, follow the short link again
+ * (curl -sIL) and paste the new id here.
+ */
+const CALENDAR_EMBED_URL =
+  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2lyEHB_c_VNvlHguxzjbAEYU_SSdaKcdD-0ijvnKxsAOohqiAVJKtcZBRPyDZjYLlSzjfhWL9V?gv=true'
+
+/**
+ * What the intro call (a short fit check) is, under the calendar. What it
+ * costs is in the page's intro. Copy approved by Jason on Nov 10.
  */
 const CALL = [
   {
@@ -27,72 +35,47 @@ const CALL = [
 ]
 
 /**
- * Contact's call section (#call, where every Book a call button lands), read
- * in one pass: what to expect, the button that opens the calendar, and the
- * people on the other end. The calendar itself opens over the page
- * (BookingDialog), so nothing of Google's sits in our layout.
+ * Contact's call section (#call, where every Book a call button lands): the
+ * Google booking calendar first, with a plain link under it in case the frame
+ * is blocked, then what happens on the call.
  */
 export function BookingCalendarSection() {
   return (
     <Section
       id='call'
-      className='grid scroll-mt-24 gap-grid-2 lg:grid-cols-12 lg:items-start lg:gap-x-grid-2'
+      // Phones: just clear the short header, so the calendar's top is in
+      // view on landing. Larger screens keep the site's usual offset.
+      className='flex scroll-mt-grid-3 flex-col gap-stack lg:scroll-mt-24'
     >
-      <div className='flex flex-col gap-stack lg:col-span-5'>
-        <Reveal index={0}>
-          <SectionHeading title='What to expect' />
-        </Reveal>
-        <Reveal index={1}>
-          <ol className='flex flex-col'>
-            {CALL.map((item, i) => (
-              <RuledRow
-                key={item.name}
-                className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-grid-1 py-grid-1'
-              >
-                <span className='font-mono text-sm text-text-muted'>
-                  {i + 1}
-                </span>
-                <div className='flex flex-col gap-grid-half'>
-                  <h3 className='type-card-title'>{item.name}</h3>
-                  <p className='text-base text-pretty text-text-muted'>
-                    {item.body}
-                  </p>
-                </div>
-              </RuledRow>
-            ))}
-          </ol>
-        </Reveal>
-        <Reveal index={2}>
-          <BookingDialog />
-        </Reveal>
-      </div>
-      <Reveal index={1} className='lg:col-span-7'>
-        <ul className='grid grid-cols-3 gap-grid-half sm:gap-grid-1'>
-          {team.map(member => (
-            <li key={member.name} className='flex flex-col gap-grid-half'>
-              <MediaFrame shape='portrait'>
-                <Image
-                  src={member.image}
-                  alt=''
-                  fill
-                  sizes='(min-width: 1024px) 260px, 33vw'
-                  className='object-cover [object-position:50%_25%]'
-                />
-              </MediaFrame>
-              <div className='flex flex-col gap-1'>
-                {/* Phones: first names, three across. */}
-                <p className='type-card-title'>
-                  {member.name.split(' ')[0]}
-                  <span className='max-sm:hidden'>
-                    {' '}
-                    {member.name.split(' ').slice(1).join(' ')}
-                  </span>
-                </p>
-                <p className='type-fine max-sm:hidden'>{member.title}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+      {/* The page title already says "Book a call.", and the calendar says the
+          rest, so the heading is for screen readers. */}
+      <h2 className='sr-only'>Pick a time</h2>
+      <Reveal index={0} className='flex flex-col gap-grid-half'>
+        {/* Google's schedule stacks the day picker over the times on narrow
+            screens, so the frame is tallest on phones. */}
+        <Panel className='overflow-hidden p-0'>
+          <iframe
+            src={CALENDAR_EMBED_URL}
+            title='Book a free 30-minute intro call'
+            loading='lazy'
+            className='block h-[110rem] w-full border-0 max-[22.5rem]:h-[116rem] min-[41rem]:h-[72rem]'
+          />
+        </Panel>
+        <p className='type-fine'>
+          Calendar not loading?{' '}
+          <TrackedLink
+            href={CTA.book.calendarUrl}
+            location='contact-calendar-fallback'
+            target='_blank'
+            rel='noreferrer noopener'
+            className='link-inline'
+          >
+            Open it in a new tab.
+          </TrackedLink>
+        </p>
+      </Reveal>
+      <Reveal index={1}>
+        <ItemGrid items={CALL} columns={3} />
       </Reveal>
     </Section>
   )
