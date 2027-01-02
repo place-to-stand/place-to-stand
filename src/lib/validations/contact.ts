@@ -22,7 +22,10 @@ const optionalUrl = z
 
 export const contactSchema = z
   .object({
-    name: z.string().min(2, 'Name must be at least 2 characters.'),
+    name: z
+      .string()
+      .min(2, 'Name must be at least 2 characters.')
+      .max(256, 'Must be 256 characters or fewer.'),
     email: z.string().email('Please enter a valid email address.'),
     company: optionalString,
     website: optionalUrl,
@@ -30,8 +33,11 @@ export const contactSchema = z
     // Only read when `subject` is "Other"; the refinement below makes it
     // required in that case.
     subjectOther: optionalString,
-    message: z.string().min(10, 'Message must be at least 10 characters.'),
-    // Opt-in only. Absent or false means we reply to the enquiry but never add
+    message: z
+      .string()
+      .min(10, 'Message must be at least 10 characters.')
+      .max(10000, 'Must be 10,000 characters or fewer.'),
+    // Opt-in only. Absent or false means we reply to the inquiry but never add
     // the person to the marketing audience.
     marketingConsent: z.boolean().optional(),
     // "How did you hear about us?" Never required; "" means skipped.

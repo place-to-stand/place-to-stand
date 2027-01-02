@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the design checks before a push that changes layout. Set up by
+# `npm install` (the "prepare" script); see scripts/design/pre-push.mjs.
+exec node scripts/design/pre-push.mjs

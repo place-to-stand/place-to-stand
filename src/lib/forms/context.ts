@@ -117,17 +117,20 @@ export function collectSubmissionContext(): SubmissionContext {
 
   return {
     attribution: {
-      utmSource: campaign.utmSource,
-      utmMedium: campaign.utmMedium,
-      utmCampaign: campaign.utmCampaign,
-      utmTerm: campaign.utmTerm,
-      utmContent: campaign.utmContent,
-      gclid: campaign.gclid,
+      utmSource: clip(campaign.utmSource, 256),
+      utmMedium: clip(campaign.utmMedium, 256),
+      utmCampaign: clip(campaign.utmCampaign, 256),
+      utmTerm: clip(campaign.utmTerm, 256),
+      utmContent: clip(campaign.utmContent, 256),
+      gclid: clip(campaign.gclid, 512),
       // Both follow the campaign block's source, so all eight fields describe
       // the same visit. `landingPath` now means the page the visitor arrived
       // on, not the page they happened to submit from.
-      referrer: firstTouch?.referrer ?? nullable(document.referrer),
-      landingPath: firstTouch?.landingPath ?? window.location.pathname,
+      referrer: clip(firstTouch?.referrer ?? nullable(document.referrer), 2048),
+      landingPath: clip(
+        firstTouch?.landingPath ?? window.location.pathname,
+        512
+      ),
     },
     client: {
       viewport: width ? classifyViewport(width) : null,
@@ -184,4 +187,11 @@ export function createSubmissionId(): string {
     `a${hex4().slice(1)}`,
     `${hex4()}${hex4()}${hex4()}`,
   ].join('-')
+}
+
+/** Cut a value to the portal's limit for its field: the portal rejects the
+ *  whole submission when one is longer, and a long UTM must never cost a
+ *  lead. */
+function clip(value: string | null, max: number): string | null {
+  return value && value.length > max ? value.slice(0, max) : value
 }
