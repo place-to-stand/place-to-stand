@@ -5,6 +5,7 @@ import { CTA } from '@/src/components/primitives/cta'
 import { TrackedLink } from '@/src/components/primitives/tracked-link'
 import { Panel } from '@/src/components/boxes'
 import { ItemGrid } from '@/src/components/patterns/item-grid'
+import { BookingFrame } from '@/src/components/sections/booking-frame'
 
 /**
  * The embeddable form of CTA.book.calendarUrl: that short link redirects to
@@ -45,20 +46,19 @@ export function BookingCalendarSection() {
       id='call'
       // Phones: just clear the short header, so the calendar's top is in
       // view on landing. Larger screens keep the site's usual offset.
-      className='flex scroll-mt-grid-3 flex-col gap-stack lg:scroll-mt-24'
+      className='flex scroll-mt-grid-3 flex-col gap-stack lg:scroll-mt-24 xl:grid xl:grid-cols-12 xl:items-start xl:gap-x-grid-2'
     >
       {/* The page title already says "Book a call.", and the calendar says the
           rest, so the heading is for screen readers. */}
       <h2 className='sr-only'>Pick a time</h2>
-      <Reveal index={0} className='flex flex-col gap-grid-half'>
-        {/* Google's schedule stacks the day picker over the times on narrow
-            screens, so the frame is tallest on phones. */}
+      <Reveal
+        index={0}
+        className='flex flex-col gap-grid-half xl:col-span-8 xl:col-start-5 xl:row-start-1'
+      >
         <Panel className='overflow-hidden p-0'>
-          <iframe
+          <BookingFrame
             src={CALENDAR_EMBED_URL}
             title='Book a free 30-minute intro call'
-            loading='lazy'
-            className='block h-[110rem] w-full border-0 max-[22.5rem]:h-[116rem] min-[41rem]:h-[72rem]'
           />
         </Panel>
         <p className='type-fine'>
@@ -74,8 +74,13 @@ export function BookingCalendarSection() {
           </TrackedLink>
         </p>
       </Reveal>
-      <Reveal index={1}>
-        <ItemGrid items={CALL} columns={3} />
+      {/* Beside the calendar on wide screens, under it below that. */}
+      <Reveal index={1} className='xl:col-span-4 xl:col-start-1 xl:row-start-1'>
+        <ItemGrid
+          items={CALL}
+          columns={3}
+          className='xl:grid-cols-1 xl:gap-y-grid-1'
+        />
       </Reveal>
     </Section>
   )

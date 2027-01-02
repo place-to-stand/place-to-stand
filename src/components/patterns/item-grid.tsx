@@ -22,6 +22,7 @@ export function ItemGrid({
   columns,
   numbered = false,
   after,
+  className,
 }: {
   items: Item[]
   /** Across on laptops. Two across on tablets, one on phones. */
@@ -30,6 +31,8 @@ export function ItemGrid({
   numbered?: boolean
   /** A last cell, e.g. a link. */
   after?: ReactNode
+  /** Layout from the section, e.g. one column beside a tall neighbor. */
+  className?: string
 }) {
   const List = numbered ? 'ol' : 'ul'
   return (
@@ -42,7 +45,8 @@ export function ItemGrid({
         // Three go one to three across: two would leave a hole.
         items.length === 3 &&
           'sm:max-md:grid-cols-1 md:max-lg:grid-cols-3 md:max-lg:gap-x-grid-1',
-        items.length === 4 && 'lg:max-xl:grid-cols-2'
+        items.length === 4 && 'lg:max-xl:grid-cols-2',
+        className
       )}
     >
       {items.map((item, i) => (
