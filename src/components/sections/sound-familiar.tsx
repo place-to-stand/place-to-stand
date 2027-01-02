@@ -39,19 +39,21 @@ export function SoundFamiliarSection() {
           <li key={group.name}>
             <Reveal
               index={i + 1}
-              className='grid gap-grid-1 xl:grid-cols-12 xl:items-start'
+              className='grid gap-grid-1 xl:grid-cols-12 xl:items-center'
             >
               {/* The answer to the row's complaints: the place, what we
-                  build for it, and where to read more. Level with the card
-                  tops, so it reads as the row's first column. */}
+                  build for it, and where to read more. Centered against the
+                  row's cards on wide screens. */}
               <div className='flex flex-col items-start gap-grid-half xl:col-span-3 xl:pr-grid-1'>
                 <h3 className='type-card-title'>{group.name}</h3>
                 <p className='max-w-xl text-base text-pretty text-text-muted'>
                   {group.build}
                 </p>
-                <ArrowLink href={group.link.href as Route}>
-                  {group.link.label}
-                </ArrowLink>
+                <div className='pt-grid-half'>
+                  <ArrowLink href={group.link.href as Route}>
+                    {group.link.label}
+                  </ArrowLink>
+                </div>
               </div>
               <ul className='grid gap-grid-1 max-md:-mx-grid-1 max-md:-mb-grid-half max-md:snap-x max-md:snap-mandatory max-md:scroll-px-grid-1 max-md:[scrollbar-width:none] max-md:auto-cols-[72%] max-md:grid-flow-col max-md:gap-grid-half max-md:overflow-x-auto max-md:px-grid-1 max-md:pb-grid-half md:grid-cols-3 xl:col-span-9'>
                 {group.messages.map(message => (
